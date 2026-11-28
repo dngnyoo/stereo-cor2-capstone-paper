@@ -15,6 +15,11 @@
 \approvalpage                % Produces the approval page.
 \clearpage
 
+% The title/approval macros suppress numbering; restart explicitly
+% because the optional dedication page is not included.
+\pagenumbering{roman}
+\setcounter{page}{4}
+
 \acknowledgmentpage          % The acknowledge page is optional.
 \clearpage                             % This command does nothing if you don't
                              % have an `acknowledgment.tex' file, otherwise
