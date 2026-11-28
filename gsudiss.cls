@@ -576,18 +576,18 @@
 
 \def\certifywords{
   \ifthenelse{\equal{\onlinesubmission}{yes}}
-  {\centerline{A Dissertation Submitted in Partial Fulfillment of
+  {\centerline{A Project Report Submitted in Partial Fulfillment of
     the Requirements for the Degree of}}
-  {\centerline{A Dissertation Submitted in Partial Fulfillment of
+  {\centerline{A Project Report Submitted in Partial Fulfillment of
     the Requirements for the Degree of}}
-  \centerline{Doctor of Philosophy}
+  \centerline{Master of Science}
   \centerline{in the College of Arts and Sciences}
   \centerline{Georgia State University}}
 
 \def\certifyword{
-  \centerline{A Dissertation Submitted in Partial Fulfillment of
+  \centerline{A Project Report Submitted in Partial Fulfillment of
     the Requirements for the Degree of}
-  \centerline{Doctor of Philosophy}
+  \centerline{Master of Science}
   \centerline{in the College of Arts and Sciences}
   \centerline{Georgia State University}}
 
@@ -663,7 +663,7 @@
   \vspace*{0.7\textheight}
   \begin{center}
     \parbox[]{\textwidth}{\setstretch{1}
-      \begin{center}Copyright by\\Your Name\\\graduation\end{center}}
+      \begin{center}Copyright by\\\writer\\\graduation\end{center}}
   \end{center}
 %  \cleardoublepage
 }

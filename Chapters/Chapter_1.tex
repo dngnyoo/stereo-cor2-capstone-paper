@@ -1,6 +1,24 @@
-\chapter{CHAPTER 1 TITLE}
+\chapter{INTRODUCTION}
+\label{chap:introduction}
 
-\section{The First Section of the First Chapter}
-	You should probably introduce some stuff here
-    
-    You should look at the gsudiss.cls file first when you want to change things in how the document is laid out (also, the `Copyright by Your Name' bit is hard-coded there, so you'll have to change that).
+Coronal mass ejections (CMEs) are large-scale eruptions of magnetized plasma from the solar corona that can significantly affect the near-Earth space environment. Identifying and characterizing CMEs is important for understanding their propagation and supporting space weather forecasting. White-light coronagraph observations provide information about their apparent morphology and motion, including angular extent, leading-edge position, and radial propagation speed.
+
+The Solar TErrestrial RElations Observatory (STEREO) mission provides observations of the solar corona from different viewing perspectives. Its COR2 coronagraph observes structures propagating through the outer corona. Although Science observations provide higher-resolution imagery for detailed analysis, Beacon observations offer near-real-time availability. Their reduced spatial resolution, weak brightness signatures, complex coronal backgrounds, and irregular observation intervals nevertheless complicate automated CME analysis.
+
+Automated CME detection and tracking methods have exploited temporal brightness changes and radial motion in coronagraph observations \citep{robbrecht2004,olmedo2008}. Previous work has also investigated segmentation of STEREO coronagraph images \citep{kirnosov2014}, enhancement of heliospheric imager Beacon observations \citep{lelouedec2025}, and learning-based CME segmentation \citep{bauer2025,iglesias2026}. Faint and fragmented structures remain difficult to identify, particularly when reliable pixel-level annotations are limited. These challenges motivate an approach that exploits spatial and temporal evidence without requiring large-scale manually annotated training masks.
+
+This project presents a patch-based framework for CME detection, temporal tracking, and pixel-level segmentation from STEREO-A COR2 Beacon image sequences. It combines hierarchical analysis of localized brightness changes, adaptive statistical detection, and spatial and temporal association. The framework generates event-level masks from which apparent morphological and kinematic characteristics can be estimated. The scope is limited to two-dimensional observations within the coronagraph field of view; three-dimensional reconstruction and Earth-arrival prediction are outside the scope of this project.
+
+\section{Research Objectives}
+The project addresses three research questions:
+\begin{enumerate}
+\item How effectively can a hierarchical patch-based approach detect CME-related structures in low-resolution COR2 Beacon images?
+\item To what extent can spatial and temporal continuity constraints improve tracking of CME structures across consecutive observations?
+\item To what extent do CME characteristics derived from the segmentation framework agree with established CME catalogs in angular extent and propagation characteristics?
+\end{enumerate}
+
+\section{Research Contributions}
+The methodological contributions investigated in this project are hierarchical patch-based detection without large-scale pixel-level training annotations, temporal association of evolving CME structures, and an integrated framework for event-level pixel segmentation and characterization. Evaluation against multiple external references examines agreement and discrepancies without treating catalog agreement as direct evidence of pixel-level segmentation accuracy.
+
+\section{Organization of the Paper}
+Chapter~\ref{chap:related} reviews related work. Chapter~\ref{chap:data} describes the observations and preprocessing. Chapter~\ref{chap:methods} presents the methodology, and Chapter~\ref{chap:experiments} describes the experimental design. Chapter~\ref{chap:results} discusses the results, Chapter~\ref{chap:catalog} describes catalog generation, and Chapters~\ref{chap:conclusion} and~\ref{chap:future} conclude the report and outline future work.
