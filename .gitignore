@@ -1,0 +1,30 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.loa
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex
+*.dvi
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+# Compiled manuscript
+/main.pdf
+/build/
+
+# Temporary files
+*.bak
+*.tmp
+*~
+.DS_Store
+Thumbs.db
