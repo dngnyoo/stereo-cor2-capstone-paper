@@ -536,13 +536,22 @@
 
   \def\supervisor{#1}
 
-  \def\committeemembers{\hspace{1.6in}
-%    \centerline{\parbox[t]{0.2\textwidth}{\setstretch{1} Major Professor:\\Committee:}
-    \centerline{\parbox[t]{0.3\textwidth}{\setstretch{2} Committee Chair:\\Committee:}
-%      \hspace{1cm}\parbox[t]{0.3\textwidth}{\setstretch{1}
-      \hspace{1cm} \parbox[t]{0.3\textwidth}{\raggedleft \setstretch{2}        { #1}\\\ifthenelse{\equal{#2}{}}{}{{ #2}\\}{ #3}\\{#4}\\{ #5}\\{ #6}
-        \ifthenelse{\equal{#7}{}}{}{\\{#7}}\ifthenelse{\equal{ #8}{}}{}{\\{#8}}}}\vspace{1cm}}
-
+  \def\committeemembers{%
+    \noindent\makebox[\textwidth][c]{%
+      \parbox[t]{0.3\textwidth}{\setstretch{2}Committee Chair:\\Committee:}%
+      \hspace{1cm}%
+      \parbox[t]{0.3\textwidth}{\raggedleft\setstretch{2}%
+        #1%
+        \ifthenelse{\equal{#2}{}}{}{\\#2}%
+        \ifthenelse{\equal{#3}{}}{}{\\#3}%
+        \ifthenelse{\equal{#4}{}}{}{\\#4}%
+        \ifthenelse{\equal{#5}{}}{}{\\#5}%
+        \ifthenelse{\equal{#6}{}}{}{\\#6}%
+        \ifthenelse{\equal{#7}{}}{}{\\#7}%
+        \ifthenelse{\equal{#8}{}}{}{\\#8}%
+      }%
+    }\par\vspace{1cm}%
+  }
 
   \def\trick{%
     \ifthenelse{\equal{#2}{}}{\setlength{\addedspace}{1.3cm}}
@@ -592,7 +601,7 @@
   \centerline{Georgia State University}}
 
 % \def\approval{\\\parbox[t]{\textwidth}{\setstretch{1}
-\def\approval{\\\parbox[b]{\textwidth}{\setstretch{2}
+\def\approval{\noindent\parbox[b]{\textwidth}{\setstretch{2}
     Electronic Version Approved:\\\\\\
     Office of Graduate Studies\\
     College of Arts and Sciences\\
