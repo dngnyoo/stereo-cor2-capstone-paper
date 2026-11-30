@@ -11,8 +11,8 @@ Figure~\ref{fig:processing-pipeline} summarizes the image-based stages using a s
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical/processing_pipeline.pdf}
-\caption{Processing pipeline on December 12, 2010, 06:54 UTC (pair 459). Panels show the signed RD, detected patches after QC, assigned tracks, patches retained after filtering and unchanged recovery, and final segmented pixels. Overlays include all active structures, not a single event.}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/processing_pipeline.pdf}
+\caption{Processing pipeline on December 12, 2010, 06:54 UTC (pair 459). Panels show the signed RD, detected patches after QC, assigned tracks, patches retained after filtering and unchanged recovery, and final segmented pixels. Red boxes mark active patches, distinct colors and labels identify tracks, and green outlines mark segmented pixels. All active structures are shown.}
 \label{fig:processing-pipeline}
 \end{figure}
 
@@ -81,12 +81,12 @@ T^{*}_{k,4}=\max(T_{k,4},F_k,0.5),
 \end{equation}
 omitting $F_k$ when it is unavailable. The final P04 indicator requires an eligible patch, a score strictly greater than $T^{*}_{k,4}$, and an active P08 parent. The fixed lower bound prevents the effective threshold from falling below 0.5 in low-activity frames. The outer-annulus statistic is an empirical background proxy, not an independently measured noise distribution.
 
-Figure~\ref{fig:observed-patch-detection} illustrates fine-scale detection and the removal of small components before tracking. In this observation, 160 detected patches become 158 tracking-input patches. The archived P04 maps are shown directly; the figure does not reconstruct the P16 or P08 activation maps.
+Figure~\ref{fig:observed-patch-detection} illustrates coarse-to-fine detection and the removal of small components before tracking. P16, P08, and preliminary P04 activation are replayed using the original detector functions and archived thresholds. The replay reproduces the archived preliminary activation fraction and final P04 mask. In this observation, 160 detected patches become 158 tracking-input patches.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical/observed_patch_detection.pdf}
-\caption{Patch detection on December 12, 2010, 06:54 UTC (pair 459). The RD and stored QC-filtered P04 activation are compared with the tracking input after the small-component filter. The RD display range is approximately $\pm304.3$ DN/s.}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_patch_detection.pdf}
+\caption{Patch detection on December 12, 2010, 06:54 UTC (pair 459). Red boxes mark active patches at each scale. Panels (b)--(d) show the replayed hierarchy before the P04 background floor, panel (e) shows the verified final detection, and panel (f) shows the tracking input. The fixed RD range is $\pm600$ DN/s.}
 \label{fig:observed-patch-detection}
 \end{figure}
 
@@ -116,12 +116,12 @@ It is defined only when at least two tiles contribute and their mean exceeds $10
 
 Unavailable observations are stored with explicit status and sentinel values rather than interpreted as valid empty detections. Before tracking, eight-connected components containing fewer than eight P04 patches are removed from valid frames. The remaining components are relabeled without changing their patch scores.
 
-Figure~\ref{fig:observed-frame-qc} compares an accepted observation with two rejected observations. The spatial-QC example has normalized tile variance 0.8053, below the threshold of 1.5. The globally activated observation has a stored raw P04 state with no positive patches because the archived state does not preserve the preliminary activation map used for the global rejection. Its empty overlay must not be interpreted as an absence of preliminary activity.
+Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The valid observation has preliminary P04 activation of 2.20 percent and normalized tile variance $Q=5.366$. The globally activated observation has 2,962 active P04 patches (95.86 percent of eligible patches), exceeding the 70 percent limit. The spatial-QC example passes the global activation check (8.71 percent), but its normalized tile variance is 0.805, below 1.5. Preliminary activation is replayed from archived thresholds and checked against the recorded activation fractions. The P16 boxes show the spatial distribution of coarse-scale activation, not the excess-weight magnitudes used to calculate $Q$.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical/observed_frame_qc.pdf}
-\caption{Frame quality control on actual December 2010 RD observations. Left: valid pair 485; middle: globally activated pair 166; right: spatial-QC rejection, pair 435. The bottom row shows stored raw P04 states, not reconstructed preliminary activation. The globally rejected frame has no positive patches in that stored state. All panels use the same RD scale ($\pm484.3$ DN/s).}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_frame_qc.pdf}
+\caption{Frame quality control on actual December 2010 RD observations. Left: valid pair 485; middle: globally activated pair 166; right: spatial-QC rejection, pair 435. The bottom row shows replayed active P16 patches for the valid and spatial-QC cases and preliminary P04 patches for the global-activation case. Red boxes mark activation before rejection. All panels use the same RD scale ($\pm600$ DN/s).}
 \label{fig:observed-frame-qc}
 \end{figure}
 
@@ -201,8 +201,8 @@ Figure~\ref{fig:observed-patch-assignment} shows an actual shared component with
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical/observed_patch_assignment.pdf}
-\caption{Patch assignment on December 15, 2010 (pairs 568 and 569). Two previously tracked regions compete for the same detected component. The final stored assignment divides its 101 patches between tracks 132 (blue, 42 patches) and 133 (orange, 59 patches). The intermediate partition before fragment filtering is not shown.}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_patch_assignment.pdf}
+\caption{Patch assignment on December 15, 2010 (pairs 568 and 569). Two previously tracked regions compete for the same detected component. The final stored assignment divides its 101 patches between tracks T132 (42 patches) and T133 (59 patches), distinguished by their track colors and ID labels. The intermediate partition before fragment filtering is not shown.}
 \label{fig:observed-patch-assignment}
 \end{figure}
 
@@ -263,8 +263,8 @@ Figure~\ref{fig:observed-pixel-segmentation} compares the admitted patch support
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical/observed_pixel_segmentation.pdf}
-\caption{Pixel segmentation on December 12, 2010, 06:54 UTC (pair 459). The filtered patch support contains the final pixel mask; no expansion of patch support is applied in this configuration. Overlays are global frame unions.}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_pixel_segmentation.pdf}
+\caption{Pixel segmentation on December 12, 2010, 06:54 UTC (pair 459). The filtered patch support contains the final pixel mask; no expansion of patch support is applied in this configuration. Red boxes mark retained patches and green contours mark final segmented pixels. Overlays are global frame unions.}
 \label{fig:observed-pixel-segmentation}
 \end{figure}
 
