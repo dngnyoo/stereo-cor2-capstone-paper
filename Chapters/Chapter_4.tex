@@ -40,6 +40,15 @@ Validation & External-reference agreement measurements \\
 \end{tabular}}
 \end{table}
 
+\IfFileExists{Figures/pipeline_architecture.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/pipeline_architecture.pdf}
+\caption{Conceptual processing architecture. External reference validation follows independent catalog construction.}
+\label{fig:pipeline-architecture}
+\end{figure}
+}{}
+
 \section{Hierarchical Patch Representation}
 
 The image is divided into aligned, non-overlapping square patches of side length $s\in\{16,8,4\}$ pixels. These levels, denoted P16, P08, and P04, form grids of $16\times16$, $32\times32$, and $64\times64$ patches, respectively. Each parent patch contains four children at the next finer level. P04 is the operational unit of tracking and ownership. Pixel masks are reconstructed only after temporal association.
@@ -225,6 +234,8 @@ Let $U_{f,k}$ denote the union of observed patches belonging to family $f$ at ma
 b_{f,k}=\mathbf{1}[|U_{f,k}|\geq10].
 \end{equation}
 Admission requires an anchor and at least three consecutive manifest positions satisfying $b_{f,k}=1$. Predicted-only states do not contribute. The consecutive criterion uses manifest positions rather than elapsed seconds; missing cadence slots are not inserted as artificial frames. Track termination rules separately govern continuity across gaps and quality-control boundaries.
+
+Once admitted, a family retains its observed ownership history, including observations that do not individually meet the ten-patch criterion. The persistence gate selects family identities rather than trimming their masks to only size-qualified frames.
 
 The distinction between the eight-patch pre-tracking component filter and the ten-patch family persistence rule is intentional. The former operates on spatial components independently, whereas the latter evaluates the observed union of an associated identity over time.
 
