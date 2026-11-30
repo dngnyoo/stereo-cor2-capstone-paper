@@ -96,13 +96,12 @@ Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The accepte
 \end{figure}
 
 
-\begin{samepage}
+\newpage
 \section{Patch Tracking}
 
 \textbf{Candidate selection.}
 
 Patch tracking links eight-connected P04 components across observations. A component is described by its minimum and maximum patch-center radii, circular mean position angle (CPA), and smallest enclosing angular span. Let $U$ be the previous observed track mask and $V$ the current component. Angular differences use the shortest signed circular difference $\delta(a,b)$.
-\end{samepage}
 
 A candidate must overlap $U$, touch its eight-neighbor dilation, or satisfy all three geometry checks: its CPA lies within the track's angular ROI plus $5^\circ$; its minimum radius is no more than 30 pixels beyond the previous front; and its maximum radius is no more than 8 pixels inside the previous minimum radius.
 
