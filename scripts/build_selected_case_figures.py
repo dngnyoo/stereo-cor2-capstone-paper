@@ -123,7 +123,11 @@ def main():
             tids=np.unique(owner[mask]);tids=tids[tids>0]
             if len(tids)!=1:continue
             yy,xx=np.nonzero(mask)
-            ax.text((xx.mean()+.5)*4,(yy.mean()+.5)*4,f"T{int(tids[0])}",color=color,fontsize=8,weight="bold",ha="center",va="center",zorder=9,path_effects=[patheffects.withStroke(linewidth=2,foreground="black")])
+            cx,cy=(xx.mean()+.5)*4,(yy.mean()+.5)*4
+            dx,dy=cx-128,cy-128
+            norm=max(np.hypot(dx,dy),1.)
+            tx,ty=np.clip([cx+48*dx/norm,cy+48*dy/norm],25,231)
+            ax.annotate(f"T{int(tids[0])}",xy=(cx,cy),xytext=(tx,ty),color=color,fontsize=8,weight="bold",ha="center",va="center",zorder=9,arrowprops=dict(arrowstyle="-",color=color,lw=.85,shrinkA=3,shrinkB=3),path_effects=[patheffects.withStroke(linewidth=1.5,foreground="black")])
     def panel(ax,i,L,title,layers=(),tracks=False):
         rd=np.asarray(arrays["rd"][i],dtype=float)
         valid=arrays["valid"][i].astype(bool)&np.isfinite(rd)
