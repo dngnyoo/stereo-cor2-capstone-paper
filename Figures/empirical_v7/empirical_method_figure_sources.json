@@ -1,0 +1,260 @@
+{
+  "representative": {
+    "pair": 1617,
+    "timestamp": "2011-10-05 04:54 UTC",
+    "counts": [
+      124,
+      117,
+      117,
+      1252
+    ],
+    "rd_limit": 600.0,
+    "tracking_input": 117,
+    "final_track_ids": [
+      400,
+      405,
+      406
+    ],
+    "preliminary_active_fraction": 0.04009052699644358,
+    "activation_counts": {
+      "16": 14,
+      "8": 40,
+      "4": 124
+    }
+  },
+  "qc_examples": [
+    {
+      "pair": 1617,
+      "timestamp": "2011-10-05 04:54 UTC",
+      "status": "VALID",
+      "variance": 5.59221902844824,
+      "preliminary_active_fraction": 0.04009052699644358,
+      "preliminary_p04_count": 124,
+      "p16_count": 14,
+      "tile_means": [
+        [
+          0.6106886569283746,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.045231866835893884,
+          1.0360427534810022,
+          0.0
+        ],
+        [
+          0.019714423213507123,
+          2.213131888561516,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_active_patches": 124
+    },
+    {
+      "pair": 3641,
+      "timestamp": "2011-11-21 17:24 UTC",
+      "status": "GLOBAL_ACTIVATION",
+      "variance": 0.2061696185293711,
+      "preliminary_active_fraction": 0.8272845106934543,
+      "preliminary_p04_count": 2553,
+      "p16_count": 202,
+      "tile_means": [
+        [
+          0.405716762472834,
+          0.4191867740660743,
+          0.34140024800998864,
+          0.18274397524748562
+        ],
+        [
+          0.6089483490163942,
+          0.7516796561162725,
+          0.7551445212795064,
+          0.29979776249280216
+        ],
+        [
+          0.5210769923063973,
+          1.033995960950636,
+          0.5884900663342062,
+          0.3195018705282032
+        ],
+        [
+          0.452822869995349,
+          0.45104304945873847,
+          0.34882462345083814,
+          0.19817972468642897
+        ]
+      ],
+      "raw_active_patches": 0
+    },
+    {
+      "pair": 3100,
+      "timestamp": "2011-11-08 19:54 UTC",
+      "status": "SPATIAL_QC",
+      "variance": 1.339847769257742,
+      "preliminary_active_fraction": 0.0667098445595855,
+      "preliminary_p04_count": 206,
+      "p16_count": 29,
+      "tile_means": [
+        [
+          0.0,
+          0.14356274461923654,
+          0.21090496347998453,
+          0.0
+        ],
+        [
+          0.0,
+          0.26001233963754183,
+          0.22702428564511776,
+          0.035608566768599026
+        ],
+        [
+          0.0,
+          0.6341084004228896,
+          0.19877205880202206,
+          0.037623690023920305
+        ],
+        [
+          0.5183252980198877,
+          0.3135431503434121,
+          0.030830222629530248,
+          0.0
+        ]
+      ],
+      "raw_active_patches": 192
+    }
+  ],
+  "qc_rd_limit": 600.0,
+  "qc_selection": "Valid representative pair 1617; rejected examples selected from the three-month evaluation. Tile means verified against archived Q.",
+  "tracking_sequence": [
+    {
+      "pair": 1616,
+      "timestamp": "2011-10-05 04:24 UTC",
+      "tracks": [
+        {
+          "id": 405,
+          "patches": 75,
+          "retained": 75,
+          "pixels": 912
+        },
+        {
+          "id": 406,
+          "patches": 11,
+          "retained": 11,
+          "pixels": 152
+        }
+      ]
+    },
+    {
+      "pair": 1617,
+      "timestamp": "2011-10-05 04:54 UTC",
+      "tracks": [
+        {
+          "id": 405,
+          "patches": 90,
+          "retained": 90,
+          "pixels": 979
+        },
+        {
+          "id": 406,
+          "patches": 19,
+          "retained": 19,
+          "pixels": 273
+        }
+      ]
+    },
+    {
+      "pair": 1618,
+      "timestamp": "2011-10-05 05:24 UTC",
+      "tracks": [
+        {
+          "id": 405,
+          "patches": 106,
+          "retained": 106,
+          "pixels": 900
+        },
+        {
+          "id": 406,
+          "patches": 26,
+          "retained": 26,
+          "pixels": 337
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "rd": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_RD_DNs_per_second.npy",
+      "sha256": "e85f139f256a8ba4f1206cd6e8cf889d6b26c70aaf2f02206ecf2f55f02cb202"
+    },
+    "valid": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_pair_valid_masks.npy",
+      "sha256": "6ad67cd3ee112a46401ad0fe11d6fd110ffb96636ea11b68ecf993e0456515a5"
+    },
+    "manifest": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
+      "sha256": "ccc860d7e34afd59cd6e005f5a7b00b0e041ca8f6922db8ca83680b1987a14dd"
+    },
+    "tracking_manifest": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/live_observation_manifest.csv",
+      "sha256": "896df2915e09ed402cc6bd1bafaf0600d82284ae06bc1b8bfed7215c2f92f594"
+    },
+    "raw": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/raw/patch_state_p04.npy",
+      "sha256": "17d96567bfaeccb9dba521fff4a98fdee5bfeca3742445326a3c9a7afb3ecfa0"
+    },
+    "raw_summary": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/raw/frame_detection_summary.csv",
+      "sha256": "5dba887e12963f53d8e8c4c75dc310f0d4c0f57aadff561b4d3243135da17cce"
+    },
+    "qc": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/qc/patch_state_p04.npy",
+      "sha256": "a77327ad6e6d090d052a75b935cf3198a99480a02cffe0215e6c7c38dc075319"
+    },
+    "input": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/tracking_input_activation_p04.npy",
+      "sha256": "ad5add97c2d81cf914d9f627d9f35c4947e38a2e88c3902eb237392c75258843"
+    },
+    "labels": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/tracking_input_component_labels.npy",
+      "sha256": "4ee77790dd25e60cc37e20fc11a3887c9b6be0fda4fb3c0552cd5cc1580cc146"
+    },
+    "owners": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/track_ownership_masks.npy",
+      "sha256": "b4dff60f089b10726be31f3c1168d6ba8bd65eb5a65bd5c2958748dd7fcba1a0"
+    },
+    "admitted": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e07_o2_001/06_recovery/data/arrays/recovered_patch_masks_pipeline_b_full_day.npy",
+      "sha256": "ae943c73112be8dbc83eb1d62231effe8efc604e295ae2de1b4bc9cb69e1f190"
+    },
+    "final": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e07_o3_001/07_segmentation/data/arrays/final_pixel_segmentation_union.npy",
+      "sha256": "f11decb87c3c8c1fdaef174c36683ccde8f975c457a72e7672db8ae1f7359292"
+    },
+    "scores": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/normalized_candidate_scores.csv",
+      "sha256": "4f5b2ae281cb97aa07a147737d8763d16538ae500fa51956c3a912ab40fa09ed"
+    },
+    "qc_metrics": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/p16_spatial_diagnostics/p16_spatial_metrics.csv",
+      "sha256": "cad060430f266c95a170d61ac5e17f72b1226bf6e17b58649172a60701f136ac"
+    },
+    "qc_decisions": {
+      "path": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv",
+      "sha256": "98a8d126f4d81115fcabb7a3fb0d52b0e29dddc2eb10ea45ffc193b20c48e5f6"
+    }
+  },
+  "limitations": [
+    "P16/P08 and preliminary P04 replay use original detector helpers and saved thresholds; preliminary fractions and available final P04 masks are verified against archive.",
+    "Intermediate segmentation cores not rendered.",
+    "Tracking sequence shows two observed identities; no claim of shared-component competition."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "pair": 796,
+  "timestamp": "2010-12-20 16:24:24.005000+00:00",
+  "baseline_patches": 9,
+  "r1_patches": 63,
+  "baseline_pixels": 135,
+  "r1_pixels": 734,
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001",
+  "r1": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e10_r1_dec2010_001",
+  "selection": "Highest positive RD P95 among December frames with at least 100 baseline and added pixels; illustrative, not representative of average performance.",
+  "limitations": "Archived union masks only; no ROI or family-level attribution."
+}
