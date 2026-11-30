@@ -144,8 +144,8 @@ Annual time--PA matching assigns 542 SEEDS and 410 CACTus pairs; angular matchin
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{Figures/event_matching_agreement.pdf}
-\caption[Event agreement]{Event Dice under independent assignment policies; MVCC denotes CORSET morphology throughout.}
+\includegraphics[width=0.85\textwidth]{Figures/annual_results_v1/annual_event_matching.pdf}
+\caption[Event agreement]{Annual reference-configuration event Dice under independent assignment policies; MVCC denotes CORSET morphology throughout.}
 \label{fig:event-matching-agreement}
 \end{figure}
 
@@ -191,6 +191,13 @@ MVCC CORSET morphology & 27 & 18.81\\
 
 For the proposed method, 15 of 34 selected three-month references have a candidate within $30^\circ$, and 19 of 20 matched PAs lie within its event angular union. In the annual strict single-PA comparison, 74 of 119 references have a temporal candidate, with conditional CPA MAE $26.71^\circ$ and RMSE $38.03^\circ$. The fraction within $30^\circ$ is 73.0 percent of matched references and 45.4 percent of all strict references. Conditional errors alone do not establish overall recall.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/annual_results_v1/annual_monthly_agreement.pdf}
+\caption[Annual monthly agreement]{Monthly eligible RD observation counts and frame-weighted angular agreement of the reference configuration against SEEDS, CACTus, and MVCC. The CACTus comparison uses its liftoff proxy.}
+\label{fig:annual-monthly}
+\end{figure}
+
 \section{Recovery Ablation}
 \label{sec:recovery-results}
 
@@ -222,7 +229,42 @@ Radial bias & 0.1399 & -0.9230\\
 
 The expansion does not improve aggregate December agreement. In particular, radial bias changes from positive to negative, consistent with overextension relative to MVCC, and common-PA radial MAE increases. The proposed--SEEDS time--PA assignment gains one match, but angular assignments decrease from 30 to 29; conditional angular IoU decreases from 0.665 to 0.630. These outcomes indicate a trade-off between support expansion and localization, rather than a general improvement in CME segmentation. Some scored frame populations change under the report-union policy, so the differences are aggregate configuration comparisons rather than paired-frame estimates. Neither catalog agreement nor the visual appearance of added regions establishes their physical identity.
 
-% Annual recovery results will be inserted from the completed annual ablation archive.
+The annual ablation reproduces this pattern. Cumulative patch-observations increase from 629,822 to 1,142,466 (81.4 percent), with no original patches removed. Cumulative pixel-observations increase from 4,863,302 to 11,845,169 (143.6 percent): 6,981,896 pixels are added and 29 are removed. Patch ownership preservation does not imply pixel-mask monotonicity because the subsequent island and hole operations are recomputed. The onset-scoped event count increases from 1,362 to 1,366; this reflects changes in nonempty catalog support, not new tracking births.
+
+\begin{table}[htbp]
+\centering
+\caption{Annual recovery ablation. Profile metrics use two-degree bins and radial errors are in solar radii.}
+\label{tab:annual-recovery}
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lrr}
+\hline
+Metric & Without expansion & Ownership-aware\\
+\hline
+SEEDS angular IoU & 0.2580 & 0.2552\\
+SEEDS region IoU & 0.1730 & 0.1468\\
+CACTus angular IoU & 0.2154 & 0.2032\\
+MVCC angular IoU & 0.0832 & 0.0695\\
+MVCC region IoU & 0.0657 & 0.0445\\
+Global profile IoU & 0.0741 & 0.0561\\
+Common-PA region IoU & 0.7462 & 0.6498\\
+Front-band IoU & 0.0182 & 0.0076\\
+Radial MAE & 1.0165 & 1.4269\\
+Radial RMSE & 1.2433 & 1.6633\\
+Radial bias & 0.3325 & -0.8244\\
+\hline
+\end{tabular}}
+\end{table}
+
+Annual time-only matches change from 746 to 748 (SEEDS), 538 to 539 (CACTus), and 495 to 498 (MVCC total), with nearly unchanged Dice. Angular assignments decline from 539 to 529, 339 to 305, and 123 to 115 for SEEDS, CACTus, and MVCC morphology, respectively. Conditional matched angular IoU declines from 0.629 to 0.591, 0.607 to 0.564, and 0.631 to 0.551. The common-PA profile sample increases from 1,304 to 1,315 frames; aggregate MAE rises by approximately 40 percent and the bias reverses sign. The two periods consistently indicate poorer localization relative to the available references after expansion. These are catalog-relative findings, not independent physical accuracy measurements.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/annual_results_v1/recovery_ablation_annual.pdf}
+\caption[Annual recovery ablation]{Annual spatial agreement and radial errors before and after ownership-aware recovery. Scored populations can differ between configurations. Bias is reference minus proposed height.}
+\label{fig:annual-recovery}
+\end{figure}
+
+The reference configuration is therefore the primary benchmark for catalog agreement; ownership-aware recovery is retained as an evaluated optional extension, not as an established accuracy improvement.
 
 \section{Computational Efficiency}
 Indexed filtering reduces the original isolated size-filter time (60 min 45 s) to a combined tracking/association/filtering invocation of 54.34 s. This ratio is not an isolated filter speedup. Sparse storage preserves all 431 recovery and segmentation family masks; dense-to-sparse payload reductions are 414.3 and 437.0 times, respectively. The segmentation archive decreases from 104.21 to 0.919 MiB with 3,908 nonempty family-frame masks; payload and archive sizes are not RSS.
@@ -278,6 +320,15 @@ Overall wall time & 197.15\\
 \end{table}
 
 The 2011 reference run completes in 3 h 17 min 9 s with peak RSS of 34.95 GiB and no swap. Preprocessing and detection account for 84.6 percent of internal elapsed time. The annual inventory contains 17,143 Beacon and 18,727 Science filenames, deduplicated to 22,501. The inventory cadence estimate is 1,463.989 s in phase, not the nominal cadence itself; it is separate from the completed scientific output counts in Table~\ref{tab:benchmark-counts}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/annual_results_v1/annual_runtime.pdf}
+\caption[Annual runtime]{Annual reference-configuration elapsed time by stage group. Preprocessing and detection dominate the runtime.}
+\label{fig:annual-runtime}
+\end{figure}
+
+Reusing the annual upstream products, the ownership-aware recovery ablation completes recovery through validation in 30 min 4.64 s with peak RSS of 18.94 GiB and no swap. The recovery stage, including parent loading and output writing, takes 333.33 s. This partial-run resource measurement is not directly comparable with the full annual pipeline wall time or peak RSS.
 
 \section{Limitations}
 
