@@ -1,0 +1,38 @@
+{
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001",
+  "status": "COMPLETED",
+  "steps": [
+    {
+      "stage": "recovery",
+      "run": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e10_r1_dec2010_001/stage_runs/06_recovery",
+      "seconds": 19.086791291832924
+    },
+    {
+      "stage": "segmentation",
+      "run": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e10_r1_dec2010_001/stage_runs/07_segmentation",
+      "seconds": 15.595702454447746
+    },
+    {
+      "stage": "catalog",
+      "run": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e10_r1_dec2010_001/stage_runs/08_catalog",
+      "seconds": 87.49741974473
+    },
+    {
+      "stage": "validation",
+      "run": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e10_r1_dec2010_001/stage_runs/09_validation",
+      "seconds": 40.69128431379795
+    }
+  ],
+  "recovery": {
+    "baseline": 23365,
+    "r1": 41965,
+    "added": 18600,
+    "removed": 0
+  },
+  "segmentation": {
+    "baseline": 189990,
+    "r1": 442758,
+    "added": 252768,
+    "removed": 0
+  }
+}

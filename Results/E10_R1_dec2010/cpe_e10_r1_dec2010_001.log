@@ -1,0 +1,29 @@
+[06] recovery
+[07] segmentation
+[2026-11-30 01:56:09] [INFO] Running IslandFirstSegmentationStage (Stage 26 Algorithm)...
+[2026-11-30 01:56:15] [INFO] Final pixel segmentation complete: 442758 cumulative active pixels.
+[08] catalog
+[09] validation
+	Command being timed: "python -u -m scripts.run_r1_ablation --baseline /home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001 --out /home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e10_r1_dec2010_001 --inner-radius-px 16.326 --optimized"
+	User time (seconds): 81.54
+	System time (seconds): 2.44
+	Percent of CPU this job got: 49%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:50.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1607448
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 281363
+	Voluntary context switches: 22010
+	Involuntary context switches: 349
+	Swaps: 0
+	File system inputs: 342872
+	File system outputs: 344976
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
