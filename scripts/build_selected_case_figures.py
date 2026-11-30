@@ -106,7 +106,7 @@ def main():
         return float(VMAX_RD)
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"pdf.fonttype":42})
     teal="#00FF66"; orange="#ff0000"; blue="#00e5ff"
-    def boxes(ax,mask,color,grid=False):
+    def boxes(ax,mask,color,grid=False,linewidth=None):
         mask=np.asarray(mask,dtype=bool)
         size=256//mask.shape[0]
         if grid:
@@ -115,7 +115,7 @@ def main():
             ax.add_collection(LineCollection(lines,colors="black",linewidths=.12,alpha=.12,zorder=2))
         yy,xx=np.nonzero(mask)
         if len(xx):
-            ax.add_collection(PatchCollection([Rectangle((x*size,y*size),size,size) for y,x in zip(yy,xx)],facecolor="none",edgecolor=color,linewidth=.58 if size==4 else .8,zorder=4))
+            ax.add_collection(PatchCollection([Rectangle((x*size,y*size),size,size) for y,x in zip(yy,xx)],facecolor="none",edgecolor=color,linewidth=linewidth if linewidth is not None else (.58 if size==4 else .8),zorder=4))
     def track_labels(ax,owner,layers):
         for mask,color,_ in layers:
             mask=np.asarray(mask,dtype=bool)
@@ -219,7 +219,8 @@ def main():
         v=float(r.normalized_variance)
         panel(axes[0,j],k,Lq,name)
         axes[0,j].set_xlabel(ts(k),fontsize=8)
-        panel(axes[1,j],k,Lq,"Preliminary P04",[(pre_maps[4],"red",1)])
+        panel(axes[1,j],k,Lq,"")
+        boxes(axes[1,j],pre_maps[4],"red",grid=False,linewidth=.22 if j==1 else .48)
         axes[1,j].set_xlabel("g = %.1f%% %s 70%%"%(100*fraction,">=" if j==1 else "<"),fontsize=8)
         z,_,_,_=_smooth_and_z(np.asarray(arrays["rd"][k],dtype=np.float64),np.asarray(arrays["valid"][k],dtype=bool),denoiser="gaussian")
         score,eligible=_scores(z,np.asarray(arrays["valid"][k],dtype=bool),16,score_mode="abs")
@@ -243,23 +244,28 @@ def main():
     for j in (0,2):
         ax=axes[2,j]
         im=ax.imshow(relative[j],origin="lower",extent=(0,256,0,256),cmap=cm,vmin=0,vmax=vmax,interpolation="nearest")
-        ax.set_title("Relative tile weight")
+        ax.set_title("")
         ax.set(xticks=[],yticks=[],aspect="equal")
         for edge in range(0,257,64):
             ax.axhline(edge,color="white",lw=.7);ax.axvline(edge,color="white",lw=.7)
         ax.set(xlim=(0,256),ylim=(0,256))
-        for y in range(4):
-            for x in range(4):
-                v=relative[j][y,x]
-                if np.isfinite(v):
-                    ax.text(32+64*x,32+64*y,f"{v:.1f}",ha="center",va="center",fontsize=8,color="white" if v>vmax*.65 else "black")
-        ax.set_xlabel("Q = %.3f %s 1.5"%(qa[j]["variance"],">=" if j==0 else "<"),fontsize=8)
+        for spine in ax.spines.values(): spine.set_visible(False)
+        ax.set_xlabel(r"$Q$ = %.3f %s 1.5"%(qa[j]["variance"],"≥" if j==0 else "<"),fontsize=9)
     axes[2,1].axis("off")
-    axes[2,1].text(.5,.55,"Spatial QC not applied\n(already rejected)",ha="center",va="center",transform=axes[2,1].transAxes,fontsize=9)
-    cax=fig.add_axes([.37,.065,.26,.016])
-    fig.colorbar(im,cax=cax,orientation="horizontal",label="Tile excess / frame mean")
-    fig.subplots_adjust(wspace=.08,hspace=.30,bottom=.14,top=.95)
-    fig.text(.5,.01,"Red boxes: preliminary activation | RD: -600 to +600 DN/s | Gray tiles: ineligible",ha="center",fontsize=8)
+    axes[2,1].text(.5,.55,"Not evaluated",ha="center",va="center",transform=axes[2,1].transAxes,fontsize=10,color="#555555")
+    axes[2,1].text(.5,.45,"Early global rejection",ha="center",va="center",transform=axes[2,1].transAxes,fontsize=8,color="#555555")
+    fig.subplots_adjust(left=.13,right=.985,wspace=.09,hspace=.30,bottom=.20,top=.94)
+    for row,label in enumerate(("Running difference","Preliminary P04","Relative tile weight")):
+        pos=axes[row,0].get_position()
+        fig.text(.038,(pos.y0+pos.y1)/2,label,rotation=90,ha="center",va="center",fontsize=9,weight="medium")
+    for j,(label,color) in enumerate((("ACCEPTED","#23744b"),("REJECTED","#a83232"),("REJECTED","#a83232"))):
+        pos=axes[2,j].get_position()
+        fig.text((pos.x0+pos.x1)/2,.147,label,ha="center",va="center",fontsize=9,weight="bold",color=color)
+    cax=fig.add_axes([.38,.092,.35,.014])
+    cb=fig.colorbar(im,cax=cax,orientation="horizontal")
+    cb.set_label("Tile excess / frame mean",fontsize=8,labelpad=3)
+    cb.ax.tick_params(labelsize=8,length=2)
+    fig.text(.55,.015,"Red outlines: active P04 patches  |  RD: ±600 DN/s  |  Gray: ineligible tiles",ha="center",fontsize=8)
     save(fig,"observed_frame_qc")
     audit["qc_examples"]=qa
     audit["qc_rd_limit"]=Lq
