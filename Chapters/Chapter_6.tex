@@ -193,7 +193,7 @@ MVCC CORSET morphology & 27 & 18.81\\
 For the proposed method, 15 of 34 selected references have a candidate within $30^\circ$, and 19 of 20 matched PAs lie within its event angular union. Conditional errors alone do not establish overall recall.
 
 \section{Computational Efficiency}
-E07 indexed gating reduces the original isolated gate time (60 min 45 s) to a combined tracking/association/gating invocation of 54.34 s. This ratio is not an isolated gate speedup. Sparse storage preserves all 431 recovery and segmentation family masks; dense-to-sparse payload reductions are 414.3 and 437.0 times, respectively. The segmentation archive decreases from 104.21 to 0.919 MiB with 3,908 nonempty family-frame masks; payload and archive sizes are not RSS.
+E07 indexed filtering reduces the original isolated size-filter time (60 min 45 s) to a combined tracking/association/filtering invocation of 54.34 s. This ratio is not an isolated filter speedup. Sparse storage preserves all 431 recovery and segmentation family masks; dense-to-sparse payload reductions are 414.3 and 437.0 times, respectively. The segmentation archive decreases from 104.21 to 0.919 MiB with 3,908 nonempty family-frame masks; payload and archive sizes are not RSS.
 
 \begin{table}[htbp]
 \centering
@@ -220,7 +220,7 @@ Validation & 1,009.24 & 166.56 & 115.45 GiB & 4.94 GiB\\
 
 E08 completes all nine stages in 977.86 s versus 1,350.39 s originally, with peak RSS falling from 7.72 to 2.93 GiB (27.6 percent wall-time and approximately 62 percent RSS reductions). Preprocessing and detection account for about 91 percent of optimized internal execution time. Timing includes filesystem/cache effects and differences in validation scope.
 
-E07 tracking/gating regression yields 13 byte-identical files and two floating-point tables agreeing within $10^{-12}$. E08 reproduces 20 selected upstream artifacts and 13 validation CSVs byte for byte. Reference repair preserves all 13 validation CSVs for each of E04 and E05. Equivalence applies to tested artifacts, not all possible inputs.
+E07 tracking/filtering regression yields 13 byte-identical files and two floating-point tables agreeing within $10^{-12}$. E08 reproduces 20 selected upstream artifacts and 13 validation CSVs byte for byte. Reference repair preserves all 13 validation CSVs for each of E04 and E05. Equivalence applies to tested artifacts, not all possible inputs.
 
 \section{Annual Evaluation and Limitations}
 The 2011 inventory contains 17,143 Beacon and 18,727 Science filenames, deduplicated to 22,501. Readable headers support a common cadence phase of 1,463.989 s (monthly range 1,463.989--1,463.991 s). Before warmup, 15,017 observations yield 14,573 consecutive pairs. This is inventory evidence, not completed calibrated-image or scientific output. Annual results remain to be incorporated after verification.
