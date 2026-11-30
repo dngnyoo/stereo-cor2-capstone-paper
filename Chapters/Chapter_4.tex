@@ -1,29 +1,273 @@
 \chapter{PROPOSED METHODOLOGY}
 \label{chap:methods}
-% Draft outline; content pending verification.
+
+This chapter presents a deterministic framework for converting localized brightness changes into temporally associated CME masks. The evaluated configuration uses the D4 hierarchical detector, the A5b-NR2 multi-component tracker, identity association, birth and persistence gates, identity recovery, and island-first pixel segmentation. The distinction between detection, ownership, and segmentation is fundamental: a detected patch is evidence of activity, not necessarily evidence of a distinct CME.
+
 \section{Problem Formulation}
-% TODO: Write and verify against research evidence.
+
+Let $\Omega=\{0,\ldots,255\}^2$ be the image raster and let $\{(R_k,W_k,t_k)\}_{k=1}^{N}$ denote the ordered running-difference observations, validity masks, and pair-end timestamps defined in Chapter~\ref{chap:data}. The objective is to derive a collection of candidate event masks $M_{f,k}:\Omega\rightarrow\{0,1\}$, indexed by event family $f$ and observation $k$, together with persistent identities and apparent image-plane measurements.
+
+The global segmentation is the union
+\begin{equation}
+M_k=\bigvee_{f\in\mathcal{F}} M_{f,k},
+\end{equation}
+where $\mathcal{F}$ is the set of admitted families. A zero mask denotes no assigned segmented pixels in that representation; it is not independent evidence that no physical CME occurred. Observation availability is retained separately. No annotated masks or external catalog labels are required to construct these outputs.
 
 \section{Pipeline Overview}
-% TODO: Write and verify against research evidence.
+
+The framework separates observational preprocessing from scientific detection and event construction. Table~\ref{tab:method-stages} summarizes its principal intermediate products. External validation is performed only after the event catalog has been constructed; catalog records do not determine candidate scores or ownership assignments.
+
+\begin{table}[htbp]
+\centering
+\caption{Processing stages and their principal outputs.}
+\label{tab:method-stages}
+{\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+\hline
+Stage & Output \\
+\hline
+Preprocessing & Aligned signed differences, validity masks, timestamps \\
+Detection and QC & Hierarchical activation and observation status \\
+Tracking & Exclusive patch ownership and temporal histories \\
+Association & Track-to-family membership \\
+Gates & Admitted family identities and qualified observations \\
+Recovery & Family-associated patch regions \\
+Segmentation & Family pixel masks and their union \\
+Catalog & Apparent angular extent, front height, and kinematics \\
+Validation & External-reference agreement measurements \\
+\hline
+\end{tabular}}
+\end{table}
 
 \section{Hierarchical Patch Representation}
-% TODO: Write and verify against research evidence.
+
+The image is divided into aligned, non-overlapping square patches of side length $s\in\{16,8,4\}$ pixels. These levels, denoted P16, P08, and P04, form grids of $16\times16$, $32\times32$, and $64\times64$ patches, respectively. Each parent patch contains four children at the next finer level. P04 is the operational unit of tracking and ownership. Pixel masks are reconstructed only after temporal association.
+
+For a patch $P$, the valid fraction is
+\begin{equation}
+v_k(P)=\frac{1}{|P|}\sum_{\mathbf{x}\in P} W_k(\mathbf{x}).
+\end{equation}
+A patch is eligible for scoring when at least half its pixels are valid and a finite score can be calculated. The hierarchy preserves coarse spatial context while permitting localization at a finer scale.
 
 \section{Adaptive Detection}
-% TODO: Write and verify against research evidence.
+
+\subsection{Validity-Aware Gaussian Smoothing}
+
+Let $G_{\sigma}$ denote the discrete Gaussian smoothing operator with $\sigma=1$ pixel and zero boundary extension. The normalized convolution used by the detector is
+\begin{equation}
+L_k(\mathbf{x})=
+\frac{[G_{\sigma}*(W_kR_k)](\mathbf{x})}
+     {[G_{\sigma}*W_k](\mathbf{x})},
+\end{equation}
+evaluated on valid pixels with a positive denominator. This prevents zero-filled invalid pixels from directly depressing the smoothed intensity near mask boundaries.
+
+Using the finite smoothed values on the valid domain, the detector computes their mean $\mu_k$ and population standard deviation $\sigma_k$:
+\begin{equation}
+Z_k(\mathbf{x})=\frac{L_k(\mathbf{x})-\mu_k}{\sigma_k}.
+\label{eq:frame-z}
+\end{equation}
+A frame with insufficient data or nonpositive standard deviation cannot supply a valid detection. The standardization itself is mean--standard-deviation based, not median--MAD based; robustness enters through the subsequent patch statistic and temporal threshold.
+
+\subsection{Patch Activity and Causal Threshold}
+
+For each eligible patch, the activity score is the 95th percentile of the absolute standardized values over its valid pixels:
+\begin{equation}
+q_{k,s}(P)=Q_{0.95}\left(\{|Z_k(\mathbf{x})|:
+\mathbf{x}\in P,\ W_k(\mathbf{x})=1\}\right).
+\end{equation}
+Both positive and negative changes therefore contribute to detection. The positive signed evidence is subsequently used for pixel refinement.
+
+For scale $s$, let $\mathcal{H}_{k,s}$ contain all eligible raw patch scores from strictly earlier observations with timestamps in $[t_k-24\,{\rm h},t_k)$. With $m_{k,s}=\operatorname{median}(\mathcal{H}_{k,s})$, the threshold is
+\begin{equation}
+T_{k,s}=m_{k,s}+3(1.4826)
+\operatorname{median}_{q\in\mathcal{H}_{k,s}}|q-m_{k,s}|.
+\label{eq:t24}
+\end{equation}
+The scaled median absolute deviation provides a robust measure of the recent score distribution. The current frame is excluded from this pool. Raw eligible scores are added to history after processing even when the frame is subsequently rejected by activity-based quality control. The detector requires 24 hours of elapsed acquisition context and nonempty finite threshold histories before producing valid activations.
+
+\subsection{Coarse-to-Fine Gating and Background Floor}
+
+Define the preliminary threshold indicator $B_{k,s}(P)=\mathbf{1}[q_{k,s}(P)>T_{k,s}]$ for eligible patches and zero otherwise. With $\pi(P)$ denoting a patch's immediate parent, hierarchical gating is
+\begin{align}
+H_{k,16}(P)&=B_{k,16}(P),\\
+H_{k,8}(P)&=B_{k,8}(P)H_{k,16}(\pi(P)),\\
+H_{k,4}^{(0)}(P)&=B_{k,4}(P)H_{k,8}(\pi(P)).
+\end{align}
+No neighboring-parent expansion is applied in D4.
+
+For frames passing the preliminary global activation check described below, a frame-specific background floor is calculated from the eligible P04 scores in an outer annulus. The annulus uses patch centers measured relative to the fixed raster center $(128,128)$, with radii from 88 to 116 pixels. If at least three eligible samples are available, their 95th percentile defines $F_k$. The effective P04 threshold is
+\begin{equation}
+T^{*}_{k,4}=\max(T_{k,4},F_k,0.5),
+\label{eq:effective-p04}
+\end{equation}
+omitting $F_k$ when it is unavailable. The final P04 indicator requires an eligible patch, a score strictly greater than $T^{*}_{k,4}$, and an active P08 parent. The fixed lower bound prevents the effective threshold from falling below 0.5 in low-activity frames. The outer-annulus statistic is an empirical background proxy, not an independently measured noise distribution.
 
 \section{Quality Control}
-% TODO: Write and verify against research evidence.
+
+\subsection{Global Activation}
+
+Before imposing the P04 background floor, the detector measures the fraction of eligible P04 patches passing the preliminary hierarchy:
+\begin{equation}
+g_k=\frac{\sum_P H_{k,4}^{(0)}(P)}
+{|\{P:P\text{ is eligible at P04}\}|}.
+\end{equation}
+A valid frame with $g_k\geq0.70$ is marked as globally activated and becomes unavailable to tracking. This order prevents a subsequent floor from concealing a widespread preliminary response.
+
+\subsection{Spatial Concentration of Coarse-Scale Activity}
+
+A second quality-control statistic measures spatial variation in coarse-scale activity rather than its total extent. For eligible P16 patches, define excess weights
+\begin{equation}
+e_k(P)=\max(q_{k,16}(P)-T_{k,16},0).
+\end{equation}
+The positive excess weights are clipped at their 95th percentile (zero when no positive excess exists). The $16\times16$ P16 grid is partitioned into non-overlapping $4\times4$ tiles. For each tile $j$ with at least four eligible P16 patches, let $u_j$ be the mean clipped excess over eligible patches, including zero excesses. The normalized weighted tile variance is
+\begin{equation}
+Q_k=\frac{\operatorname{Var}_j(u_j)}{(\operatorname{Mean}_j(u_j))^2}.
+\label{eq:p16-qc}
+\end{equation}
+It is defined only when at least two tiles contribute and their mean exceeds $10^{-10}$. A previously valid observation is marked spatially unavailable if $Q_k$ is finite and less than 1.5. Undefined values do not trigger this rule. The statistic is intended to distinguish localized activity from relatively homogeneous responses, but it may also reject spatially diffuse physical events.
+
+Unavailable observations are stored with explicit status and sentinel values rather than interpreted as valid empty detections. Before tracking, eight-connected components containing fewer than eight P04 patches are removed from valid frames. The remaining components are relabeled without changing their patch scores.
 
 \section{Temporal Tracking}
-% TODO: Write and verify against research evidence.
+
+\subsection{Candidate Geometry and Eligibility}
+
+The A5b-NR2 tracker associates eight-connected P04 components with persistent track identities. For each component, geometry is summarized by its minimum and maximum patch-center radii, circular mean position angle (CPA), and minimal circular enclosing angular span. Let $U$ be a track's last observed patch mask and $V$ a current candidate component. Write $\theta_V$ for the candidate CPA and $(\theta_{\rm ROI},h)$ for the track's adaptive angular region of interest.
+
+Define signed circular angular difference as
+\begin{equation}
+\delta(a,b)=((a-b+180)\bmod360)-180.
+\end{equation}
+A component is provisionally eligible if it directly overlaps $U$, intersects the eight-neighbor dilation of $U$, or satisfies both
+\begin{align}
+|\delta(\theta_V,\theta_{\rm ROI})|&\leq h+5^\circ,\\
+r_{\min,V}&\leq r_{\rm front,prev}+30,\\
+r_{\max,V}&\geq r_{\min,prev}-8.
+\end{align}
+The radial quantities are in analysis-image pixels. These permissive eligibility conditions precede evidence scoring and final ownership assignment.
+
+\subsection{Normalized Evidence Score}
+
+The candidate score combines spatial continuity $C$, angular consistency $A$, kinematic consistency $K$, and detection confidence $D$:
+\begin{equation}
+S=(CAKD)^{1/4}.
+\label{eq:nr-score}
+\end{equation}
+The implementation evaluates this geometric mean in log space. The terms are bounded positive quantities, not calibrated probabilities.
+
+For nonempty previous and candidate masks, spatial continuity is defined by three contact regimes:
+\begin{equation}
+C=
+\begin{cases}
+0.5+0.5\frac{2|U\cap V|}{|U|+|V|},& |U\cap V|>0,\\
+0.3+0.2f_{\rm adj},& \text{adjacent without overlap},\\
+0.3\exp[-(d-1)_+^2/(2\cdot4^2)],&\text{otherwise},
+\end{cases}
+\end{equation}
+where $f_{\rm adj}$ is the intersection count with the dilated previous mask divided by the smaller mask size, capped at one; $d$ is the minimum Euclidean separation in patch-grid units; and $(x)_+=\max(x,0)$. The non-contact term is bounded below by $10^{-4}$, and an uninitialized or empty mask uses the fallback 0.5.
+
+For tracked CPA $\hat{\theta}$, angular consistency is
+\begin{equation}
+A=\exp\left[-\frac{\delta(\theta_V,\hat{\theta})^2}{2\sigma_A^2}\right],
+\qquad \sigma_A=\max(12,\min(30,h/2)),
+\end{equation}
+with angles in degrees and a lower score bound of $10^{-4}$.
+
+Kinematic consistency predicts a radial front using prior observed track history. With two previous observed track states, the estimated velocity is the last radial difference divided by elapsed seconds, clipped to $[0,0.025]$ pixels/s. With insufficient history, the nominal velocity is 0.005 pixels/s. For prediction $\hat r=r_{\rm prev}+\hat v\Delta t$,
+\begin{equation}
+K=\exp\left[-\frac{(r_{\max,V}-\hat r)^2}{2\sigma_K^2}\right],
+\end{equation}
+where $\sigma_K=\max(8,0.15\hat r)$ with velocity history and $\max(12,0.25\hat r)$ otherwise. The score is bounded below by $10^{-4}$. These internal front states can include a retained previous front when an inward displacement is rejected; they are not the final catalog measurements.
+
+Detection confidence uses the median candidate patch activity $\tilde q_V$ relative to the effective detector threshold:
+\begin{equation}
+D=0.5+0.5\left(1-\exp\left[-\frac{(\tilde q_V-T^{*}_{k,4})_+}
+{\max(1,T^{*}_{k,4})}\right]\right).
+\end{equation}
+The tracker reconstructs patch activity from its cached absolute standardized image using the zero-based order-statistic index 14 of the 16 patch entries, with invalid entries represented by NaN before partitioning. This is not exactly the interpolated valid-only percentile used in detection. A fallback confidence of 0.5 is used when the required scores or finite threshold are unavailable, or the candidate is empty.
+
+\subsection{Competing Ownership and Multi-Component Assignment}
+
+When multiple tracks claim one component, direct temporal overlap takes priority over non-overlapping claims. If exactly one claimant has direct overlap, it wins. If none has direct overlap, the highest normalized score wins, with smaller track ID resolving ties. If multiple claimants directly overlap, the component is partitioned patch by patch.
+
+For patch position angle $\theta_p$, track $i$ with previous angular span $w_i$ (bounded below by the configured minimum width), and component score $S_i$, the partition cost is
+\begin{equation}
+d_i(p)=\frac{|\delta(\theta_p,\hat\theta_i)|}{w_iS_i^\beta},
+\label{eq:voronoi}
+\end{equation}
+with $\beta=1$ in the evaluated configuration. The smallest cost wins; higher score and then smaller track ID resolve ties. Disconnected partition fragments are reduced to the subcomponent with greatest previous-mask overlap, and its evidence score is recomputed.
+
+Tracks are processed in descending order of their best remaining candidate score, and candidates within each track are likewise processed in score order. Already assigned patches cannot be assigned again. Continuity checks require temporal contact or compatible angular and radial geometry. Multiple accepted components may belong to a single track. The resulting integer ownership raster assigns at most one track ID to each active patch, distinguishing spatial connected-component labels from persistent event identities.
+
+\subsection{Track Birth, Update, and Termination}
+
+After continuation assignments, unclaimed patches are relabeled into eight-connected components. A new track is initialized only when its minimum patch-center radius is at most 30 pixels. Its initial CPA and angular span determine the adaptive region of interest.
+
+For an observed union of accepted components with circular mean CPA $\theta_{\rm obs}$ and angular span $w_{\rm obs}$, the next region is centered at $\theta_{\rm obs}$ with half-width
+\begin{equation}
+h_{\rm new}=\max(h_0,w_{\rm obs}/2+p_0),
+\end{equation}
+where $h_0$ and $p_0$ are configured minimum half-width and padding. The tracked CPA is updated by circular exponential smoothing,
+\begin{equation}
+\hat\theta_{\rm new}=(\hat\theta+\alpha\delta(\theta_{\rm obs},\hat\theta))\bmod360.
+\end{equation}
+The outermost accepted component supplies the observed front if its radial displacement is at least $-4$ pixels. Otherwise the preceding front is retained as a predicted front; this rule does not remove the accepted ownership mask.
+
+The evaluated configuration terminates tracks on global-activation or spatial-QC boundaries. Other unavailable observations do not increment the missed-frame count; a sufficiently long gap between usable observations terminates active tracks. A usable observation without accepted components increments the missed-frame count, with termination at the configured limit of one in the evaluated configuration. Such a state carries no observed ownership.
 
 \section{Track Filtering and Association}
-% TODO: Write and verify against research evidence.
+
+The tracker already permits multiple components per identity. The evaluated association stage therefore maps each track to one candidate family, without merging separate tracks. A family must contain a solar-root anchor whose first observed minimum radius is at most 30 pixels. This is an image-plane birth criterion, not a determination of the actual solar source location.
+
+Let $U_{f,k}$ denote the union of observed patches belonging to family $f$ at manifest position $k$. The size-qualified indicator is
+\begin{equation}
+b_{f,k}=\mathbf{1}[|U_{f,k}|\geq10].
+\end{equation}
+Admission requires an anchor and at least three consecutive manifest positions satisfying $b_{f,k}=1$. Predicted-only states do not contribute. The consecutive criterion uses manifest positions rather than elapsed seconds; missing cadence slots are not inserted as artificial frames. Track termination rules separately govern continuity across gaps and quality-control boundaries.
+
+The distinction between the eight-patch pre-tracking component filter and the ten-patch family persistence rule is intentional. The former operates on spatial components independently, whereas the latter evaluates the observed union of an associated identity over time.
 
 \section{Signal Recovery}
-% TODO: Write and verify against research evidence.
+
+The framework includes an explicit post-gate recovery interface through which alternative methods may expand event-associated patch regions. In the evaluated configuration, recovery is the identity operation:
+\begin{equation}
+E_{f,k}=U_{f,k},\qquad E_k=\bigvee_{f\in\mathcal F}E_{f,k}.
+\end{equation}
+No additional patch, gap interpolation, dilation, or reassignment is introduced. Consequently, the reported evaluation does not establish the effectiveness of an expansive recovery algorithm. The recovery interface is retained to separate any future expansion from the original ownership and admission decisions.
 
 \section{Pixel-Level Segmentation}
-% TODO: Write and verify against research evidence.
+
+Each admitted patch mask is expanded to pixel resolution by repeating its Boolean value over the corresponding $4\times4$ block. Let $\mathcal{U}$ denote this upsampling operator and let $V_k^{*}$ denote the cached usable pixel domain. The effective region of interest is
+\begin{equation}
+B_k=\mathcal{U}(E_k)\land V_k^{*}\land
+\mathbf{1}[22\leq r(\mathbf{x})\leq122.5].
+\end{equation}
+Here $r$ is the WCS-derived image-plane radius in pixels. The implementation reconstructs the smoothed standardized image in the tracking-input cache using the same conceptual smoothing and standardization procedure as detection, with its own numerical precision. Denote this cached image by $Z_k^{*}$.
+
+The initial pixel core is $B_k\land\mathbf{1}[Z_k^{*}>0]$. Eight-connected islands smaller than 16 pixels are discarded. Holes are identified by binary hole filling of the retained islands, labeled with eight-connectivity, and included only if their area is at most 16 pixels. The final result is intersected again with $B_k$. If $\mathcal{I}_{16}$ denotes island retention and $\mathcal{H}_{16}$ denotes this restricted hole-filling operation, the global mask is
+\begin{equation}
+M_k=B_k\land\mathcal{H}_{16}
+\left(\mathcal{I}_{16}(B_k\land\mathbf{1}[Z_k^{*}>0])\right).
+\end{equation}
+Family-specific masks are obtained by restricting the global result to each family's upsampled region:
+\begin{equation}
+M_{f,k}=M_k\land\mathcal{U}(E_{f,k}).
+\end{equation}
+Island filtering is thus performed globally before assigning pixels to individual families, not independently for each family. The final masks represent positive difference structures associated with admitted patch regions; they are not filled physical CME envelopes and may omit faint or negative-difference structures. Apparent morphology and kinematics are derived separately from these masks as described in Chapter~\ref{chap:catalog}.
+
+\section{Scalable Mask Representation}
+
+Continuous processing introduces a computational problem independent of the scientific rules. A dense Boolean family-mask tensor requires $FNhw$ Boolean entries for $F$ families, $N$ observations, and raster dimensions $h\times w$. Most family masks are empty outside the corresponding event's observed lifetime.
+
+Define $\mathcal{A}_f=\{k:|M_{f,k}|>0\}$. The sparse representation stores the original shape, the ordered indices in $\mathcal{A}_f$, and their Boolean rasters. Reconstruction is defined by
+\begin{equation}
+\widetilde M_{f,k}=
+\begin{cases}
+M_{f,k},&k\in\mathcal{A}_f,\\
+0,&k\notin\mathcal{A}_f.
+\end{cases}
+\end{equation}
+Thus $\widetilde M_{f,k}=M_{f,k}$ for every family and observation. Mask payload storage becomes proportional to $hw\sum_f|\mathcal{A}_f|$, in addition to indices and metadata. This is frame-sparse storage, not spatial compression or approximation of mask boundaries.
+
+The continuous identity-recovery and segmentation implementations use this representation, and the catalog reader processes active frames in ascending manifest order. Gate evaluation similarly indexes observed track-frame membership instead of repeatedly scanning all possible family-frame combinations. Global union masks remain dense. Legacy dense archives remain readable by the standard parent loaders. The scientific equivalence of the optimized implementation is evaluated through mask equality and output-table regression in Chapter~\ref{chap:results}; the storage argument alone does not guarantee correctness of an implementation.
