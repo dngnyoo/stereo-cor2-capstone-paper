@@ -1,17 +1,133 @@
 \chapter{DATA AND PREPROCESSING}
 \label{chap:data}
-% Draft outline; content pending verification.
+
+The proposed framework operates on a sequence of geometrically aligned running-difference observations. This chapter describes the construction of that sequence from archived COR2 FITS files, including the selection of compatible observations, exposure normalization, alignment, and explicit handling of invalid pixels. These operations precede the detection and tracking procedures described in Chapter~\ref{chap:methods}.
+
 \section{STEREO-A COR2 Observations}
-% TODO: Write and verify against research evidence.
+
+COR2 is the outer white-light coronagraph of the SECCHI instrument suite aboard STEREO \citep{howard2008}. Its approximate field of view extends from 2.5 to 15 solar radii. White-light observations reveal changes in coronal brightness associated with electron scattering, but do not directly identify the physical boundaries of individual CMEs. The present analysis is restricted to the STEREO-A viewing geometry and to two-dimensional image-plane structures.
+
+The computational domain is a $256\times256$ raster corresponding to the low-resolution D7 observational product. At this resolution, diffuse structures may be represented by relatively few pixels, and image registration errors can produce brightness differences comparable to genuine transient signals. Preprocessing is therefore intended to establish a consistent geometric and numerical representation before the detection algorithm is applied.
 
 \section{Science and Beacon Data Products}
-% TODO: Write and verify against research evidence.
+
+Input FITS files are obtained from the NASA STEREO Science Center archives. The Science archive and the near-real-time Beacon archive are distinct sources of observational files. The present retrospective framework uses the D7 product from both archives, rather than combining arbitrary Science and Beacon image resolutions. The Science and Beacon archive directories are, respectively,
+\begin{quote}
+\small
+\url{https://stereo-ssc.nascom.nasa.gov/data/ins_data/secchi/L0/a/img/cor2/}
+
+\url{https://stereo-ssc.nascom.nasa.gov/data/beacon/ahead/secchi/img/cor2/}
+\end{quote}
+
+For the local dual-archive input used in the continuous-period experiments, candidate filenames are restricted to those containing the D7 COR2 identifier. Where the same filename exists in both source directories, the Science copy is preferred; the Beacon copy is retained as a fallback when no Science copy exists. Thus, the analysis targets the low-resolution Beacon-related observational product but the retrospective input sequence is not necessarily composed exclusively of files retrieved from the Beacon archive. The archive-selection policy does not establish radiometric equivalence between copies, and the present experiments should not be interpreted as a measurement of operational Beacon-only availability or latency.
 
 \section{Data Acquisition}
-% TODO: Write and verify against research evidence.
+
+\subsection{Observation Inventory}
+
+Each analysis run specifies an inclusive UTC evaluation period and a preceding acquisition context. The standard configuration allows preceding warmup days so that temporal processing can begin before the evaluation interval. FITS metadata are inspected to record the observation timestamp, image dimensions, instrument identification, exposure time, polarization metadata, and the presence of basic World Coordinate System (WCS) keywords. Files outside the requested acquisition dates are excluded. Observation identities, source paths, and the selected image pairs are recorded in a machine-readable input manifest.
+
+The authoritative observation time is the FITS \texttt{DATE-OBS} value, rather than the timestamp encoded in the filename. The latter is independently checked against the header with a tolerance of one second. Duplicate or non-increasing observation timestamps are rejected rather than silently incorporated into the selected sequence.
+
+\subsection{Cadence Selection}
+
+A regular temporal interval reduces the variation in running-difference appearance caused by differences in image separation. The target cadence is $T=1800$ s. Let $s_i$ denote the UTC time of observation $i$, expressed in seconds since midnight, including its fractional component, and let $\phi\in[0,T)$ denote a candidate cadence phase. The circular phase distance is
+\begin{equation}
+d_T(s_i,\phi)=\min\left(
+ \left|(s_i\bmod T)-\phi\right|,
+ T-\left|(s_i\bmod T)-\phi\right|
+\right).
+\label{eq:phase-distance}
+\end{equation}
+An observation is eligible for the phase-selected sequence if $d_T(s_i,\phi)\leq2$ s.
+
+When the phase is not explicitly configured, the implementation evaluates the observed phases and selects the phase producing the largest number of valid consecutive pairs. Ties are resolved by the number of selected observations and subsequently by the earliest phase. The phase is inferred from the acquisition interval, not from CME labels or external catalog agreement. Consequently, this retrospective selection procedure is not itself a strictly online acquisition policy.
+
+Let $t_{i-1}$ and $t_i$ denote consecutive timestamps in the phase-selected sequence. A running-difference pair is formed only if
+\begin{equation}
+\left|(t_i-t_{i-1})-1800\right|\leq2\ {\rm s}.
+\label{eq:cadence-pair}
+\end{equation}
+A longer interval consistent with missing cadence slots is recorded as a gap, and no difference image is generated across it. This avoids treating a difference spanning multiple missing observations as equivalent to a nominal 30-minute difference. Pair indices identify accepted observations in processing order; they are not a substitute for elapsed physical time.
 
 \section{Calibration and Alignment}
-% TODO: Write and verify against research evidence.
+
+\subsection{Exposure-Normalized Detector Counts}
+
+The preprocessing procedure retains detector-count units rather than converting the observations to mean solar brightness (MSB). It first trims each image using the retained SECCHI trimming procedure and obtains the corresponding updated FITS header. Let $D_i(\mathbf{x})$ be the trimmed detector image at pixel $\mathbf{x}$, $e_i>0$ its exposure time, and $b_i$ the estimated detector bias in digital numbers (DN). With $\mathcal{S}_i$ denoting the header-dependent correction for onboard processing (SEBIP), the corrected image is represented as
+\begin{equation}
+I_i(\mathbf{x})=
+\mathcal{S}_i\left(\frac{D_i(\mathbf{x})}{e_i}\right)
+-\frac{b_i}{e_i}.
+\label{eq:count-calibration}
+\end{equation}
+The order of operations follows the implementation: trimming, exposure normalization, SEBIP correction, and subtraction of the exposure-normalized bias. Invalid exposure times and unusable calibration metadata are treated as errors.
+
+The resulting unit is DN/s. The pipeline does not apply an MSB conversion or a separate background subtraction at this stage. Equation~\ref{eq:count-calibration} describes the implemented count-domain corrections, not a complete absolute photometric calibration. Subsequent robust normalization is used for statistical activity detection rather than for the estimation of absolute coronal brightness or CME mass.
+
+\subsection{Common North-Up Geometry}
+
+A common WCS grid is constructed for the calibrated observations within each acquisition interval. For each source header, the image-plane coordinate corresponding to the world-coordinate origin is calculated using its celestial WCS. The target reference pixel is obtained from the component-wise median of these coordinates, with the appropriate conversion to FITS one-based pixel coordinates. The target plate scale is the component-wise median of the absolute source WCS scale values. The target world-coordinate origin is set to zero, the coordinate types and units are inherited from the first source WCS, and the target PC matrix is set to the identity.
+
+Each image is then reprojected to this common $256\times256$ north-up raster using bilinear interpolation. Observation-specific auxiliary observer and date metadata are inherited during each reprojection. The common raster reduces differences caused by changes in orientation and reference-pixel position. It does not remove physical changes in viewing geometry or reconstruct the three-dimensional corona.
+
+\subsection{Instrument Mask and Valid Pixels}
+
+The static COR2-A calibration mask is supplied as a $2048\times2048$ FITS raster. The mask is reduced to the analysis resolution by averaging non-overlapping $8\times8$ blocks. Let $M_0$ denote the original mask, with larger values indicating valid pixels. For an analysis pixel $(u,v)$, the reduced mask is
+\begin{equation}
+M(u,v)=\mathbf{1}\left[
+\frac{1}{64}\sum_{a=0}^{7}\sum_{b=0}^{7}
+M_0(8u+a,8v+b)\geq0.95
+\right].
+\label{eq:static-mask}
+\end{equation}
+Non-finite block averages are invalid. The central occulter is identified as the eight-connected invalid component containing the image center. Both the reduced validity mask and the central occulter mask are reprojected with nearest-neighbor interpolation rather than bilinear interpolation.
+
+For observation $i$, the final validity mask $V_i$ includes only pixels supported by the reprojected validity-mask footprint, classified as valid by that mask, finite in the reprojected intensity image, and outside the reprojected occulter. The mask file identity and SHA-256 checksum are recorded for reproducibility.
 
 \section{Running-Difference Images}
-% TODO: Write and verify against research evidence.
+
+Let $J_i(\mathbf{x})$ denote the calibrated, north-up image at observation time $t_i$, and let $V_i(\mathbf{x})$ denote its Boolean validity mask. For an accepted pair $k$ with earlier and later observations $i-1$ and $i$, the pair-validity domain is
+\begin{equation}
+W_k(\mathbf{x})=V_{i-1}(\mathbf{x})\land V_i(\mathbf{x}).
+\label{eq:pair-validity}
+\end{equation}
+The implementation additionally excludes the union of the two reprojected occulter masks, which is consistent with the individual validity definitions. The signed running-difference image is
+\begin{equation}
+R_k(\mathbf{x})=
+\begin{cases}
+J_i(\mathbf{x})-J_{i-1}(\mathbf{x}), & W_k(\mathbf{x})=1,\\
+0, & W_k(\mathbf{x})=0.
+\end{cases}
+\label{eq:running-difference}
+\end{equation}
+A pair with no valid pixels is rejected. Although the images are exposure-normalized, the difference in Equation~\ref{eq:running-difference} is not divided by the elapsed observation interval. Its unit therefore remains DN/s rather than DN/s$^2$.
+
+An outward-moving brightness enhancement can produce a positive difference near its advancing boundary and a negative difference where a previously bright structure has moved away. The signed difference retains this information but is not a direct map of total CME brightness. Evolving streamers, residual image misalignment, and instrumental artifacts may also contribute to the measured differences. The detection and quality-control procedures in the following chapter are designed to identify structured activity within this representation.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal preprocessing settings used in the continuous-period framework.}
+\label{tab:preprocessing-settings}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.48\textwidth}p{0.41\textwidth}}
+\hline
+Parameter & Setting \\
+\hline
+Instrument and product & STEREO-A COR2 D7 \\
+Analysis raster & $256\times256$ pixels \\
+Nominal observation interval & 1800 s \\
+Phase and pair interval tolerances & 2 s each \\
+Filename/header time tolerance & 1 s \\
+Intensity unit & DN/s; no MSB conversion \\
+Intensity interpolation & Bilinear \\
+Mask interpolation & Nearest-neighbor \\
+Static mask block reduction & $8\times8$ mean; threshold 0.95 \\
+Missing observations & No gap-bridging differences \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+The preprocessing output consists of the ordered running-difference tensor $\{R_k\}_{k=1}^{N}$, the corresponding pair-validity tensor $\{W_k\}_{k=1}^{N}$, a common target WCS header, and a manifest recording the original FITS paths, pair indices, timestamps, and time intervals. These outputs separate observational preparation from subsequent algorithmic decisions and allow the same preprocessed observations to be reused when comparing detection and tracking configurations. The evaluation periods, warmup handling, and reference availability are specified separately in Chapter~\ref{chap:experiments}.
