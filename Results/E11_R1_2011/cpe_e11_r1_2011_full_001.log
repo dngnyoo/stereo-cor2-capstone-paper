@@ -1,0 +1,6 @@
+[06] recovery
+[07] segmentation
+[2026-11-30 02:19:38] [INFO] Running IslandFirstSegmentationStage (Stage 26 Algorithm)...
+[2026-11-30 02:21:03] [INFO] Final pixel segmentation complete: 11845169 cumulative active pixels.
+[08] catalog
+[09] validation
