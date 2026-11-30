@@ -1,0 +1,24 @@
+{
+  "pair": 10988,
+  "timestamp": "2011-10-05 04:54:24.007000+00:00",
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001",
+  "r1": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e11_r1_2011_full_001",
+  "detected": 124,
+  "tracked": 117,
+  "filtered": 117,
+  "recovered": 228,
+  "roi": 3607,
+  "raw_core": 2779,
+  "retained_islands": 2770,
+  "final_pixels": 2782,
+  "filled_pixels": 12,
+  "segmentation_replay_exact": true,
+  "track_ids": [
+    2872,
+    2877,
+    2878
+  ],
+  "settings": {
+    "method": "island_first"
+  }
+}
