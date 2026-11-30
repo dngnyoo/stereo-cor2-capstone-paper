@@ -9,8 +9,8 @@ Figure~\ref{fig:processing-pipeline} summarizes the image-based stages using a s
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/processing_pipeline.pdf}
-\caption[Processing pipeline]{Processing pipeline on December 12, 2010, 06:54 UTC (pair 459). Panels show the signed RD, detected patches after QC, assigned tracks, patches retained after filtering and unchanged recovery, and final segmented pixels. Red boxes mark active patches, distinct colors and labels identify tracks, and green outlines mark segmented pixels. All active structures are shown.}
+\includegraphics[width=1.0\textwidth]{Figures/annual_pipeline_v1/processing_pipeline.pdf}
+\caption[Processing pipeline]{Processing pipeline on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, detection, tracking, filtering, ownership-aware recovery, and pixel segmentation. Track colors are preserved after assignment and recovery. The 117 filtered patches expand to 228 recovered patches and 2,782 final pixels.}
 \label{fig:processing-pipeline}
 \end{figure}
 
@@ -62,12 +62,12 @@ T^{*}_{k,4}=\max(T_{k,4},F_k,0.5),
 \end{equation}
 omitting $F_k$ when it is unavailable. The final P04 indicator requires an eligible patch, a score strictly greater than $T^{*}_{k,4}$, and an active P08 parent. The fixed lower bound prevents the effective threshold from falling below 0.5 in low-activity frames. The outer-annulus statistic is an empirical background proxy, not an independently measured noise distribution.
 
-Figure~\ref{fig:observed-patch-detection} illustrates coarse-to-fine detection and the removal of small components before tracking. P16, P08, and preliminary P04 activation are replayed using the original detector functions and archived thresholds. The replay reproduces the archived preliminary activation fraction and final P04 mask. In this observation, 160 detected patches become 158 tracking-input patches.
+Figure~\ref{fig:observed-patch-detection} illustrates coarse-to-fine detection and the removal of small components before tracking. P16, P08, and preliminary P04 activation are replayed using the original detector functions and archived thresholds. The replay reproduces the archived preliminary activation fraction and final P04 mask. In this observation, the hierarchy yields 14 P16, 40 P08, and 124 P04 patches. The final P04 mask retains 124 patches, of which 117 enter tracking.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_patch_detection.pdf}
-\caption[Adaptive patch detection]{Patch detection on December 12, 2010, 06:54 UTC (pair 459). Red boxes mark active patches at each scale. Panels (b)--(d) show the replayed hierarchy before the P04 background floor, panel (e) shows the verified final detection, and panel (f) shows the tracking input. The fixed RD range is $\pm600$ DN/s.}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v7/observed_patch_detection.pdf}
+\caption[Adaptive patch detection]{Patch detection on October 5, 2011, 04:54 UTC (three-month evaluation, pair 1617). Red boxes mark active patches at each scale. Panels (b)--(d) show the replayed hierarchy before the P04 background floor, panel (e) shows the verified final detection, and panel (f) shows the tracking input. The fixed RD range is $\pm600$ DN/s.}
 \label{fig:observed-patch-detection}
 \end{figure}
 
@@ -90,12 +90,12 @@ It is defined only when at least two tiles contribute and their mean exceeds $10
 
 Unavailable observations are stored with explicit status and sentinel values rather than interpreted as valid empty detections. Before tracking, eight-connected components containing fewer than eight P04 patches are removed from valid frames. The remaining components are relabeled without changing their patch scores.
 
-Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The valid observation has preliminary P04 activation of 2.20 percent and normalized tile variance $Q=5.366$. The globally activated observation has 2,962 active P04 patches (95.86 percent of eligible patches), exceeding the 70 percent limit. The spatial-QC example passes the global activation check (8.71 percent), but its normalized tile variance is 0.805, below 1.5. Preliminary activation is replayed from archived thresholds and checked against the recorded activation fractions. The P16 boxes show the spatial distribution of coarse-scale activation, not the excess-weight magnitudes used to calculate $Q$.
+Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The accepted observation has preliminary activation of 4.0 percent and $Q=5.592$. The global-activation example has 82.7 percent preliminary activation, so spatial QC is not applied. The spatial-rejection example has only 6.7 percent preliminary activation but $Q=1.340$, below the 1.5 threshold. The heatmaps show tile excess divided by the mean tile excess, using a common color scale; the variance of these relative tile weights equals $Q$. The replayed activation fractions and evaluated spatial statistics agree with the archived diagnostics.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_frame_qc.pdf}
-\caption[Frame quality control]{Frame quality control on actual December 2010 RD observations. Left: valid pair 485; middle: globally activated pair 166; right: spatial-QC rejection, pair 435. The bottom row shows replayed active P16 patches for the valid and spatial-QC cases and preliminary P04 patches for the global-activation case. Red boxes mark activation before rejection. All panels use the same RD scale ($\pm600$ DN/s).}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v7/observed_frame_qc.pdf}
+\caption[Frame quality control]{Frame quality control in the three-month evaluation. Columns show the accepted October 5 observation, global rejection on November 21, and spatial rejection on November 8, 2011. Rows show RD, preliminary P04 activation, and relative tile weights where spatial QC is applied. All RD panels use $\pm600$ DN/s.}
 \label{fig:observed-frame-qc}
 \end{figure}
 
@@ -148,15 +148,14 @@ with $\beta=1$ in the evaluated configuration. The smallest cost wins; higher sc
 
 Tracks are processed in descending order of their best remaining candidate score, and candidates within each track are likewise processed in score order. Already assigned patches cannot be assigned again. Continuity checks require temporal contact or compatible angular and radial geometry. Multiple accepted components may belong to a single track. The resulting integer ownership raster assigns at most one track ID to each active patch, distinguishing spatial connected-component labels from persistent event identities.
 
-Figure~\ref{fig:observed-patch-assignment} shows an actual shared component with two direct-overlap claimants. On December 15, 2010, the 101 patches in component 1 at pair 569 were ultimately assigned to tracks 132 and 133 (42 and 59 patches, respectively). The example was selected from 20 verified two-track partition cases by maximizing the smaller assigned patch count, then the total assigned count. It demonstrates distinct tracking identities, not independently established physical CME identities.
+Figure~\ref{fig:observed-patch-assignment} illustrates persistent ownership for two simultaneously observed tracks over three consecutive observations. Their patch counts increase from 75 to 106 (T405) and from 11 to 26 (T406). This illustrates temporal identity maintenance, not a verified shared-component contest or independently established physical event identities.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_patch_assignment.pdf}
-\caption[Patch assignment]{Patch assignment on December 15, 2010 (pairs 568 and 569). Two previously tracked regions compete for the same detected component. The final stored assignment divides its 101 patches between tracks T132 (42 patches) and T133 (59 patches), distinguished by their track colors and ID labels. The intermediate partition before fragment filtering is not shown.}
+\includegraphics[width=1.0\textwidth]{Figures/empirical_v7/observed_patch_tracking.pdf}
+\caption[Patch tracking]{Two persistent tracks on October 5, 2011, 04:24--05:24 UTC (three-month evaluation). Columns show RD, tracked patches, and final pixels without recovery expansion. Track labels and colors identify the same tracked regions across observations.}
 \label{fig:observed-patch-assignment}
 \end{figure}
-
 
 \textbf{Track updates.}
 
@@ -176,11 +175,37 @@ Once admitted, a family retains its observed ownership history, including observ
 
 The distinction between the eight-patch pre-tracking component filter and the ten-patch family persistence rule is intentional. The former operates on spatial components independently, whereas the latter evaluates the observed union of an associated identity over time.
 
-The recovery step keeps the admitted patches unchanged: $E_{f,k}=U_{f,k}$ and $E_k=\bigvee_f E_{f,k}$; no dilation, interpolation, or additional patches are introduced.
+\section{Ownership-Aware Patch Recovery}
+\label{sec:patch-recovery}
+
+Two configurations share the same detection, tracking, and filtering stages. The reference configuration retains the admitted patch masks unchanged, whereas ownership-aware recovery expands the observed support of admitted tracks using local evidence. Recovery does not initiate new tracks or generate predicted-only observations.
+
+\textbf{Local evidence and search region.}
+
+For an observed admitted track, its original owned P04 patches are immutable seeds. The angular search sector is the smallest enclosing PA arc of the preceding finalized recovered support, expanded by $5^\circ$ at each end. At the first observation the current observed PA bounds initialize the sector. The radial search interval extends from 16.326 pixels to the predicted front plus 13.35 pixels. With two preceding observed fronts, prediction extrapolates the last displacement at nonnegative velocity; with one preceding observation it uses that front, and otherwise it uses the current tracked front. The implementation uses pair-index differences at nominal half-hour cadence rather than actual elapsed timestamps for this recovery prediction.
+
+Within the angular sector, the cached smoothed intensities are standardized using their median and $1.4826$ times the median absolute deviation. When the deviation is zero, the sample standard deviation is used instead; a scale floor of $10^{-4}$ is imposed. With fewer than two finite samples the location and scale default to zero and one. Local standardized values outside the sector are zero.
+
+A candidate P04 patch must lie within the search region by its center, have at least half of its pixels valid, exceed the original causal P04 threshold $T_{k,4}$ in its valid-pixel absolute local 95th percentile, and have a strictly positive mean cached global standardized value across its pixel block. The recovery score uses the causal threshold rather than the final outer-annulus floor. Any patch originally owned by another track, including a non-admitted track, is excluded. Eight-connected propagation from the original seeds through the eligible candidate mask produces a provisional proposal.
+
+\textbf{Joint ownership allocation.}
+
+All admitted observed tracks propose their expansions before any contested patch is assigned. A patch with only one claimant is assigned to that claimant. For an unowned patch with multiple claimants, the selected track minimizes the circular distance from its patch PA to the preceding tracked CPA divided by the preceding observed angular span, with a minimum span of $8^\circ$. The current tracked CPA and minimum span are used when prior observations are unavailable. Ties favor the smaller track ID. This recovery allocation does not use the component tracking score in Eq.~\ref{eq:voronoi}.
+
+After allocation, eight-connected propagation from each track's original seeds removes any newly disconnected fragments without reassignment. The smallest enclosing PA arc of the finalized valid pixel support updates the angular history. Thus the recovered masks preserve original admitted ownership and have no inter-track overlap. The global recovered support $E_k$ is the union of these finalized family masks $E_{f,k}$. In the reference configuration $E_{f,k}=U_{f,k}$ instead.
+
+Figure~\ref{fig:observed-recovery} illustrates recovery at the annual evaluation observation used in Fig.~\ref{fig:processing-pipeline}. The original 117 patches are preserved and 111 are added; final pixel support increases from 1,254 to 2,782 pixels. The additional support is an algorithmic proposal, not independently verified CME material. Expansion can incorporate weak or unrelated structures and propagate angular overestimation into subsequent frames.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/recovery_v2/observed_recovery.pdf}
+\caption[Ownership-aware patch recovery]{Recovery on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Red outlines identify original support; green outlines identify additions. Panels compare the filtered, added, and combined patch masks and the corresponding pixel masks without and with recovery.}
+\label{fig:observed-recovery}
+\end{figure}
 
 \section{Pixel Segmentation}
 
-Each admitted P04 patch expands to its $4\times4$ pixel block. The effective ROI $B_k$ intersects their union with cached valid pixels and the WCS-derived radial range 22--122.5 pixels. The cached signed standardized RD, $Z_k^*$, uses the same conceptual smoothing and standardization as detection but its own numerical precision.
+Each recovered P04 patch expands to its $4\times4$ pixel block. The effective ROI $B_k$ intersects their union with cached valid pixels and the WCS-derived radial range 22--122.5 pixels. The cached signed standardized RD, $Z_k^*$, uses the same conceptual smoothing and standardization as detection but its own numerical precision.
 
 The initial pixel core is $B_k\land\mathbf{1}[Z_k^{*}>0]$. Eight-connected islands smaller than 16 pixels are discarded. Holes are identified by binary hole filling of the retained islands, labeled with eight-connectivity, and included only if their area is at most 16 pixels. The final result is intersected again with $B_k$. If $\mathcal{I}_{16}$ denotes island retention and $\mathcal{H}_{16}$ denotes this restricted hole-filling operation, the global mask is
 \begin{equation}
@@ -191,18 +216,18 @@ Each family mask is the intersection of the final global mask with its own expan
 
 Island filtering is thus performed globally before assigning pixels to individual families, not independently for each family. The final masks represent positive difference structures associated with admitted patch regions; they are not filled physical CME envelopes and may omit faint or negative-difference structures. Apparent morphology and kinematics are derived separately from these masks as described in the catalog measurement section.
 
-Figure~\ref{fig:observed-pixel-segmentation} compares the admitted patch support with the final positive-difference pixel mask. All 1,741 final pixels in pair 459 lie inside the 158 admitted patches. The archived final mask is shown without reconstructing intermediate island or hole-filling states.
+Figure~\ref{fig:observed-pixel-segmentation} shows each intermediate operation for the same annual observation. The 228 recovered patches yield 3,607 eligible pixels, of which 2,779 have positive cached standardized values. Island filtering removes nine pixels and hole filling adds twelve, leaving 2,782 pixels. The single-frame replay uses the original float32 tracking-cache computation and WCS geometry; its final mask is exactly equal to the archived segmentation.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v2/observed_pixel_segmentation.pdf}
-\caption[Pixel segmentation]{Pixel segmentation on December 12, 2010, 06:54 UTC (pair 459). The filtered patch support contains the final pixel mask; no expansion of patch support is applied in this configuration. Red boxes mark retained patches and green contours mark final segmented pixels. Overlays are global frame unions.}
+\includegraphics[width=\textwidth]{Figures/annual_pipeline_v1/observed_pixel_segmentation.pdf}
+\caption[Pixel segmentation]{Island-first segmentation on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, recovered patches, eligible pixel ROI, positive standardized core, retained islands, and final support. Green outlines in the last panel mark filled pixels; red outlines mark the retained core.}
 \label{fig:observed-pixel-segmentation}
 \end{figure}
 
 \section{Sparse Mask Storage}
 
-Dense masks require $FNhw$ Boolean entries for $F$ families, $N$ observations and raster $h\times w$. Frame-sparse storage retains shape, nonempty frame indices $\mathcal A_f=\{k:|M_{f,k}|>0\}$, and corresponding rasters; omitted frames reconstruct exactly as zero. Payload scales as $hw\sum_f|\mathcal A_f|$ plus metadata. Global union masks remain dense; legacy dense archives are readable. Indexed filtering traverses observed memberships instead of all family-frame combinations.
+Dense masks require $FNhw$ Boolean entries for $F$ families, $N$ observations and raster $h\times w$. Frame-sparse storage retains shape, nonempty frame indices $\mathcal A_f=\{k:|M_{f,k}|>0\}$, and corresponding rasters; omitted frames reconstruct exactly as zero. Payload scales as $hw\sum_f|\mathcal A_f|$ plus metadata. Global union masks remain dense; legacy dense archives are readable. Indexed filtering traverses observed memberships instead of all family-frame combinations. Recovery additionally stores per-track diagnostic masks sparsely, indexes observed states by track and frame, computes the global patch means once per frame, and evaluates local percentiles only for patches satisfying the remaining candidate predicates. These changes preserve the percentile definition and the original allocation rules.
 
 \section{CME Measurements}
 \label{chap:catalog}
