@@ -171,6 +171,55 @@ Bin ($^\circ$) & Global IoU & Common-PA IoU & Front IoU & MAE ($R_\odot$) & Fram
 
 The four bin resolutions produce similar global and conditional overlap values. Radial MAE decreases at coarser resolution, but the comparison support and radial aggregation also change. This sensitivity analysis therefore describes the effect of the measurement representation rather than an improvement in the underlying segmentation.
 
+\subsection{Contrasting Observed Profile Comparisons}
+
+Two observations were selected from the archived two-degree profile evaluation to illustrate the distinction between global and conditional agreement. Candidates were scored observations with at least ten degrees of shared angular support. The first case maximizes the difference between common-PA and global region IoU; the second maximizes global region IoU among the remaining candidates. Ties are resolved by the earlier pair index. These are deliberately contrasting examples, not a representative sample or an independent estimate of performance.
+
+\begin{table}[htbp]
+\centering
+\caption{Contrasting observed profile comparisons from December 2010. Each column describes a global frame union, not an assigned event pair.}
+\label{tab:mvcc-profile-cases}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrr}
+\hline
+Measure & Pair 462 & Pair 288\\
+\hline
+Global profile region IoU & 0.0375 & 0.9035\\
+Common-PA region IoU & 0.7817 & 0.9481\\
+Front-band IoU & 0.0176 & 0.4736\\
+Angular support IoU & 0.0833 & 0.8810\\
+Proposed support ($^\circ$) & 38 & 84\\
+MVCC support ($^\circ$) & 92 & 74\\
+Shared support ($^\circ$) & 10 & 74\\
+Radial MAE ($R_\odot$) & 0.6341 & 0.1931\\
+Radial RMSE ($R_\odot$) & 0.8813 & 0.2658\\
+Radial bias ($R_\odot$) & 0.5284 & 0.1427\\
+\hline
+\end{tabular}}
+\end{table}
+
+\IfFileExists{Figures/mvcc_profile_overlay.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/mvcc_profile_overlay.pdf}
+\caption{Observed global profile comparisons for pair 462 (December 12, 2010, 08:24 UTC; MVCC \texttt{1508.6938\_0Ac}) and pair 288 (December 6, 2010, 21:24 UTC; MVCC \texttt{1503.2667\_0Ac}). Columns show actual segmented pixels with sampled HT leading-edge points, filled global profile envelopes, and envelopes restricted to common PA bins. Green denotes proposed support, magenta MVCC support, and yellow envelope overlap. The HT points are displayed using a north-up radial approximation; the reported scores use the original evaluation rasters. Each row uses its own symmetric RD display scale.}
+\label{fig:mvcc-profile-overlay}
+\end{figure}
+}{}
+
+\IfFileExists{Figures/mvcc_profile_curves.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/mvcc_profile_curves.pdf}
+\caption{Proposed and MVCC leading-front profiles for the same two observation pairs. Missing angular bins are not extrapolated. Heights are expressed in solar radii under the adopted HT unit assumption.}
+\label{fig:mvcc-profile-curves}
+\end{figure}
+}{}
+
+In pair 462, the two methods share only ten degrees of angular support, compared with 38 degrees for the proposed segmentation and 92 degrees for MVCC. The global profile IoU is 0.0375 (179 intersecting pixels out of 4,774 union pixels), despite a conditional IoU of 0.7817. This illustrates how a relatively close radial envelope on a narrow shared angular interval can coexist with substantial disagreement in global extent. In pair 288, the entire 74-degree MVCC support is shared, with an additional ten degrees of proposed support; the global envelope IoU rises to 0.9035 and the radial MAE decreases to 0.1931 solar radii. The front-band overlap is nevertheless lower than the filled-envelope overlap, even in this high-agreement example.
+
+The figures reuse archived reference timestamps, reference source checksums, observation-specific solar-radius calibration, and the existing profile-evaluation functions. All reproduced metrics for the displayed cases agree with the archived scores within the numerical tolerance of $10^{-9}$. These observations identify angular coverage and leading-boundary localization as distinct issues. They do not establish which catalog is physically correct in disagreement regions, or whether an omission originates in detection, tracking, segmentation, or differences in reference representation.
+
 \section{Catalog Agreement}
 
 \subsection{Global Frame-Level Agreement}
