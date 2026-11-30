@@ -1,3 +1,44 @@
 \chapter{FUTURE WORK}
 \label{chap:future}
-% Draft outline; content pending verification.
+
+The results identify several opportunities to improve the scientific interpretation and computational reach of the proposed framework. Future development should distinguish changes to the scientific decision rules from changes to the implementation and storage representation. Each scientific modification should be evaluated against a frozen baseline using reproducible observation sets and explicitly defined reference coverage.
+
+\section{Detection and Leading-Front Support}
+
+The principal spatial limitation is incomplete support for the outer CME front. Faint or diffuse features may fail the hierarchical activation criteria even when their temporal evolution is consistent with an outward-moving structure. Conversely, lowering thresholds can admit unrelated background variability. Future research should investigate spatially adaptive evidence, multi-observation outward propagation constraints, and recovery policies that require more than geometric proximity to an existing track.
+
+Such methods should be evaluated first on controlled synthetic sequences with known motion, support, and noise, followed by held-out observational intervals. Intermediate detection masks, ownership maps, and final segmentations should be retained so that improved front coverage can be attributed to the appropriate stage. Improvements should be assessed jointly with spurious activity, angular support, event fragmentation, and radial discrepancy rather than optimizing a single conditional overlap measure.
+
+\section{Temporal Association and Event Identity}
+
+The current identity association policy provides transparent provenance but does not explicitly resolve all physical splitting and merging events. Distinct tracks may correspond to different portions of one eruption, while overlapping observational structures may be difficult to distinguish. A future association model could represent relationships between track segments and event families, preserving the original ownership history rather than replacing it with an irreversible merge.
+
+An event-level assessment of fragmentation, duplicate identities, missed continuation, and incorrect merging would complement the existing catalog agreement metrics. Controlled ablations should isolate the effects of spatial contact, angular consistency, kinematic prediction, detection evidence, and persistence criteria. The existing computational regression experiments do not substitute for these scientific ablations.
+
+\section{Reference Coverage and Independent Annotation}
+
+External catalogs provide heterogeneous observational evidence rather than a common truth standard. Future work should improve observation availability information, including independently verified reference timelines where obtainable, so that missing reports are more clearly distinguished from verified empty observations. Reference normalization should retain source-specific event definitions, rejected measurements, and checksums.
+
+The annual preparation identified missing or incompatible morphology and edge measurements. A more general coverage model could represent uncertainty at the event, timestamp, and angular-support levels rather than conservatively excluding entire affected dates. Independently verified HT measurements could be aligned without requiring a corresponding TXT morphology record, provided a separate alignment protocol and event identity audit are established. No missing reference geometry should be synthesized and presented as an original measurement.
+
+A manually reviewed, stratified set of observations would provide a complementary evaluation resource. Multiple reviewers could annotate visible CME-related structures and uncertainty near diffuse boundaries. Such a resource should include quiet intervals, faint events, overlapping events, and observational artifacts, and should be separated from development data. Its purpose would be to support pixel-level and event-level evaluation that is not possible with the current catalog-only references.
+
+\section{Morphology and Kinematic Uncertainty}
+
+The outermost segmented radius is sensitive to isolated pixels and changes in angular support. Future research should compare maximum-height estimates with robust front quantiles, temporally consistent ridge estimates, and PA-resolved front models. These alternatives should retain explicit distinctions between measured and predicted support.
+
+The current linear fit estimates exploratory plane-of-sky speed. More comprehensive kinematic validation should compare compatible height--time measurements and speed definitions across catalogs, accounting for different observing intervals and projection assumptions. Uncertainty estimates should address observation cadence, segmentation variation, radial geometry, and event association. Acceleration models should be considered only when temporal support and fit diagnostics justify their additional parameters. Multi-view reconstruction would constitute a separate extension beyond the present two-dimensional framework.
+
+\section{Long-Term Processing and Operational Assessment}
+
+The frame-sparse representation addresses a major downstream memory bottleneck. Further scaling should examine the costs of FITS calibration, WCS reprojection, rolling threshold calculation, frame-cache storage, and large-period reference matching. Profiling should precede additional optimization, and exact or numerical regression criteria should be specified for each changed computation.
+
+Longer observation intervals may contain changing cadence phases, instrument configurations, data gaps, and source availability. The stable annual phase observed in the 2011 inventory does not establish stability over the entire mission. Future processing may therefore require validated interval-specific cadence policies and bounded-memory execution with explicit temporal state transfer. Chunk boundaries must not silently reset adaptive thresholds, duplicate events, or truncate active tracks.
+
+The current dual-archive retrospective input selection also differs from a strictly Beacon-only operational workflow. A prospective assessment should isolate Beacon availability, acquisition delay, causal cadence selection, and processing latency. It should distinguish the time of a first candidate report from the later time at which persistence criteria become satisfied. Operational claims require evaluation under those actual constraints rather than retrospective wall-clock measurements alone.
+
+\section{Reproducible Catalog Release}
+
+The long-term objective is a versioned research catalog with linked event measurements, segmentation masks, observation coverage, configuration snapshots, and reference-comparison products. A release should document event identifier scope, temporal boundary flags, quality-control criteria, units, source provenance, and known limitations. Cross-version comparisons should preserve the relationship between original and revised event identities.
+
+The expanded 2011 evaluation is an intermediate step toward a broader mission-scale inventory. Its final outputs should be verified before release, including the treatment of incomplete MVCC morphology coverage and the integrity of sparse family masks. Further mission-scale experiments should use the same transparent reporting principles and should not conflate data availability, catalog agreement, and physical detection accuracy.
