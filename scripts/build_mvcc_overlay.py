@@ -121,7 +121,7 @@ def main():
         limit=float(np.percentile(np.abs(rd[i][domain]),99))
         if limit<=0:limit=1.
         for ax in axes[j]:
-            ax.imshow(np.ma.masked_where(~domain,rd[i]),origin="lower",cmap="gray",vmin=-limit,vmax=limit)
+            ax.imshow(np.ma.masked_where(~domain,rd[i]),origin="lower",cmap="RdBu_r",vmin=-limit,vmax=limit)
             ax.set_xticks([]);ax.set_yticks([])
         def overlay(ax,x,y=None):
             rgba=np.zeros((256,256,4))

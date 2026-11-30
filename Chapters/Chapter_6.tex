@@ -2,11 +2,11 @@
 \label{chap:results}
 
 \section{Detection and Tracking}
-The reference configuration was evaluated over December 2010, September--November 2011, and calendar-year 2011. The three-month evaluation produced 1,074 tracks, of which 431 families passed admission and 643 did not. Of 430 nonempty catalog events, 429 intersected the evaluation interval and 428 entered onset-scoped matching.
+The configuration without recovery was evaluated over December 2010, September--November 2011, and calendar-year 2011. The three-month evaluation produced 1,074 tracks, of which 431 families passed admission and 643 did not. Of 430 nonempty catalog events, 429 intersected the evaluation interval and 428 entered onset-scoped matching.
 
 \begin{table}[htbp]
 \centering
-\caption{Reference-configuration benchmark counts.}
+\caption{Benchmark counts without recovery.}
 \label{tab:benchmark-counts}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrr}
@@ -22,14 +22,8 @@ Evaluation duration (days) & 31 & 91 & 365\\
 
 Of 1,036 December evaluation pairs, one lacked sufficient history, 18 were globally activated, and 17 failed spatial QC. The latter comprise 1.67 percent of the 1,017 initially valid frames with finite variance. The retained 1,000 observations (96.53 percent) are usable anchors, not independently verified correct detections.
 
-Figure~\ref{fig:observed-pipeline-case} shows a development-date sequence selected by the largest event-frame mask on December 12, 2010 (family \texttt{20101212\_FAM\_T95}). Across pairs 456, 459, and 463, detected/owned/admitted patch counts were 35/35/35, 160/158/158, and 89/80/70; final global pixel counts were 508, 1,741, and 464. These global counts are not event-specific.
+The December 12, 2010 development case (family \texttt{20101212\_FAM\_T95}) is retained for analysis of apparent front evolution.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=1.0\textwidth]{Figures/observed_pipeline_case.pdf}
-\caption[December processing sequence]{December 12 processing sequence (05:24, 06:54, 08:54 UTC). All active structures are shown; common RD scale is $\pm322.26$ DN/s.}
-\label{fig:observed-pipeline-case}
-\end{figure}
 
 
 \begin{figure}[htbp]
@@ -104,7 +98,7 @@ Pair 462 shares only $10^\circ$ despite proposed and MVCC supports of $38^\circ$
 \section{Catalog Agreement}
 \begin{table}[htbp]
 \centering
-\caption{Frame-weighted angular IoU and annual scored counts for the reference configuration. CACTus uses its liftoff proxy.}
+\caption{Frame-weighted angular IoU and annual scored counts for the configuration without recovery. CACTus uses its liftoff proxy.}
 \label{tab:global-angular}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrrr}
@@ -145,7 +139,7 @@ Annual time--PA matching assigns 542 SEEDS and 410 CACTus pairs; angular matchin
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{Figures/annual_results_v1/annual_event_matching.pdf}
-\caption[Event agreement]{Annual reference-configuration event Dice under independent assignment policies; MVCC denotes CORSET morphology throughout.}
+\caption[Event agreement]{Annual without-recovery event Dice under independent assignment policies; MVCC denotes CORSET morphology throughout.}
 \label{fig:event-matching-agreement}
 \end{figure}
 
@@ -194,14 +188,14 @@ For the proposed method, 15 of 34 selected three-month references have a candida
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/annual_results_v1/annual_monthly_agreement.pdf}
-\caption[Annual monthly agreement]{Monthly eligible RD observation counts and frame-weighted angular agreement of the reference configuration against SEEDS, CACTus, and MVCC. The CACTus comparison uses its liftoff proxy.}
+\caption[Annual monthly agreement]{Monthly eligible RD observation counts and frame-weighted angular agreement of the configuration without recovery against SEEDS, CACTus, and MVCC. The CACTus comparison uses its liftoff proxy.}
 \label{fig:annual-monthly}
 \end{figure}
 
 \section{Recovery Ablation}
 \label{sec:recovery-results}
 
-Ownership-aware recovery preserves the admitted patch support while extending it using local evidence. In December 2010, cumulative patch-observations increase from 23,365 to 41,965 and pixel-observations from 189,990 to 442,758, without removing any original global patch or pixel support. The onset-scoped event count remains 65; time-only assignments to SEEDS, CACTus, and MVCC total remain 34, 28, and 19.
+Patch recovery preserves the admitted patch support while extending it using local evidence. In December 2010, cumulative patch-observations increase from 23,365 to 41,965 and pixel-observations from 189,990 to 442,758, without removing any original global patch or pixel support. The onset-scoped event count remains 65; time-only assignments to SEEDS, CACTus, and MVCC total remain 34, 28, and 19.
 
 \begin{table}[htbp]
 \centering
@@ -210,7 +204,7 @@ Ownership-aware recovery preserves the admitted patch support while extending it
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
 \hline
-Metric & Without expansion & Ownership-aware\\
+Metric & Without recovery & With recovery\\
 \hline
 SEEDS angular IoU & 0.2843 & 0.2775\\
 SEEDS region IoU & 0.2008 & 0.1703\\
@@ -238,7 +232,7 @@ The annual ablation reproduces this pattern. Cumulative patch-observations incre
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
 \hline
-Metric & Without expansion & Ownership-aware\\
+Metric & Without recovery & With recovery\\
 \hline
 SEEDS angular IoU & 0.2580 & 0.2552\\
 SEEDS region IoU & 0.1730 & 0.1468\\
@@ -260,11 +254,11 @@ Annual time-only matches change from 746 to 748 (SEEDS), 538 to 539 (CACTus), an
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/annual_results_v1/recovery_ablation_annual.pdf}
-\caption[Annual recovery ablation]{Annual spatial agreement and radial errors before and after ownership-aware recovery. Scored populations can differ between configurations. Bias is reference minus proposed height.}
+\caption[Annual recovery ablation]{Annual spatial agreement and radial errors before and after patch recovery. Scored populations can differ between configurations. Bias is reference minus proposed height.}
 \label{fig:annual-recovery}
 \end{figure}
 
-The reference configuration is therefore the primary benchmark for catalog agreement; ownership-aware recovery is retained as an evaluated optional extension, not as an established accuracy improvement.
+The ablation without recovery achieves higher aggregate spatial agreement with the available catalogs. Patch recovery remains a stage of the proposed full pipeline, but the results identify its evidence-selection rule as a target for improvement rather than establishing a physical accuracy benefit.
 
 \section{Computational Efficiency}
 Indexed filtering reduces the original isolated size-filter time (60 min 45 s) to a combined tracking/association/filtering invocation of 54.34 s. This ratio is not an isolated filter speedup. Sparse storage preserves all 431 recovery and segmentation family masks; dense-to-sparse payload reductions are 414.3 and 437.0 times, respectively. The segmentation archive decreases from 104.21 to 0.919 MiB with 3,908 nonempty family-frame masks; payload and archive sizes are not RSS.
@@ -296,11 +290,11 @@ The optimized December run completes all nine stages in 977.86 s versus 1,350.39
 
 Three-month tracking/filtering regression yields 13 byte-identical files and two floating-point tables agreeing within $10^{-12}$. The optimized December run reproduces 20 selected upstream artifacts and 13 validation CSVs byte for byte. Reference repair preserves all 13 validation CSVs for each of the December and three-month benchmarks. Equivalence applies to tested artifacts, not all possible inputs.
 
-The optimized ownership-aware recovery implementation produces exactly equivalent compared masks, ownership, histories, and diagnostics on the December input (66 admitted tracks and 1,131 frames). Its core execution time falls from 114.40 to 9.11 s, a 12.56-fold speedup. This is not an end-to-end speedup or an independent peak-memory comparison.
+The optimized patch recovery implementation produces exactly equivalent compared masks, ownership, histories, and diagnostics on the December input (66 admitted tracks and 1,131 frames). Its core execution time falls from 114.40 to 9.11 s, a 12.56-fold speedup. This is not an end-to-end speedup or an independent peak-memory comparison.
 
 \begin{table}[htbp]
 \centering
-\caption{Annual reference-configuration execution time by stage group.}
+\caption{Annual without-recovery execution time by stage group.}
 \label{tab:annual-runtime}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lr}
@@ -309,7 +303,7 @@ Stage group & Time (min)\\
 \hline
 Preprocessing and detection & 166.57\\
 Tracking, association and filtering & 3.36\\
-Identity recovery & 1.48\\
+Recovery bypass & 1.48\\
 Pixel segmentation & 3.49\\
 Catalog generation & 10.22\\
 Validation & 11.86\\
@@ -324,11 +318,18 @@ The 2011 reference run completes in 3 h 17 min 9 s with peak RSS of 34.95 GiB an
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/annual_results_v1/annual_runtime.pdf}
-\caption[Annual runtime]{Annual reference-configuration elapsed time by stage group. Preprocessing and detection dominate the runtime.}
+\caption[Annual runtime]{Annual without-recovery elapsed time by stage group. Preprocessing and detection dominate the runtime.}
 \label{fig:annual-runtime}
 \end{figure}
 
-Reusing the annual upstream products, the ownership-aware recovery ablation completes recovery through validation in 30 min 4.64 s with peak RSS of 18.94 GiB and no swap. The recovery stage, including parent loading and output writing, takes 333.33 s. This partial-run resource measurement is not directly comparable with the full annual pipeline wall time or peak RSS.
+Reusing the annual upstream products, the full pipeline's downstream rerun completes recovery through validation in 30 min 4.64 s with peak RSS of 18.94 GiB and no swap. The recovery stage, including parent loading and output writing, takes 333.33 s. This partial-run resource measurement is not directly comparable with the full annual pipeline wall time or peak RSS.
+
+\section{Discussion}
+The profile comparison separates angular coverage from radial-envelope agreement. Without recovery, the annual global profile IoU is 0.0741, compared with 0.7462 on shared PA bins. The latter is conditional on a smaller scored population and does not imply accurate leading-front localization: the front-band IoU is only 0.0182. The contrasting December examples illustrate how agreement on shared angles can coexist with substantial differences in angular extent. Catalog-specific reporting conventions and incomplete coverage also contribute to the observed differences.
+
+Patch recovery preserves admitted ownership and increases available support, but the annual increase in pixel-observations does not translate into higher catalog agreement. The larger radial error and negative reference-minus-estimated height bias suggest overextension relative to MVCC. The results motivate stronger evidence of coherent outward propagation before adding patches, rather than indiscriminate expansion. Because scoring populations may differ and no independent masks are available, these results do not identify every added pixel as erroneous.
+
+The annual run without recovery and the downstream recovery rerun demonstrate practical retrospective processing at annual scale under the measured conditions. Sparse storage and indexed computation reduce downstream costs without changing tested outputs, while preprocessing and detection remain the main runtime bottleneck. The measured equivalence supports reproducibility, not physical accuracy or operational latency guarantees.
 
 \section{Limitations}
 

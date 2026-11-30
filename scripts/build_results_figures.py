@@ -93,7 +93,7 @@ def main():
         "E04_E08_full":{"original_s":1350.39,"optimized_s":977.86,"original_rss_gib":7.72,"optimized_rss_gib":2.93}}
     fig,axes=plt.subplots(1,2,figsize=(7,3.3))
     keys=["E05_catalog","E05_validation","E04_E08_full"]
-    labels2=["E05\nCatalog","E05\nValidation","Dec. 2010\nFull pipeline"]
+    labels2=["3-month\nCatalog","3-month\nValidation","Dec. 2010\nEnd to end"]
     x2=np.arange(3)
     for ax,suffix,ylabel in zip(axes,["s","rss_gib"],["Wall time (s)","Peak RSS (GiB)"]):
         for i,k in enumerate(["original","optimized"]):

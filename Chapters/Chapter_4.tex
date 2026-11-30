@@ -10,7 +10,7 @@ Figure~\ref{fig:processing-pipeline} summarizes the image-based stages using a s
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1.0\textwidth]{Figures/annual_pipeline_v1/processing_pipeline.pdf}
-\caption[Processing pipeline]{Processing pipeline on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, detection, tracking, filtering, ownership-aware recovery, and pixel segmentation. Track colors are preserved after assignment and recovery. The 117 filtered patches expand to 228 recovered patches and 2,782 final pixels.}
+\caption[Processing pipeline]{Processing pipeline on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, detection, tracking, filtering, patch recovery, and pixel segmentation. Track colors are preserved after assignment and recovery. The 117 filtered patches expand to 228 recovered patches and 2,782 final pixels.}
 \label{fig:processing-pipeline}
 \end{figure}
 
@@ -175,10 +175,10 @@ Once admitted, a family retains its observed ownership history, including observ
 
 The distinction between the eight-patch pre-tracking component filter and the ten-patch family persistence rule is intentional. The former operates on spatial components independently, whereas the latter evaluates the observed union of an associated identity over time.
 
-\section{Ownership-Aware Patch Recovery}
+\section{Patch Recovery}
 \label{sec:patch-recovery}
 
-Two configurations share the same detection, tracking, and filtering stages. The reference configuration retains the admitted patch masks unchanged, whereas ownership-aware recovery expands the observed support of admitted tracks using local evidence. Recovery does not initiate new tracks or generate predicted-only observations.
+Two configurations share the same detection, tracking, and filtering stages. The full pipeline uses patch recovery to expand the observed support of admitted tracks using local evidence. The ablation without recovery retains the admitted patch masks unchanged. Recovery does not initiate new tracks or generate predicted-only observations.
 
 \textbf{Local evidence and search region.}
 
@@ -192,14 +192,14 @@ A candidate P04 patch must lie within the search region by its center, have at l
 
 All admitted observed tracks propose their expansions before any contested patch is assigned. A patch with only one claimant is assigned to that claimant. For an unowned patch with multiple claimants, the selected track minimizes the circular distance from its patch PA to the preceding tracked CPA divided by the preceding observed angular span, with a minimum span of $8^\circ$. The current tracked CPA and minimum span are used when prior observations are unavailable. Ties favor the smaller track ID. This recovery allocation does not use the component tracking score in Eq.~\ref{eq:voronoi}.
 
-After allocation, eight-connected propagation from each track's original seeds removes any newly disconnected fragments without reassignment. The smallest enclosing PA arc of the finalized valid pixel support updates the angular history. Thus the recovered masks preserve original admitted ownership and have no inter-track overlap. The global recovered support $E_k$ is the union of these finalized family masks $E_{f,k}$. In the reference configuration $E_{f,k}=U_{f,k}$ instead.
+After allocation, eight-connected propagation from each track's original seeds removes any newly disconnected fragments without reassignment. The smallest enclosing PA arc of the finalized valid pixel support updates the angular history. Thus the recovered masks preserve original admitted ownership and have no inter-track overlap. The global recovered support $E_k$ is the union of these finalized family masks $E_{f,k}$. In the configuration without recovery $E_{f,k}=U_{f,k}$ instead.
 
 Figure~\ref{fig:observed-recovery} illustrates recovery at the annual evaluation observation used in Fig.~\ref{fig:processing-pipeline}. The original 117 patches are preserved and 111 are added; final pixel support increases from 1,254 to 2,782 pixels. The additional support is an algorithmic proposal, not independently verified CME material. Expansion can incorporate weak or unrelated structures and propagate angular overestimation into subsequent frames.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/recovery_v2/observed_recovery.pdf}
-\caption[Ownership-aware patch recovery]{Recovery on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Red outlines identify original support; green outlines identify additions. Panels compare the filtered, added, and combined patch masks and the corresponding pixel masks without and with recovery.}
+\caption[Patch recovery]{Recovery on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Red outlines identify original support; green outlines identify additions. Panels compare the filtered, added, and combined patch masks and the corresponding pixel masks without and with recovery.}
 \label{fig:observed-recovery}
 \end{figure}
 
@@ -224,6 +224,34 @@ Figure~\ref{fig:observed-pixel-segmentation} shows each intermediate operation f
 \caption[Pixel segmentation]{Island-first segmentation on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, recovered patches, eligible pixel ROI, positive standardized core, retained islands, and final support. Green outlines in the last panel mark filled pixels; red outlines mark the retained core.}
 \label{fig:observed-pixel-segmentation}
 \end{figure}
+
+Table~\ref{tab:pipeline-parameters} summarizes the principal settings described above.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal settings of the evaluated pipeline. Recovery settings apply only to the full pipeline.}
+\label{tab:pipeline-parameters}
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lll}
+\hline
+Stage & Parameter & Value\\
+\hline
+Detection & Patch side lengths & 16, 8, 4 pixels\\
+Detection & Gaussian standard deviation & 1 pixel\\
+Detection & Minimum valid fraction & 0.5\\
+Detection & Threshold history; scaled MAD multiplier & 24 h; 3\\
+Detection & Outer annulus; absolute P04 floor & 88--116 pixels; 0.5\\
+QC & Global activation; spatial variance & 0.70; 1.5\\
+Pre-tracking & Minimum component size & 8 patches\\
+Tracking & Maximum birth radius & 30 pixels\\
+Filtering & Minimum size; persistence & 10 patches; 3 observations\\
+Patch recovery & PA margin per side & $5^\circ$\\
+Patch recovery & Inner radius; front margin & 16.326; 13.35 pixels\\
+Segmentation & Radial ROI & 22--122.5 pixels\\
+Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
+\hline
+\end{tabular}}
+\end{table}
 
 \section{Sparse Mask Storage}
 
