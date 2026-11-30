@@ -2,21 +2,20 @@
 \label{chap:results}
 
 \section{Detection and Tracking}
-E04 (December 2010) and E05 (September--November 2011) comprise 31 and 91 evaluation days, respectively. E05 produced 1,074 tracks, of which 431 families passed admission and 643 did not. Of 430 nonempty catalog events, 429 intersected the evaluation interval and 428 entered onset-scoped matching.
+The reference configuration was evaluated over December 2010, September--November 2011, and calendar-year 2011. The three-month evaluation produced 1,074 tracks, of which 431 families passed admission and 643 did not. Of 430 nonempty catalog events, 429 intersected the evaluation interval and 428 entered onset-scoped matching.
 
 \begin{table}[htbp]
 \centering
-\caption{Continuous benchmark counts; RD totals include context.}
+\caption{Reference-configuration benchmark counts.}
 \label{tab:benchmark-counts}
 {\small\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{lrr}
+\begin{tabular}{lrrr}
 \hline
-Quantity & E04 & E05\\
+Quantity & Dec. 2010 & Sep.--Nov. 2011 & 2011\\
 \hline
-RD pairs including context & 1,131 & 3,962\\
-Eligible evaluation anchors & 1,000 & 3,802\\
-Proposed onset-scoped events & 65 & 428\\
-Evaluation duration (days) & 31 & 91\\
+Eligible evaluation anchors & 1,000 & 3,802 & 14,228\\
+Proposed onset-scoped events & 65 & 428 & 1,362\\
+Evaluation duration (days) & 31 & 91 & 365\\
 \hline
 \end{tabular}}
 \end{table}
@@ -49,23 +48,23 @@ The selected family's front retreats after its peak (Figure~\ref{fig:observed-he
 \caption{MVCC profile agreement at two-degree resolution. Radial errors are in solar radii and conditional on shared PA.}
 \label{tab:profile-results}
 {\small\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{lrr}
+\begin{tabular}{lrrr}
 \hline
-Measure & E04 & E05\\
+Measure & Dec. 2010 & Sep.--Nov. 2011 & 2011\\
 \hline
-Global profile region IoU & 0.0958 & 0.0702\\
-Common-PA region IoU & 0.8063 & 0.7524\\
-Front-band IoU & 0.0314 & 0.0182\\
-Radial MAE & 0.7704 & 1.0978\\
-Radial RMSE & 0.9364 & 1.3819\\
-Radial bias (MVCC minus proposed) & 0.1399 & 0.6100\\
-Global profile scored frames & 446 & 2,816\\
-Common-PA scored frames & 70 & 385\\
+Global profile region IoU & 0.0958 & 0.0702 & 0.0741\\
+Common-PA region IoU & 0.8063 & 0.7524 & 0.7462\\
+Front-band IoU & 0.0314 & 0.0182 & 0.0182\\
+Radial MAE & 0.7704 & 1.0978 & 1.0165\\
+Radial RMSE & 0.9364 & 1.3819 & 1.2433\\
+Radial bias & 0.1399 & 0.6100 & 0.3325\\
+Global profile scored frames & 446 & 2,816 & 9,079\\
+Common-PA scored frames & 70 & 385 & 1,304\\
 \hline
 \end{tabular}}
 \end{table}
 
-Global profile IoU is low despite much higher common-PA overlap. Conditional scores exclude nonshared angles; low front-band IoU and positive radial bias indicate additional front-location discrepancies. E05 bin sensitivity (1--8 degrees) yields global IoUs 0.0695--0.0705, common-PA IoUs 0.7524--0.7587, and radial MAE 1.0376--1.1096 solar radii. These changes reflect the comparison representation, not improved segmentation.
+Global profile IoU is low despite much higher common-PA overlap. Conditional scores exclude nonshared angles; low front-band IoU and positive radial bias indicate additional front-location discrepancies. Three-month bin sensitivity (1--8 degrees) yields global IoUs 0.0695--0.0705, common-PA IoUs 0.7524--0.7587, and radial MAE 1.0376--1.1096 solar radii. These changes reflect the comparison representation, not improved segmentation.
 
 Two contrasting frames with at least ten degrees of common support were selected: pair 462 maximizes conditional minus global IoU, and pair 288 maximizes global IoU among remaining candidates (earliest pair breaks ties). They are deliberately contrasting, not representative samples.
 
@@ -105,24 +104,24 @@ Pair 462 shares only $10^\circ$ despite proposed and MVCC supports of $38^\circ$
 \section{Catalog Agreement}
 \begin{table}[htbp]
 \centering
-\caption{Frame-weighted angular IoU and scored counts. CACTus uses its liftoff proxy.}
+\caption{Frame-weighted angular IoU and annual scored counts for the reference configuration. CACTus uses its liftoff proxy.}
 \label{tab:global-angular}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrrr}
 \hline
-Comparison & E04 IoU & E04 $n$ & E05 IoU & E05 $n$\\
+Comparison & Dec. 2010 & Sep.--Nov. 2011 & 2011 & Annual $n$\\
 \hline
-Proposed--SEEDS & 0.2843 & 494 & 0.2811 & 3,055\\
-Proposed--CACTus & 0.2172 & 498 & 0.2236 & 2,983\\
-Proposed--MVCC & 0.1027 & 445 & 0.0795 & 2,817\\
-SEEDS--CACTus & 0.2396 & 392 & 0.2619 & 2,404\\
-SEEDS--MVCC & 0.1707 & 304 & 0.0912 & 2,006\\
-CACTus--MVCC & 0.1270 & 282 & 0.0980 & 1,678\\
+Proposed--SEEDS & 0.2843 & 0.2811 & 0.2580 & 9,959\\
+Proposed--CACTus & 0.2172 & 0.2236 & 0.2154 & 9,786\\
+Proposed--MVCC & 0.1027 & 0.0795 & 0.0832 & 9,094\\
+SEEDS--CACTus & 0.2396 & 0.2619 & 0.2432 & 7,604\\
+SEEDS--MVCC & 0.1707 & 0.0912 & 0.1075 & 6,201\\
+CACTus--MVCC & 0.1270 & 0.0980 & 0.1038 & 5,396\\
 \hline
 \end{tabular}}
 \end{table}
 
-SEEDS and CACTus agreement is similar across periods; MVCC agreement is lower, as are external-to-external comparisons involving MVCC in E05. Sector-envelope IoUs against SEEDS and MVCC are 0.2008 and 0.0850 in E04 and 0.1866 and 0.0638 in E05. These are not pixel-mask IoUs. Different reporting populations and scored denominators preclude direct accuracy rankings.
+CACTus agreement remains similar across periods, whereas annual SEEDS agreement is lower than the three-month estimate. Annual monthly proposed--SEEDS angular IoU ranges from 0.2112 to 0.2937; proposed--CACTus ranges from 0.1580 to 0.2507. MVCC agreement is lower, including external-to-external comparisons involving MVCC. Sector-envelope IoUs against SEEDS and MVCC are 0.2008 and 0.0850 in December 2010, 0.1866 and 0.0638 in the three-month interval, and 0.1730 and 0.0657 in the annual benchmark. These are not pixel-mask IoUs. Different reporting populations and scored denominators preclude direct accuracy rankings.
 
 \begin{table}[htbp]
 \centering
@@ -131,17 +130,17 @@ SEEDS and CACTus agreement is similar across periods; MVCC agreement is lower, a
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrrr}
 \hline
-Comparison & E04 matches & E04 Dice & E05 matches & E05 Dice\\
+Comparison & Dec. Dice & Three-month Dice & Annual Dice & Annual matches\\
 \hline
-Proposed--SEEDS & 34 & 0.476 & 253 & 0.535\\
-Proposed--CACTus & 28 & 0.421 & 187 & 0.481\\
-Proposed--MVCC total & 19 & 0.352 & 156 & 0.467\\
-SEEDS--CACTus & 39 & 0.534 & 252 & 0.582\\
+Proposed--SEEDS & 0.476 & 0.535 & 0.498 & 746\\
+Proposed--CACTus & 0.421 & 0.481 & 0.452 & 538\\
+Proposed--MVCC total & 0.352 & 0.467 & 0.457 & 495\\
+SEEDS--CACTus & 0.534 & 0.582 & 0.529 & 701\\
 \hline
 \end{tabular}}
 \end{table}
 
-E05 time--PA matching assigns 185 SEEDS and 139 CACTus pairs; angular matching assigns 187 and 116. Assignments are independently optimized rather than nested.
+Annual time--PA matching assigns 542 SEEDS and 410 CACTus pairs; angular matching assigns 539 and 339. The corresponding angular agreement Dice values are 0.360 and 0.285, compared with 0.370 between SEEDS and CACTus. Assignments are independently optimized rather than nested. The annual onset-scoped reference populations comprise 1,632 SEEDS, 1,017 CACTus and 802 total MVCC records.
 
 \begin{figure}[htbp]
 \centering
@@ -153,28 +152,28 @@ E05 time--PA matching assigns 185 SEEDS and 139 CACTus pairs; angular matching a
 
 \begin{table}[htbp]
 \centering
-\caption{E05 angular assignment counts and conditional mean IoU.}
+\caption{Annual angular assignment counts and conditional mean IoU.}
 \label{tab:event-angular}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
 \hline
 Comparison & Assigned pairs & Mean matched IoU\\
 \hline
-Proposed--SEEDS & 187 & 0.630\\
-Proposed--CACTus & 116 & 0.608\\
-Proposed--MVCC CORSET morphology & 36 & 0.666\\
-SEEDS--CACTus & 173 & 0.687\\
-SEEDS--MVCC CORSET morphology & 52 & 0.671\\
-CACTus--MVCC CORSET morphology & 41 & 0.675\\
+Proposed--SEEDS & 539 & 0.629\\
+Proposed--CACTus & 339 & 0.607\\
+Proposed--MVCC CORSET morphology & 123 & 0.631\\
+SEEDS--CACTus & 490 & 0.678\\
+SEEDS--MVCC CORSET morphology & 176 & 0.660\\
+CACTus--MVCC CORSET morphology & 153 & 0.700\\
 \hline
 \end{tabular}}
 \end{table}
 
-Matched-only angular overlap is comparable in magnitude to inter-catalog overlap, but eligible populations and thresholds differ. Native MVCC time-only matching assigns 156 of 240 total records, 121 of 184 non-CORSET, and 40 of 56 native CORSET records under separate assignments; the counts are not additive.
+Matched-only angular overlap is comparable in magnitude to inter-catalog overlap, but eligible populations and thresholds differ. Annual native MVCC time-only matching assigns 495 of 802 total records, 371 of 601 non-CORSET, and 141 of 201 native CORSET records under separate assignments; the counts are not additive. The verified morphology subset contains 196 events on 363 dates.
 
 \begin{table}[htbp]
 \centering
-\caption{E05 nearest-CPA comparison with 34 strict single-PA G\"ottingen references.}
+\caption{Three-month nearest-CPA comparison with 34 strict single-PA G\"ottingen references.}
 \label{tab:gottingen-results}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
@@ -190,14 +189,47 @@ MVCC CORSET morphology & 27 & 18.81\\
 \end{tabular}}
 \end{table}
 
-For the proposed method, 15 of 34 selected references have a candidate within $30^\circ$, and 19 of 20 matched PAs lie within its event angular union. Conditional errors alone do not establish overall recall.
+For the proposed method, 15 of 34 selected three-month references have a candidate within $30^\circ$, and 19 of 20 matched PAs lie within its event angular union. In the annual strict single-PA comparison, 74 of 119 references have a temporal candidate, with conditional CPA MAE $26.71^\circ$ and RMSE $38.03^\circ$. The fraction within $30^\circ$ is 73.0 percent of matched references and 45.4 percent of all strict references. Conditional errors alone do not establish overall recall.
 
-\section{Computational Efficiency}
-E07 indexed filtering reduces the original isolated size-filter time (60 min 45 s) to a combined tracking/association/filtering invocation of 54.34 s. This ratio is not an isolated filter speedup. Sparse storage preserves all 431 recovery and segmentation family masks; dense-to-sparse payload reductions are 414.3 and 437.0 times, respectively. The segmentation archive decreases from 104.21 to 0.919 MiB with 3,908 nonempty family-frame masks; payload and archive sizes are not RSS.
+\section{Recovery Ablation}
+\label{sec:recovery-results}
+
+Ownership-aware recovery preserves the admitted patch support while extending it using local evidence. In December 2010, cumulative patch-observations increase from 23,365 to 41,965 and pixel-observations from 189,990 to 442,758, without removing any original global patch or pixel support. The onset-scoped event count remains 65; time-only assignments to SEEDS, CACTus, and MVCC total remain 34, 28, and 19.
 
 \begin{table}[htbp]
 \centering
-\caption{E07 stage-isolated resource measurements, including parent verification.}
+\caption{December recovery ablation using identical upstream tracking and filtering. Profile metrics use two-degree bins; radial errors are in solar radii.}
+\label{tab:recovery-ablation}
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lrr}
+\hline
+Metric & Without expansion & Ownership-aware\\
+\hline
+SEEDS angular IoU & 0.2843 & 0.2775\\
+SEEDS region IoU & 0.2008 & 0.1703\\
+CACTus angular IoU & 0.2172 & 0.1988\\
+MVCC angular IoU & 0.1027 & 0.0892\\
+MVCC region IoU & 0.0850 & 0.0588\\
+Global profile IoU & 0.0958 & 0.0742\\
+Common-PA region IoU & 0.8063 & 0.6949\\
+Front-band IoU & 0.0314 & 0.0065\\
+Radial MAE & 0.7704 & 1.1032\\
+Radial RMSE & 0.9364 & 1.2737\\
+Radial bias & 0.1399 & -0.9230\\
+\hline
+\end{tabular}}
+\end{table}
+
+The expansion does not improve aggregate December agreement. In particular, radial bias changes from positive to negative, consistent with overextension relative to MVCC, and common-PA radial MAE increases. The proposed--SEEDS time--PA assignment gains one match, but angular assignments decrease from 30 to 29; conditional angular IoU decreases from 0.665 to 0.630. These outcomes indicate a trade-off between support expansion and localization, rather than a general improvement in CME segmentation. Some scored frame populations change under the report-union policy, so the differences are aggregate configuration comparisons rather than paired-frame estimates. Neither catalog agreement nor the visual appearance of added regions establishes their physical identity.
+
+% Annual recovery results will be inserted from the completed annual ablation archive.
+
+\section{Computational Efficiency}
+Indexed filtering reduces the original isolated size-filter time (60 min 45 s) to a combined tracking/association/filtering invocation of 54.34 s. This ratio is not an isolated filter speedup. Sparse storage preserves all 431 recovery and segmentation family masks; dense-to-sparse payload reductions are 414.3 and 437.0 times, respectively. The segmentation archive decreases from 104.21 to 0.919 MiB with 3,908 nonempty family-frame masks; payload and archive sizes are not RSS.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-month stage-isolated resource measurements, including parent verification.}
 \label{tab:downstream-efficiency}
 {\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrrr}
@@ -213,18 +245,40 @@ Validation & 1,009.24 & 166.56 & 115.45 GiB & 4.94 GiB\\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.83\textwidth]{Figures/computational_efficiency.pdf}
-\caption[Computational efficiency]{Single-run wall time and peak RSS on logarithmic axes; E05 stages are isolated, December is end to end.}
+\caption[Computational efficiency]{Single-run wall time and peak RSS on logarithmic axes; Three-month stages are isolated, December is end to end.}
 \label{fig:computational-efficiency}
 \end{figure}
 
 
-E08 completes all nine stages in 977.86 s versus 1,350.39 s originally, with peak RSS falling from 7.72 to 2.93 GiB (27.6 percent wall-time and approximately 62 percent RSS reductions). Preprocessing and detection account for about 91 percent of optimized internal execution time. Timing includes filesystem/cache effects and differences in validation scope.
+The optimized December run completes all nine stages in 977.86 s versus 1,350.39 s originally, with peak RSS falling from 7.72 to 2.93 GiB (27.6 percent wall-time and approximately 62 percent RSS reductions). Preprocessing and detection account for about 91 percent of optimized internal execution time. Timing includes filesystem/cache effects and differences in validation scope.
 
-E07 tracking/filtering regression yields 13 byte-identical files and two floating-point tables agreeing within $10^{-12}$. E08 reproduces 20 selected upstream artifacts and 13 validation CSVs byte for byte. Reference repair preserves all 13 validation CSVs for each of E04 and E05. Equivalence applies to tested artifacts, not all possible inputs.
+Three-month tracking/filtering regression yields 13 byte-identical files and two floating-point tables agreeing within $10^{-12}$. The optimized December run reproduces 20 selected upstream artifacts and 13 validation CSVs byte for byte. Reference repair preserves all 13 validation CSVs for each of the December and three-month benchmarks. Equivalence applies to tested artifacts, not all possible inputs.
 
-\section{Annual Evaluation and Limitations}
-The 2011 inventory contains 17,143 Beacon and 18,727 Science filenames, deduplicated to 22,501. Readable headers support a common cadence phase of 1,463.989 s (monthly range 1,463.989--1,463.991 s). Before warmup, 15,017 observations yield 14,573 consecutive pairs. This is inventory evidence, not completed calibrated-image or scientific output. Annual results remain to be incorporated after verification.
+The optimized ownership-aware recovery implementation produces exactly equivalent compared masks, ownership, histories, and diagnostics on the December input (66 admitted tracks and 1,131 frames). Its core execution time falls from 114.40 to 9.11 s, a 12.56-fold speedup. This is not an end-to-end speedup or an independent peak-memory comparison.
 
-% E09: insert verified annual coverage, agreement, resource measurements and partial-reference checks here.
+\begin{table}[htbp]
+\centering
+\caption{Annual reference-configuration execution time by stage group.}
+\label{tab:annual-runtime}
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lr}
+\hline
+Stage group & Time (min)\\
+\hline
+Preprocessing and detection & 166.57\\
+Tracking, association and filtering & 3.36\\
+Identity recovery & 1.48\\
+Pixel segmentation & 3.49\\
+Catalog generation & 10.22\\
+Validation & 11.86\\
+\hline
+Overall wall time & 197.15\\
+\hline
+\end{tabular}}
+\end{table}
 
-No independent pixel ground truth is available. Heterogeneous catalog definitions, development overlap, missing coverage, and dependence among consecutive observations limit interpretation. Agreement does not establish physical-event precision, recall, segmentation accuracy, or superiority. Computational regression instead demonstrates reproducibility of the compared products.
+The 2011 reference run completes in 3 h 17 min 9 s with peak RSS of 34.95 GiB and no swap. Preprocessing and detection account for 84.6 percent of internal elapsed time. The annual inventory contains 17,143 Beacon and 18,727 Science filenames, deduplicated to 22,501. The inventory cadence estimate is 1,463.989 s in phase, not the nominal cadence itself; it is separate from the completed scientific output counts in Table~\ref{tab:benchmark-counts}.
+
+\section{Limitations}
+
+No independent pixel ground truth is available. Heterogeneous catalog definitions, development overlap, missing coverage, and dependence among consecutive observations limit interpretation. Agreement does not establish physical-event precision, recall, segmentation accuracy, or superiority. The three-month period is part of the annual interval. Recovery may overextend weak positive structures, and its angular history may propagate excessive support. The fixed recovery settings are evaluated without further tuning. Computational regression instead demonstrates reproducibility of the compared products.
