@@ -63,6 +63,15 @@ Common-PA scored frames & 70 & 385\\
 \end{tabular}}
 \end{table}
 
+\IfFileExists{Figures/profile_agreement.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/profile_agreement.pdf}
+\caption{Leading-front profile agreement at two-degree resolution for the completed continuous benchmarks. Common-PA overlap is conditional on shared angular support.}
+\label{fig:profile-agreement}
+\end{figure}
+}{}
+
 The difference between global profile region IoU and common-PA region IoU is substantial. The latter restricts comparison to angles for which both methods provide support; it does not penalize missing angular sectors in the same manner as the global measure. The relatively high conditional overlap therefore cannot be interpreted as high global segmentation accuracy. Low front-band overlap further indicates limited agreement in the location of the leading boundary.
 
 The positive mean radial bias in E05 indicates that the MVCC front is, on average, farther from the solar center than the proposed front over the scored common support. This is consistent with incomplete outer-front detection in the diagnostic cases, although the aggregate result does not establish a unique causal mechanism.
@@ -112,6 +121,15 @@ CACTus--MVCC & 0.1270 & -- & 0.0980 & 1,678\\
 \end{table}
 % Populate E04 external-pair counts from the archived period_frame_summary.csv.
 
+\IfFileExists{Figures/global_angular_agreement.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/global_angular_agreement.pdf}
+\caption{Frame-weighted global angular agreement for the completed benchmarks. Comparisons involving CACTus use the liftoff-window proxy; scored denominators differ.}
+\label{fig:global-angular-agreement}
+\end{figure}
+}{}
+
 Agreement with SEEDS remains similar between the two periods. The CACTus liftoff-proxy agreement also remains of comparable magnitude. MVCC agreement is lower, particularly in E05, and external-to-external comparisons involving MVCC also decrease. Differences in reporting scope, event selection, geometry, and observation availability are plausible contributors. Because the scored denominators differ, these values are not direct paired estimates of relative accuracy.
 
 For sector-envelope region agreement, the proposed method obtained 0.2008 against SEEDS and 0.0850 against MVCC in E04, compared with 0.1866 and 0.0638 in E05. Region overlap incorporates radial extent and must not be interpreted as pixel-mask overlap.
@@ -131,6 +149,15 @@ November & 0.2765 & 0.2034 & 0.0755\\
 \hline
 \end{tabular}}
 \end{table}
+
+\IfFileExists{Figures/monthly_angular_agreement.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/monthly_angular_agreement.pdf}
+\caption{Monthly frame-weighted angular agreement in September--November 2011.}
+\label{fig:monthly-angular-agreement}
+\end{figure}
+}{}
 
 The monthly SEEDS comparison varies relatively little over the three-month interval, whereas agreement with MVCC varies more substantially. No confidence intervals or formal significance tests are inferred from these descriptive summaries. Consecutive observations of one CME are dependent.
 
