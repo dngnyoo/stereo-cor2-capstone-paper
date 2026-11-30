@@ -1,0 +1,77 @@
+{
+  "event_id": "20101212_FAM_T95",
+  "selection": "Largest event-frame segmented pixel count on 2010-12-12; first, peak-on-date, last evaluation observations; global stage overlays",
+  "rd_abs_percentile_99": 322.26434326171875,
+  "frames": [
+    {
+      "pair_index": 456,
+      "timestamp": "2010-12-12T05:24:24.006000",
+      "detection_patches": 35,
+      "owned_patches": 35,
+      "admitted_patches": 35,
+      "segmented_pixels": 508
+    },
+    {
+      "pair_index": 459,
+      "timestamp": "2010-12-12T06:54:24.009000",
+      "detection_patches": 160,
+      "owned_patches": 158,
+      "admitted_patches": 158,
+      "segmented_pixels": 1741
+    },
+    {
+      "pair_index": 463,
+      "timestamp": "2010-12-12T08:54:24.005000",
+      "detection_patches": 89,
+      "owned_patches": 80,
+      "admitted_patches": 70,
+      "segmented_pixels": 464
+    }
+  ],
+  "sources": {
+    "rd": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_RD_DNs_per_second.npy",
+      "sha256": "7ca149ff4489941bc6047b78c108b283721857cb47673e6f18eb57b48b3f0683"
+    },
+    "valid": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_pair_valid_masks.npy",
+      "sha256": "0143861f75b970f93da5b8cf5e3c1f5d515b958d00602d2e9b6cfe2c4914764a"
+    },
+    "detection": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/02_detection/data/qc/patch_state_p04.npy",
+      "sha256": "43057d31ad921df5be0261c21324dfb1461a4914dcdcfa8dcf603109bf99bc8b"
+    },
+    "tracking_input": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/tracking_input_activation_p04.npy",
+      "sha256": "be181c8d28bca5d1651b1db009eac617b43e8c5aab4da865dba8e66feca8d81c"
+    },
+    "ownership": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/track_ownership_masks.npy",
+      "sha256": "eb11a4c577abdc3e62051124fb0e4b90d6672f2d5e9df9ba23cfa0cd26b5ba24"
+    },
+    "admitted": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/06_recovery/06_recovery/data/arrays/recovered_patch_masks_pipeline_b_full_day.npy",
+      "sha256": "3d39f48c0d924e82e093db63d14936bc7e3846da9b30e742df4453ea83762a71"
+    },
+    "segmentation": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/07_segmentation/07_segmentation/data/arrays/final_pixel_segmentation_union.npy",
+      "sha256": "12c018434f6d424224f5379060559cf70d3329e7a6ec63d012ca8746dcdb0167"
+    },
+    "manifest": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
+      "sha256": "876bf086153a825d6367bdce99c5bcf5f13eec4619b5483f805162d8d0baae68"
+    },
+    "tracking_manifest": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/live_observation_manifest.csv",
+      "sha256": "7a9dbd55ed888db800e72ee7f207684e7f7627479aff9b0bae6503045a0c7081"
+    },
+    "events": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/08_catalog/08_catalog/data/tables/evaluation_event_catalog.csv",
+      "sha256": "8e42b96b2da98fd9714700e293568fbf174381ab77cadcd270211a1742818d58"
+    },
+    "frames": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/08_catalog/08_catalog/data/tables/evaluation_frame_measurements.csv",
+      "sha256": "b52250db07df5cca79e90295873e1f4a477446806e01ce47ffeb10ecc2e84c85"
+    }
+  }
+}
