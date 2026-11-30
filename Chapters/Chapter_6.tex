@@ -1,21 +1,14 @@
 \chapter{RESULTS AND DISCUSSION}
 \label{chap:results}
 
-This chapter reports retrospective observational agreement and computational regression results for the continuous CME segmentation framework. The December 2010 benchmark (E04, with expanded validation in E06) and the September--November 2011 benchmark (E05) provide the principal completed scientific comparisons. E07 and E08 assess computational changes without intentionally changing the scientific decision rules. The expanded annual evaluation is treated separately.
-
 \section{Detection and Tracking}
-
-\subsection{Continuous Benchmark Outputs}
-
-The December 2010 benchmark produced 1,131 running-difference (RD) pairs including context, with 1,036 pairs inside the evaluation period and 1,000 eligible evaluation anchors. The September--November 2011 benchmark produced 3,962 RD pairs including context, with 3,802 eligible evaluation anchors. These counts characterize available and usable observations rather than the number of physical CME occurrences.
-
-In E05, temporal association produced 1,074 track identities. Under identity association and the configured gates, 431 families were admitted and 643 rejected. Admission is a rule-based decision based on the proposed temporal and spatial criteria, not a confirmed CME label. The catalog subsequently contained 430 full-history events, of which 429 had segmented observations in the evaluation interval. Onset-scoped event matching used 428 proposed events. These populations are distinct because gate admission, nonempty segmentation, evaluation-period intersection, and onset scope are different criteria.
+E04 (December 2010) and E05 (September--November 2011) comprise 31 and 91 evaluation days, respectively. E05 produced 1,074 tracks, of which 431 families passed admission and 643 did not. Of 430 nonempty catalog events, 429 intersected the evaluation interval and 428 entered onset-scoped matching.
 
 \begin{table}[htbp]
 \centering
-\caption{Selected processing counts for the completed continuous benchmarks. RD totals include acquisition context. The event counts used in onset matching differ from interval-intersecting catalog counts.}
+\caption{Continuous benchmark counts; RD totals include context.}
 \label{tab:benchmark-counts}
-{\small\renewcommand{\arraystretch}{1.3}
+{\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
 \hline
 Quantity & E04 & E05\\
@@ -28,101 +21,34 @@ Evaluation duration (days) & 31 & 91\\
 \end{tabular}}
 \end{table}
 
-\subsection{Observation Availability and Quality Control}
+Of 1,036 December evaluation pairs, one lacked sufficient history, 18 were globally activated, and 17 failed spatial QC. The latter comprise 1.67 percent of the 1,017 initially valid frames with finite variance. The retained 1,000 observations (96.53 percent) are usable anchors, not independently verified correct detections.
 
-Of the 1,036 RD pairs inside the December 2010 evaluation interval, one had insufficient threshold history, 18 were marked as globally activated, and 17 were excluded by the spatial QC criterion. All 1,017 observations initially marked VALID had finite normalized weighted tile variance, of which 17 (1.67 percent) fell below the configured threshold of 1.5. The final usable population comprised 1,000 observations (96.53 percent of evaluation RD pairs).
+Figure~\ref{fig:observed-pipeline-case} shows a development-date sequence selected by the largest event-frame mask on December 12, 2010 (family \texttt{20101212\_FAM\_T95}). Across pairs 456, 459, and 463, detected/owned/admitted patch counts were 35/35/35, 160/158/158, and 89/80/70; final global pixel counts were 508, 1,741, and 464. These global counts are not event-specific.
 
-\begin{table}[htbp]
-\centering
-\caption{Final detection status in the December 2010 evaluation interval, reproduced from E08 QC decisions. Acquisition-context observations are excluded.}
-\label{tab:qc-status}
-{\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lrr}
-\hline
-Status & Count & Fraction (\%)\\
-\hline
-Valid & 1,000 & 96.53\\
-Global activation & 18 & 1.74\\
-Spatial QC & 17 & 1.64\\
-Insufficient history & 1 & 0.10\\
-\hline
-Total & 1,036 & 100.00\\
-\hline
-\end{tabular}}
-\end{table}
-
-\IfFileExists{Figures/spatial_qc_diagnostics.pdf}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{Figures/spatial_qc_diagnostics.pdf}
-\caption{Observed normalized P16 weighted tile variance versus UTC observation time and P16 active fraction in December 2010. Only initially valid observations with finite variance are plotted. The horizontal threshold at 1.5 identifies the 17 spatial-QC exclusions. The variance axis uses a symmetric logarithmic scale.}
-\label{fig:spatial-qc-diagnostics}
-\end{figure}
-}{}
-
-These counts quantify observation availability under the specified rules, rather than the accuracy of quality control. A rejected observation may contain physical CME-related activity, and a retained observation may contain unrelated brightness changes. In particular, the spatial concentration criterion may exclude widespread physical structures. Independent reviewed observations would be required to quantify the corresponding error rates.
-
-\subsection{Illustrative Observation Sequence}
-
-An illustrative sequence from December 12, 2010 is selected using the largest event-frame segmented pixel count on that date. The selected event is \texttt{20101212\_FAM\_T95}; its first, peak-on-date, and last evaluation observations correspond to pair indices 456, 459, and 463, respectively. The date was used during development, and the selection favors a large segmented observation rather than an independently sampled or demonstrably successful detection.
-
-\IfFileExists{Figures/observed_pipeline_case.pdf}{
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{Figures/observed_pipeline_case.pdf}
-\caption{Observed processing sequence at 05:24, 06:54, and 08:54 UTC on December 12, 2010 (pairs 456, 459, and 463). Columns show the signed running difference, QC-filtered P04 activation, track ownership, admitted patch ROI after identity recovery, and final pixel segmentation. Overlays include all active structures in each frame, not only the selected family. A common symmetric RD display range of approximately $\pm322.26$ DN/s is used.}
+\includegraphics[width=1.0\textwidth]{Figures/observed_pipeline_case.pdf}
+\caption{December 12 processing sequence (05:24, 06:54, 08:54 UTC). All active structures are shown; common RD scale is $\pm322.26$ DN/s.}
 \label{fig:observed-pipeline-case}
 \end{figure}
-}{}
 
-\begin{table}[htbp]
-\centering
-\caption{Global frame-level processing counts at the three illustrative observations. These counts include all families and are not event-specific measurements.}
-\label{tab:observed-stage-counts}
-{\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lrrr}
-\hline
-Quantity & Pair 456 & Pair 459 & Pair 463\\
-\hline
-QC detected patches & 35 & 160 & 89\\
-Owned patches & 35 & 158 & 80\\
-Admitted patches & 35 & 158 & 70\\
-Final segmented pixels & 508 & 1,741 & 464\\
-\hline
-\end{tabular}}
-\end{table}
 
-At pair 459, 158 of the 160 detected patches are assigned to tracks and retained in the admitted ROI. At pair 463, the corresponding counts decrease from 89 detected patches to 80 owned patches and 70 admitted patches. These counts illustrate the distinct effects of ownership and admission; the final pixel count uses a different spatial unit and is not directly comparable with the patch counts. The observed decline in segmented support cannot by itself distinguish physical evolution from reduced detection or segmentation coverage.
-
-\IfFileExists{Figures/observed_height_time.pdf}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{Figures/observed_height_time.pdf}
-\caption{Event-specific height--time measurements for \texttt{20101212\_FAM\_T95}. The plotted values are the outermost segmented radii of the selected family, not the global frame union. Time is measured from its first evaluation-period mask. No external reference or extrapolated measurements are included.}
+\includegraphics[width=0.72\textwidth]{Figures/observed_height_time.pdf}
+\caption{Observed front radii for \texttt{20101212\_FAM\_T95}, measured from its first evaluation mask.}
 \label{fig:observed-height-time}
 \end{figure}
-}{}
 
-\subsection{Qualitative Failure Mechanisms}
 
-Development and diagnostic observations show that a temporally coherent track need not represent a complete CME. In the December 10, 2010 diagnostic case, the detected outer-front support decreased while the reference retained outward measurements. In the December 12 case, the proposed event narrowed and its measured outer radius decreased before the identity terminated; a subsequent identity occupied a different portion of the angular extent. These cases suggest possible fragmentation and loss of front support, rather than proving that two identities belong to one physical eruption.
+The selected family's front retreats after its peak (Figure~\ref{fig:observed-height-time}), illustrating potential loss of outer-front support rather than necessarily physical inward motion. Development diagnostics on December 10 and 12 also suggest detection omissions and fragmented identities. Tracking alone cannot restore undetected evidence; positive-difference refinement may further restrict support.
 
-Inspection of intermediate outputs indicated that some outer-front omissions were already present in the detected patch grid, while subsequent pixel segmentation could further restrict the retained signal. Consequently, tracking alone cannot restore a front for which insufficient detection evidence remains. Reference leading edges are themselves derived measurements and need not coincide with a strongly positive running-difference signal. These observations motivate a distinction between detection-stage omissions, temporal identity fragmentation, and segmentation-stage support loss.
-
-% Insert real RD/detection/ownership/segmentation/reference diagnostic panels here.
-% Preserve event IDs and pair indices in figure captions; do not use illustrative images as empirical evidence.
-
-\section{Segmentation}
-
-\subsection{Leading-Front Agreement}
-
-Table~\ref{tab:profile-results} summarizes the global profile comparison against MVCC at the two-degree angular resolution. This resolution is one of four evaluated settings and is presented as a representative result, not as a retrospectively optimized parameter.
-
+\section{Leading-Front Agreement}
 \begin{table}[htbp]
 \centering
-\caption{Frame-weighted leading-front comparison at two-degree angular resolution. Radial errors are in solar radii. Common-PA region IoU and radial errors are conditional on shared angular support.}
+\caption{MVCC profile agreement at two-degree resolution. Radial errors are in solar radii and conditional on shared PA.}
 \label{tab:profile-results}
-{\small\renewcommand{\arraystretch}{1.3}
+{\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
 \hline
 Measure & E04 & E05\\
@@ -139,47 +65,15 @@ Common-PA scored frames & 70 & 385\\
 \end{tabular}}
 \end{table}
 
-\IfFileExists{Figures/profile_agreement.pdf}{
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{Figures/profile_agreement.pdf}
-\caption{Leading-front profile agreement at two-degree resolution for the completed continuous benchmarks. Common-PA overlap is conditional on shared angular support.}
-\label{fig:profile-agreement}
-\end{figure}
-}{}
+Global profile IoU is low despite much higher common-PA overlap. Conditional scores exclude nonshared angles; low front-band IoU and positive radial bias indicate additional front-location discrepancies. E05 bin sensitivity (1--8 degrees) yields global IoUs 0.0695--0.0705, common-PA IoUs 0.7524--0.7587, and radial MAE 1.0376--1.1096 solar radii. These changes reflect the comparison representation, not improved segmentation.
 
-The difference between global profile region IoU and common-PA region IoU is substantial. The latter restricts comparison to angles for which both methods provide support; it does not penalize missing angular sectors in the same manner as the global measure. The relatively high conditional overlap therefore cannot be interpreted as high global segmentation accuracy. Low front-band overlap further indicates limited agreement in the location of the leading boundary.
-
-The positive mean radial bias in E05 indicates that the MVCC front is, on average, farther from the solar center than the proposed front over the scored common support. This is consistent with incomplete outer-front detection in the diagnostic cases, although the aggregate result does not establish a unique causal mechanism.
+Two contrasting frames with at least ten degrees of common support were selected: pair 462 maximizes conditional minus global IoU, and pair 288 maximizes global IoU among remaining candidates (earliest pair breaks ties). They are deliberately contrasting, not representative samples.
 
 \begin{table}[htbp]
 \centering
-\caption{E05 sensitivity to angular bin resolution. The number of common-support frames is shown to distinguish conditional measures from global overlap.}
-\label{tab:profile-sensitivity}
-{\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{rrrrrr}
-\hline
-Bin ($^\circ$) & Global IoU & Common-PA IoU & Front IoU & MAE ($R_\odot$) & Frames\\
-\hline
-1 & 0.0695 & 0.7530 & 0.0176 & 1.1096 & 385\\
-2 & 0.0702 & 0.7524 & 0.0182 & 1.0978 & 385\\
-4 & 0.0705 & 0.7535 & 0.0180 & 1.0779 & 385\\
-8 & 0.0705 & 0.7587 & 0.0174 & 1.0376 & 384\\
-\hline
-\end{tabular}}
-\end{table}
-
-The four bin resolutions produce similar global and conditional overlap values. Radial MAE decreases at coarser resolution, but the comparison support and radial aggregation also change. This sensitivity analysis therefore describes the effect of the measurement representation rather than an improvement in the underlying segmentation.
-
-\subsection{Contrasting Observed Profile Comparisons}
-
-Two observations were selected from the archived two-degree profile evaluation to illustrate the distinction between global and conditional agreement. Candidates were scored observations with at least ten degrees of shared angular support. The first case maximizes the difference between common-PA and global region IoU; the second maximizes global region IoU among the remaining candidates. Ties are resolved by the earlier pair index. These are deliberately contrasting examples, not a representative sample or an independent estimate of performance.
-
-\begin{table}[htbp]
-\centering
-\caption{Contrasting observed profile comparisons from December 2010. Each column describes a global frame union, not an assigned event pair.}
+\caption{Contrasting December profile comparisons (global frame unions).}
 \label{tab:mvcc-profile-cases}
-{\small\renewcommand{\arraystretch}{1.3}
+{\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
 \hline
 Measure & Pair 462 & Pair 288\\
@@ -198,39 +92,22 @@ Radial bias ($R_\odot$) & 0.5284 & 0.1427\\
 \end{tabular}}
 \end{table}
 
-\IfFileExists{Figures/mvcc_profile_overlay.pdf}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/mvcc_profile_overlay.pdf}
-\caption{Observed global profile comparisons for pair 462 (December 12, 2010, 08:24 UTC; MVCC \texttt{1508.6938\_0Ac}) and pair 288 (December 6, 2010, 21:24 UTC; MVCC \texttt{1503.2667\_0Ac}). Columns show actual segmented pixels with sampled HT leading-edge points, filled global profile envelopes, and envelopes restricted to common PA bins. Green denotes proposed support, magenta MVCC support, and yellow envelope overlap. The HT points are displayed using a north-up radial approximation; the reported scores use the original evaluation rasters. Each row uses its own symmetric RD display scale.}
+\includegraphics[width=1.0\textwidth]{Figures/mvcc_profile_overlay.pdf}
+\caption{Pairs 462 (Dec. 12, 08:24 UTC; MVCC \texttt{1508.6938\_0Ac}) and 288 (Dec. 6, 21:24 UTC; \texttt{1503.2667\_0Ac}). Left: masks and HT points; middle: global envelopes; right: common-PA envelopes. Green: proposed; magenta: MVCC; yellow: overlap. HT display uses a north-up radial approximation.}
 \label{fig:mvcc-profile-overlay}
 \end{figure}
-}{}
 
-\IfFileExists{Figures/mvcc_profile_curves.pdf}{
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{Figures/mvcc_profile_curves.pdf}
-\caption{Proposed and MVCC leading-front profiles for the same two observation pairs. Missing angular bins are not extrapolated. Heights are expressed in solar radii under the adopted HT unit assumption.}
-\label{fig:mvcc-profile-curves}
-\end{figure}
-}{}
 
-In pair 462, the two methods share only ten degrees of angular support, compared with 38 degrees for the proposed segmentation and 92 degrees for MVCC. The global profile IoU is 0.0375 (179 intersecting pixels out of 4,774 union pixels), despite a conditional IoU of 0.7817. This illustrates how a relatively close radial envelope on a narrow shared angular interval can coexist with substantial disagreement in global extent. In pair 288, the entire 74-degree MVCC support is shared, with an additional ten degrees of proposed support; the global envelope IoU rises to 0.9035 and the radial MAE decreases to 0.1931 solar radii. The front-band overlap is nevertheless lower than the filled-envelope overlap, even in this high-agreement example.
-
-The figures reuse archived reference timestamps, reference source checksums, observation-specific solar-radius calibration, and the existing profile-evaluation functions. All reproduced metrics for the displayed cases agree with the archived scores within the numerical tolerance of $10^{-9}$. These observations identify angular coverage and leading-boundary localization as distinct issues. They do not establish which catalog is physically correct in disagreement regions, or whether an omission originates in detection, tracking, segmentation, or differences in reference representation.
+Pair 462 shares only $10^\circ$ despite proposed and MVCC supports of $38^\circ$ and $92^\circ$. Pair 288 shares the entire $74^\circ$ reference support. Replayed metrics agree with archived scores within $10^{-9}$ using frozen alignment, source checksums, and original evaluation rasters. The contrast illustrates the distinction between angular coverage and radial localization, without establishing which catalog is physically correct.
 
 \section{Catalog Agreement}
-
-\subsection{Global Frame-Level Agreement}
-
-The frame-level evaluation compares all reports at eligible RD anchors without requiring event assignment. Table~\ref{tab:global-angular} includes external-to-external comparisons to contextualize disagreement. For CACTus, the angular measure is explicitly a liftoff-window reporting proxy.
-
 \begin{table}[htbp]
 \centering
-\caption{Frame-weighted global angular IoU. Each pair has its own scored denominator under the report-union policy. CACTus comparisons use its liftoff proxy.}
+\caption{Frame-weighted angular IoU and scored counts. CACTus uses its liftoff proxy.}
 \label{tab:global-angular}
-{\small\renewcommand{\arraystretch}{1.3}
+{\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrrr}
 \hline
 Comparison & E04 IoU & E04 $n$ & E05 IoU & E05 $n$\\
@@ -245,55 +122,13 @@ CACTus--MVCC & 0.1270 & 282 & 0.0980 & 1,678\\
 \end{tabular}}
 \end{table}
 
-\IfFileExists{Figures/global_angular_agreement.pdf}{
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{Figures/global_angular_agreement.pdf}
-\caption{Frame-weighted global angular agreement for the completed benchmarks. Comparisons involving CACTus use the liftoff-window proxy; scored denominators differ.}
-\label{fig:global-angular-agreement}
-\end{figure}
-}{}
-
-Agreement with SEEDS remains similar between the two periods. The CACTus liftoff-proxy agreement also remains of comparable magnitude. MVCC agreement is lower, particularly in E05, and external-to-external comparisons involving MVCC also decrease. Differences in reporting scope, event selection, geometry, and observation availability are plausible contributors. Because the scored denominators differ, these values are not direct paired estimates of relative accuracy.
-
-For sector-envelope region agreement, the proposed method obtained 0.2008 against SEEDS and 0.0850 against MVCC in E04, compared with 0.1866 and 0.0638 in E05. Region overlap incorporates radial extent and must not be interpreted as pixel-mask overlap.
+SEEDS and CACTus agreement is similar across periods; MVCC agreement is lower, as are external-to-external comparisons involving MVCC in E05. Sector-envelope IoUs against SEEDS and MVCC are 0.2008 and 0.0850 in E04 and 0.1866 and 0.0638 in E05. These are not pixel-mask IoUs. Different reporting populations and scored denominators preclude direct accuracy rankings.
 
 \begin{table}[htbp]
 \centering
-\caption{Monthly frame-weighted angular agreement in the separate 2011 evaluation interval. CACTus values use the liftoff proxy.}
-\label{tab:monthly-angular}
-{\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lrrr}
-\hline
-Month & Proposed--SEEDS & Proposed--CACTus & Proposed--MVCC\\
-\hline
-September & 0.2829 & 0.2333 & 0.1046\\
-October & 0.2836 & 0.2323 & 0.0573\\
-November & 0.2765 & 0.2034 & 0.0755\\
-\hline
-\end{tabular}}
-\end{table}
-
-\IfFileExists{Figures/monthly_angular_agreement.pdf}{
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{Figures/monthly_angular_agreement.pdf}
-\caption{Monthly frame-weighted angular agreement in September--November 2011.}
-\label{fig:monthly-angular-agreement}
-\end{figure}
-}{}
-
-The monthly SEEDS comparison varies relatively little over the three-month interval, whereas agreement with MVCC varies more substantially. No confidence intervals or formal significance tests are inferred from these descriptive summaries. Consecutive observations of one CME are dependent.
-
-\subsection{Event-Level Agreement}
-
-Time-only matching provides an intentionally permissive occurrence comparison. It can associate temporally close but physically different events. Time--PA and angular matching add geometric constraints, with separate optimization objectives as specified in Chapter~\ref{chap:experiments}.
-
-\begin{table}[htbp]
-\centering
-\caption{Onset-scoped time-only event matching. Dice is an agreement measure, not ground-truth F1. MVCC total includes native CORSET and non-CORSET records.}
+\caption{Time-only event matching; MVCC total includes native CORSET and non-CORSET records.}
 \label{tab:time-only-results}
-{\small\renewcommand{\arraystretch}{1.3}
+{\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrrr}
 \hline
 Comparison & E04 matches & E04 Dice & E05 matches & E05 Dice\\
@@ -301,27 +136,26 @@ Comparison & E04 matches & E04 Dice & E05 matches & E05 Dice\\
 Proposed--SEEDS & 34 & 0.476 & 253 & 0.535\\
 Proposed--CACTus & 28 & 0.421 & 187 & 0.481\\
 Proposed--MVCC total & 19 & 0.352 & 156 & 0.467\\
-SEEDS--CACTus & 39 & 0.534 & 252 & 0.582\\
+SEEDS--CACTus & -- & -- & 252 & 0.582\\
 \hline
 \end{tabular}}
 \end{table}
 
-\IfFileExists{Figures/event_matching_agreement.pdf}{
+E05 time--PA matching assigns 185 SEEDS and 139 CACTus pairs; angular matching assigns 187 and 116. Assignments are independently optimized rather than nested.
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{Figures/event_matching_agreement.pdf}
-\caption{Event agreement Dice under three independently optimized assignment policies. MVCC refers to the CORSET morphology subset throughout this figure. Matching populations may differ across policies.}
+\includegraphics[width=0.85\textwidth]{Figures/event_matching_agreement.pdf}
+\caption{Event Dice under independent assignment policies; MVCC denotes CORSET morphology throughout.}
 \label{fig:event-matching-agreement}
 \end{figure}
-}{}
 
-In E05, the proposed method matched 253 SEEDS events under time-only assignment and 185 under time--PA assignment. Against CACTus the corresponding counts were 187 and 139. Angular assignment produced 187 and 116 pairs, respectively. These independently optimized assignments are not nested sets and should not be interpreted as successive filtering of a fixed list of matches.
 
 \begin{table}[htbp]
 \centering
-\caption{E05 event-level angular matching. Mean IoU is conditional on assigned pairs satisfying the time and angular eligibility criteria.}
+\caption{E05 angular assignment counts and conditional mean IoU.}
 \label{tab:event-angular}
-{\small\renewcommand{\arraystretch}{1.3}
+{\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrr}
 \hline
 Comparison & Assigned pairs & Mean matched IoU\\
@@ -336,79 +170,36 @@ CACTus--MVCC CORSET morphology & 41 & 0.675\\
 \end{tabular}}
 \end{table}
 
-\IfFileExists{Figures/matched_event_angular_iou.pdf}{
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{Figures/matched_event_angular_iou.pdf}
-\caption{Mean angular IoU conditional on assigned angular matches. Numbers above bars indicate matched-pair counts. MVCC refers to the CORSET morphology subset.}
-\label{fig:matched-event-angular-iou}
-\end{figure}
-}{}
-
-Matched-only angular agreement with the proposed method is of a similar numerical order to the external-to-external results. Nevertheless, match eligibility and selected event populations differ, and the threshold excludes poorly overlapping candidates. These conditional values provide evidence of angular consistency among assigned events, not evidence of equivalent overall detection performance.
-
-\subsection{Native MVCC Subsets}
-
-The native MVCC representation allows time-only matching of records lacking reliable geometry. In E05, the proposed method matched 156 of 240 native MVCC records in the time-only comparison. Separate assignments matched 121 of 184 non-CORSET records and 40 of 56 native CORSET records. Because assignments are recomputed independently for each subset, these counts are not additive. Geometry-based scores for the non-CORSET subset are unavailable where no evaluable geometry exists. Missing measurements are not treated as zero agreement.
-
-\subsection{G\"ottingen Selected-Event Comparison}
-
-The strict single-PA E05 comparison contained 34 selected reference events. The nearest-CPA policy identified candidates within the time window for 20 references using the proposed method, 34 using SEEDS, 26 using CACTus, and 27 using native CORSET records.
+Matched-only angular overlap is comparable in magnitude to inter-catalog overlap, but eligible populations and thresholds differ. Native MVCC time-only matching assigns 156 of 240 total records, 121 of 184 non-CORSET, and 40 of 56 native CORSET records under separate assignments; the counts are not additive.
 
 \begin{table}[htbp]
 \centering
-\caption{E05 nearest-CPA comparison with the strict single-PA G\"ottingen sample. Errors are conditional on temporally eligible candidates; the reference denominator is 34.}
+\caption{E05 nearest-CPA comparison with 34 strict single-PA G\"ottingen references.}
 \label{tab:gottingen-results}
-{\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lrrr}
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lrr}
 \hline
-Catalog & Matched references & CPA MAE ($^\circ$) & CPA RMSE ($^\circ$)\\
+Catalog & Matched references & CPA MAE ($^\circ$)\\
 \hline
-Proposed & 20 & 21.14 & 28.63\\
-SEEDS & 34 & 18.87 & 28.00\\
-CACTus & 26 & 35.73 & 54.01\\
-MVCC native CORSET & 27 & 16.93 & 22.45\\
-MVCC CORSET morphology & 27 & 18.81 & 25.14\\
-\hline
-\end{tabular}}
-\end{table}
-
-For the proposed method, 15 of the 34 selected references had a nearest candidate within 30 degrees, while 19 of 20 matched reference PAs were contained within the proposed angular event union. The containment result is conditional on candidate availability and does not imply complete population coverage. Differences in matched subsets prevent a direct accuracy ranking of catalogs from these conditional errors alone.
-
-\section{Computational Efficiency and Regression}
-
-The optimization experiments preserve scientific rules while changing indexing, storage, and traversal. They are computational regression experiments rather than scientific ablations. E07 isolates downstream processing on the larger three-month dataset, while E08 measures an integrated December benchmark.
-
-\subsection{Indexed Family Gating and Sparse Masks}
-
-The original family size gate repeatedly scanned observation positions and selected family-associated rows. The indexed implementation restricts processing to recorded family observation positions. On the E05 dataset, the original size gate alone took approximately 60 minutes and 45 seconds, whereas the optimized combined tracking, association, and gating invocation took 54.34 seconds. This gives a conservative observed ratio of approximately 67 for the original gate time divided by the optimized combined invocation time; it is not a directly measured isolated gate speedup.
-
-The E07 recovery and segmentation comparisons verified logical equality for all 431 family masks in each stage. The original dense representation stores every family at every observation, including all-zero frames. Frame-sparse representation stores only nonempty masks and their original frame indices.
-
-\begin{table}[htbp]
-\centering
-\caption{E07 family-mask storage comparison. Payload values exclude metadata and container overhead and are not process RSS.}
-\label{tab:sparse-efficiency}
-{\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lrrr}
-\hline
-Representation & Dense payload & Sparse payload & Reduction\\
-\hline
-Recovery patch masks & 6,670.4 MiB & 16.1 MiB & 414.3$\times$\\
-Segmentation pixel masks & 104.225 GiB & 244.25 MiB & 437.0$\times$\\
+Proposed & 20 & 21.14\\
+SEEDS & 34 & 18.87\\
+CACTus & 26 & 35.73\\
+MVCC native CORSET & 27 & 16.93\\
+MVCC CORSET morphology & 27 & 18.81\\
 \hline
 \end{tabular}}
 \end{table}
 
-For segmentation, the sparse representation contains 3,908 nonempty family-frame masks. The compressed archive decreased from approximately 104.21 MiB to 0.919 MiB. This archive-size improvement differs from both the uncompressed payload ratio and peak process memory reduction.
+For the proposed method, 15 of 34 selected references have a candidate within $30^\circ$, and 19 of 20 matched PAs lie within its event angular union. Conditional errors alone do not establish overall recall.
 
-\subsection{Downstream Resource Measurements}
+\section{Computational Efficiency}
+E07 indexed gating reduces the original isolated gate time (60 min 45 s) to a combined tracking/association/gating invocation of 54.34 s. This ratio is not an isolated gate speedup. Sparse storage preserves all 431 recovery and segmentation family masks; dense-to-sparse payload reductions are 414.3 and 437.0 times, respectively. The segmentation archive decreases from 104.21 to 0.919 MiB with 3,908 nonempty family-frame masks; payload and archive sizes are not RSS.
 
 \begin{table}[htbp]
 \centering
-\caption{E07 downstream invocation resource measurements on the three-month dataset. Each invocation includes its required parent loading and verification.}
+\caption{E07 stage-isolated resource measurements, including parent verification.}
 \label{tab:downstream-efficiency}
-{\small\renewcommand{\arraystretch}{1.3}
+{\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{lrrrr}
 \hline
 Stage & Original (s) & Optimized (s) & Original RSS & Optimized RSS\\
@@ -419,62 +210,21 @@ Validation & 1,009.24 & 166.56 & 115.45 GiB & 4.94 GiB\\
 \end{tabular}}
 \end{table}
 
-\IfFileExists{Figures/computational_efficiency.pdf}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{Figures/computational_efficiency.pdf}
-\caption{Observed wall-clock time and peak resident set size on logarithmic axes. The E05 catalog and validation comparisons are stage-isolated invocations, whereas the December comparison is an end-to-end invocation. These are single-run measurements.}
+\includegraphics[width=0.83\textwidth]{Figures/computational_efficiency.pdf}
+\caption{Single-run wall time and peak RSS on logarithmic axes; E05 stages are isolated, December is end to end.}
 \label{fig:computational-efficiency}
 \end{figure}
-}{}
 
-The optimized catalog and validation invocations show observed speedups of approximately 4.87 and 6.06, respectively, with peak RSS reductions exceeding a factor of 23. These are single-invocation measurements and may include filesystem and cache effects. They do not establish asymptotic complexity or a controlled hardware-independent speedup.
 
-\subsection{End-to-End Benchmark}
+E08 completes all nine stages in 977.86 s versus 1,350.39 s originally, with peak RSS falling from 7.72 to 2.93 GiB (27.6 percent wall-time and approximately 62 percent RSS reductions). Preprocessing and detection account for about 91 percent of optimized internal execution time. Timing includes filesystem/cache effects and differences in validation scope.
 
-E08 reran the December 2010 experiment through the complete optimized pipeline. All nine stages completed successfully. Relative to the original E04 invocation, wall time decreased from 1,350.39 to 977.86 seconds and peak RSS decreased from approximately 7.72 to 2.93 GiB. The observed runtime reduction is 27.6 percent and the peak RSS reduction is approximately 62 percent. The compared final validation baseline includes the subsequent expanded evaluation protocol, so timing comparisons are reported as observed benchmark measurements rather than a strictly isolated causal estimate of each optimization.
+E07 tracking/gating regression yields 13 byte-identical files and two floating-point tables agreeing within $10^{-12}$. E08 reproduces 20 selected upstream artifacts and 13 validation CSVs byte for byte. Reference repair preserves all 13 validation CSVs for each of E04 and E05. Equivalence applies to tested artifacts, not all possible inputs.
 
-\begin{table}[htbp]
-\centering
-\caption{Observed execution-group times for the December benchmark.}
-\label{tab:end-to-end-efficiency}
-{\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{lrr}
-\hline
-Execution group & E04 (s) & E08 (s)\\
-\hline
-Preprocessing and detection & 844.14 & 886.44\\
-Tracking, association, gates & 267.61 & 12.07\\
-Recovery & 9.65 & 6.60\\
-Segmentation & 112.11 & 14.90\\
-Catalog & 47.16 & 13.16\\
-Validation & 66.21 & 40.54\\
-\hline
-Full process wall time & 1,350.39 & 977.86\\
-\hline
-\end{tabular}}
-\end{table}
+\section{Annual Evaluation and Limitations}
+The 2011 inventory contains 17,143 Beacon and 18,727 Science filenames, deduplicated to 22,501. Readable headers support a common cadence phase of 1,463.989 s (monthly range 1,463.989--1,463.991 s). Before warmup, 15,017 observations yield 14,573 consecutive pairs. This is inventory evidence, not completed calibrated-image or scientific output. Annual results remain to be incorporated after verification.
 
-The unchanged preprocessing and detection group accounts for approximately 91 percent of the optimized internal execution time. Further downstream optimization alone would therefore have limited effect on this benchmark. The table also illustrates why mask-payload reductions cannot be extrapolated directly to total runtime or RSS.
+% E09: insert verified annual coverage, agreement, resource measurements and partial-reference checks here.
 
-\subsection{Scientific Output Regression}
-
-E07 verified equality of the recovery and segmentation family masks, global unions, and selected catalog and validation tables. In the tracking and gating regression, 13 compared files were byte-identical and two floating-point tracking tables agreed within the numerical tolerance of $10^{-12}$; their largest observed discrepancies were on the order of $10^{-15}$ and $10^{-16}$.
-
-E08 verified byte identity for 20 selected upstream scientific files and 13 expanded validation CSVs, including global masks, catalog measurements, and validation summaries. The annual reference-source repair was subsequently regression-tested using the existing E04 and E05 catalog products: all 13 validation CSVs for each benchmark remained byte-identical. This establishes equivalence for the compared artifacts and periods. It does not establish equivalence for every possible input, every family mask in E08, or every legacy visualization path.
-
-\section{Expanded Annual Evaluation}
-
-The calendar-year 2011 inventory contains 17,143 Beacon and 18,727 Science D7 filenames, yielding 22,501 distinct filenames after filename-based deduplication. All inspected headers were readable. The annual phase estimate was 1,463.989 seconds, with monthly estimates spanning 1,463.989--1,463.991 seconds. The annual inventory selected 15,017 observations and 14,573 valid consecutive RD pairs before adding acquisition warmup. Monthly selection proportions ranged from 66.36 to 67.38 percent. These inventory results support the use of a single annual cadence phase, but do not establish full calibrated-image validity or completed annual scientific output.
-
-The annual acquisition includes December 30--31, 2010 as warmup. Reference preparation covered 368 date units per catalog, including adjacent context, and identified the three audited MVCC anomalies described in Chapter~\ref{chap:experiments}. The annual execution and its scientific results remain to be incorporated after completion and verification.
-
-% Replace the preceding status sentence with verified E09 execution and evaluation results.
-% Add annual coverage, monthly scores, onset matching, profile diagnostics, resource measurements,
-% and explicit checks of the audited MVCC partial-coverage exclusions.
-
-\section{Limitations and Interpretation}
-
-The evidence supports reproducible continuous catalog construction and measurable agreement with several independent reporting systems. Agreement with SEEDS is relatively stable across the completed benchmark intervals, and conditional matched-event angular overlaps are comparable in magnitude to external-to-external overlaps. However, global angular and region agreement remains limited, and leading-front localization and angular coverage require further improvement.
-
-The absence of pixel-level ground truth, heterogeneous catalog definitions, incomplete reference coverage, development-period overlap, and dependence among successive observations limit inferential claims. The current results do not establish physical-event precision, recall, segmentation accuracy, or superiority over the external catalogs. The computational regression results are stronger in a different sense: they demonstrate preservation of the tested scientific products under specific implementation changes. Further evaluation should retain this separation between scientific agreement, coverage, and computational reproducibility.
+No independent pixel ground truth is available. Heterogeneous catalog definitions, development overlap, missing coverage, and dependence among consecutive observations limit interpretation. Agreement does not establish physical-event precision, recall, segmentation accuracy, or superiority. Computational regression instead demonstrates reproducibility of the compared products.
