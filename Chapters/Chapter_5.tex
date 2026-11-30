@@ -10,6 +10,36 @@ SEEDS supplies frame measurements; CACTus supplies liftoff and angular parameter
 
 SEEDS and CACTus are available on all 365 annual evaluation dates; MVCC morphology is fully available on 363 dates and partially restricted on two. Conflicting morphology records on two dates are excluded from global spatial scoring, while native event records remain available. Missing height--time data are excluded from the corresponding profile comparisons. No missing geometry is synthesized.
 
+\begin{table}[htbp]
+\centering
+\caption{Principal settings of the evaluated pipeline. Recovery settings apply only to the full pipeline.}
+\label{tab:pipeline-parameters}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}}
+\hline
+\textbf{Stage} & \textbf{Parameter} & \textbf{Value}\\
+\hline
+Detection & Patch side lengths & 16, 8, 4 pixels\\
+Detection & Gaussian standard deviation & 1 pixel\\
+Detection & Minimum valid fraction & 0.5\\
+Detection & Threshold history; scaled MAD multiplier & 24 h; 3\\
+Detection & Outer annulus; absolute P04 floor & 88--116 pixels; 0.5\\
+QC & Global activation; spatial variance & 0.70; 1.5\\
+Pre-tracking & Minimum component size & 8 patches\\
+Tracking & Maximum birth radius & 30 pixels\\
+Tracking & Radial scale (history): $(\sigma_{\min},\alpha)$ & 8 px, 0.15\\
+Tracking & Radial scale (no history) & 12 px, 0.25\\
+Tracking & Score floor $\epsilon$ & $10^{-4}$\\
+Filtering & Minimum size; persistence & 10 patches; 3 observations\\
+Patch recovery & PA margin per side & $5^\circ$\\
+Patch recovery & Inner radius; front margin & 16.326; 13.35 pixels\\
+Segmentation & Radial ROI & 22--122.5 pixels\\
+Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
+\hline
+\end{tabular}}
+\end{table}
+
 \section{Agreement Metrics}
 \textbf{Frame agreement.} Eligible RD pair-end times form the common timeline. SEEDS and MVCC reports are aligned within 60 s without reusing reference timestamps. On available dates the report-union policy treats absence of a nearby report as an empty report set, not a verified negative. Unavailable or ambiguous unaligned observations remain unknown. CACTus uses its liftoff interval padded by 60 s, not an observed visibility interval.
 
