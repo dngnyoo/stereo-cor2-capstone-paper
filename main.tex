@@ -49,7 +49,6 @@
 \setcitestyle{authoryear,round,aysep={,},yysep={;}}                     % Astronomy & Astrophysics cite style.
 \usepackage{eucal}                 % Euler fonts for equations.
 \usepackage{verbatim}              % Allows quoting source with commands.
-\usepackage{placeins}
 \usepackage{graphicx}              % For powerful manipulation of figures.
 \usepackage{amsmath,amsthm,amsfonts,amsopn,amssymb} % Some nice math packages.
 \usepackage{ctable}                % My preference table package.
@@ -83,10 +82,12 @@
 \AfterBegin{equation*}{\addtolength{\abovedisplayskip}{-0.5\baselineskip}}
 \BeforeEnd{equation*}{\addtolength{\belowdisplayskip}{-0.5\baselineskip}}
 
-\renewcommand{\topfraction}{0.85}        % These modify figure placement on
-\renewcommand{\bottomfraction}{0.85}     % the page and various other space
+\renewcommand{\topfraction}{0.90}        % These modify figure placement on
+\renewcommand{\bottomfraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}     % the page and various other space
 \renewcommand{\textfraction}{0.10}       % requirements for figures.
-\renewcommand{\floatpagefraction}{0.80}  % These 5 lines are not
+\renewcommand{\floatpagefraction}{0.85}  % These 5 lines are not
 \renewcommand{\arraystretch}{1.0}        % necessary but I think its better
                                          % than latex default.
 

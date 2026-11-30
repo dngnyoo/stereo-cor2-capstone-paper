@@ -7,7 +7,7 @@ The pipeline converts north-up running-difference (RD) images into candidate CME
 
 Figure~\ref{fig:processing-pipeline} summarizes the image-based stages using a single observed frame. Observation preprocessing precedes detection; catalog measurements and external validation follow segmentation.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=1.0\textwidth]{Figures/annual_pipeline_v1/processing_pipeline.pdf}
 \caption[Processing pipeline]{Processing pipeline on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, detection, tracking, filtering, patch recovery, and pixel segmentation. Track colors are preserved after assignment and recovery. The 117 filtered patches expand to 228 recovered patches and 2,782 final pixels.}
@@ -64,7 +64,7 @@ omitting $F_k$ when it is unavailable. The final P04 indicator requires an eligi
 
 Figure~\ref{fig:observed-patch-detection} illustrates coarse-to-fine detection and the removal of small components before tracking. P16, P08, and preliminary P04 activation are replayed using the original detector functions and archived thresholds. The replay reproduces the archived preliminary activation fraction and final P04 mask. In this observation, the hierarchy yields 14 P16, 40 P08, and 124 P04 patches. The final P04 mask retains 124 patches, of which 117 enter tracking.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=1.0\textwidth]{Figures/empirical_v7/observed_patch_detection.pdf}
 \caption[Adaptive patch detection]{Patch detection on October 5, 2011, 04:54 UTC (three-month evaluation, pair 1617). Red boxes mark active patches at each scale. Panels (b)--(d) show the replayed hierarchy before the P04 background floor, panel (e) shows the verified final detection, and panel (f) shows the tracking input. The fixed RD range is $\pm600$ DN/s.}
@@ -92,15 +92,14 @@ Unavailable observations are stored with explicit status and sentinel values rat
 
 Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The accepted observation has preliminary activation of 4.0 percent and $Q=5.592$. The global-activation example has 82.7 percent preliminary activation, so spatial QC is not applied. The spatial-rejection example has only 6.7 percent preliminary activation but $Q=1.340$, below the 1.5 threshold. The heatmaps show tile excess divided by the mean tile excess, using a common color scale; the variance of these relative tile weights equals $Q$. The replayed activation fractions and evaluated spatial statistics agree with the archived diagnostics.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v7/observed_frame_qc.pdf}
+\includegraphics[width=.90\textwidth,height=.64\textheight,keepaspectratio]{Figures/empirical_v7/observed_frame_qc.pdf}
 \caption[Frame quality control]{Frame quality control in the three-month evaluation. Columns show the accepted October 5 observation, global rejection on November 21, and spatial rejection on November 8, 2011. Rows show RD, preliminary P04 activation, and relative tile weights where spatial QC is applied. All RD panels use $\pm600$ DN/s.}
 \label{fig:observed-frame-qc}
 \end{figure}
 
 
-\FloatBarrier
 \section{Patch Tracking}
 
 \textbf{Candidate selection.}
@@ -157,7 +156,7 @@ Tracks are processed in descending order of their best remaining candidate score
 
 Figure~\ref{fig:observed-patch-assignment} illustrates persistent ownership for two simultaneously observed tracks over three consecutive observations. Their patch counts increase from 75 to 106 (T405) and from 11 to 26 (T406). This illustrates temporal identity maintenance, not a verified shared-component contest or independently established physical event identities.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{Figures/empirical_v7/observed_patch_tracking.pdf}
 \caption[Patch tracking]{Two persistent tracks on October 5, 2011, 04:24--05:24 UTC (three-month evaluation). Columns show RD, tracked patches, and final pixels without recovery expansion. Track labels and colors identify the same tracked regions across observations.}
@@ -172,7 +171,6 @@ After an observed update, the ROI is centered on the observed CPA, with half-wid
 
 The evaluated configuration terminates tracks on global-activation or spatial-QC boundaries. Other unavailable observations do not increment the missed-frame count; a sufficiently long gap between usable observations terminates active tracks. A usable observation without accepted components increments the missed-frame count, with termination at the configured limit of one in the evaluated configuration. Such a state carries no observed ownership.
 
-\FloatBarrier
 \section{Track Filtering}
 
 The tracker already permits multiple components per identity. The evaluated association stage therefore maps each track to one candidate family, without merging separate tracks. The birth-radius filter requires the first observed minimum radius to be at most 30 pixels. This image-plane criterion does not locate the physical solar source.
@@ -204,14 +202,13 @@ After allocation, eight-connected propagation from each track's original seeds r
 
 Figure~\ref{fig:observed-recovery} illustrates recovery at the annual evaluation observation used in Fig.~\ref{fig:processing-pipeline}. The original 117 patches are preserved and 111 are added; final pixel support increases from 1,254 to 2,782 pixels. The additional support is an algorithmic proposal, not independently verified CME material. Expansion can incorporate weak or unrelated structures and propagate angular overestimation into subsequent frames.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/recovery_v2/observed_recovery.pdf}
 \caption[Patch recovery]{Recovery on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Red outlines identify original support; green outlines identify additions. Panels compare the filtered, added, and combined patch masks and the corresponding pixel masks without and with recovery.}
 \label{fig:observed-recovery}
 \end{figure}
 
-\FloatBarrier
 \section{Pixel Segmentation}
 
 Each recovered P04 patch expands to its $4\times4$ pixel block. The effective ROI $B_k$ intersects their union with cached valid pixels and the WCS-derived radial range 22--122.5 pixels. The cached signed standardized RD, $Z_k^*$, uses the same conceptual smoothing and standardization as detection but its own numerical precision.
@@ -227,12 +224,24 @@ Island filtering is thus performed globally before assigning pixels to individua
 
 Figure~\ref{fig:observed-pixel-segmentation} shows each intermediate operation for the same annual observation. The 228 recovered patches yield 3,607 eligible pixels, of which 2,779 have positive cached standardized values. Island filtering removes nine pixels and hole filling adds twelve, leaving 2,782 pixels. The single-frame replay uses the original float32 tracking-cache computation and WCS geometry; its final mask is exactly equal to the archived segmentation.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/annual_pipeline_v1/observed_pixel_segmentation.pdf}
+\includegraphics[width=.96\textwidth]{Figures/annual_pipeline_v1/observed_pixel_segmentation.pdf}
 \caption[Pixel segmentation]{Island-first segmentation on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, recovered patches, eligible pixel ROI, positive standardized core, retained islands, and final support. Green outlines in the last panel mark filled pixels; red outlines mark the retained core.}
 \label{fig:observed-pixel-segmentation}
 \end{figure}
+
+
+
+\section{CME Measurements}
+\label{chap:catalog}
+Each admitted family with nonempty masks yields an event ID comprising its first-mask UTC date and family identity. Its first/last timestamps and observed-frame count describe observed support, not physical lifetime. For end-image apparent solar radius $\alpha_k$ (arcsec) and mean isotropic target WCS pixel scale $s$ (arcsec/pixel), $q_k=\alpha_k/s$. The scales must agree within relative tolerance $10^{-5}$ and FITS timestamps within one second of the manifest.
+
+For nonempty pixel support $P_{f,k}$, count $N_{f,k}=|P_{f,k}|$ and height $h_{f,k}=\max_{p\in P_{f,k}}r(p)/q_k$. The shortest circular arc enclosing pixel PAs determines midpoint CPA and width. A single PA has zero width. Representative event CPA and width come from the largest-pixel frame (earliest tie); maximum height and cumulative pixel-observations summarize full history. Validation instead uses the union of frame sectors.
+
+Apparent speed is the ordinary least-squares slope of front height (converted using 695,700 km per solar radius) against elapsed seconds. Fits require at least three distinct observed timestamps. Positive slopes with finite $R^2\ge0.5$ are flagged EXPLORATORY; other available fits are LOW CONFIDENCE. No acceleration, deprojection, or calibrated uncertainty is provided.
+
+The output catalog contains event-level and frame-level measurements, apparent kinematics, and observation geometry. Source provenance and boundary flags are retained to support reproducibility and identify potentially incomplete event histories.
 
 Table~\ref{tab:pipeline-parameters} summarizes principal settings. Patch dimensions, activity thresholds, QC cutoffs, tracking tolerances, persistence requirements and morphological size limits are fixed algorithmic design choices. The adaptive threshold is computed from preceding observations, but its multiplier and history duration are fixed. No comprehensive parameter sensitivity analysis establishes an optimal configuration.
 
@@ -264,14 +273,3 @@ Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
 \hline
 \end{tabular}}
 \end{table}
-
-\FloatBarrier
-\section{CME Measurements}
-\label{chap:catalog}
-Each admitted family with nonempty masks yields an event ID comprising its first-mask UTC date and family identity. Its first/last timestamps and observed-frame count describe observed support, not physical lifetime. For end-image apparent solar radius $\alpha_k$ (arcsec) and mean isotropic target WCS pixel scale $s$ (arcsec/pixel), $q_k=\alpha_k/s$. The scales must agree within relative tolerance $10^{-5}$ and FITS timestamps within one second of the manifest.
-
-For nonempty pixel support $P_{f,k}$, count $N_{f,k}=|P_{f,k}|$ and height $h_{f,k}=\max_{p\in P_{f,k}}r(p)/q_k$. The shortest circular arc enclosing pixel PAs determines midpoint CPA and width. A single PA has zero width. Representative event CPA and width come from the largest-pixel frame (earliest tie); maximum height and cumulative pixel-observations summarize full history. Validation instead uses the union of frame sectors.
-
-Apparent speed is the ordinary least-squares slope of front height (converted using 695,700 km per solar radius) against elapsed seconds. Fits require at least three distinct observed timestamps. Positive slopes with finite $R^2\ge0.5$ are flagged EXPLORATORY; other available fits are LOW CONFIDENCE. No acceleration, deprojection, or calibrated uncertainty is provided.
-
-The output catalog contains event-level and frame-level measurements, apparent kinematics, and observation geometry. Source provenance and boundary flags are retained to support reproducibility and identify potentially incomplete event histories.
