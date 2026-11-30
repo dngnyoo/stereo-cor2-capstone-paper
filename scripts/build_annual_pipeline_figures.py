@@ -116,7 +116,7 @@ def main():
                 cx,cy=(xx.mean()+.5)*4,(yy.mean()+.5)*4
                 dx,dy=cx-128,cy-128
                 norm=max(np.hypot(dx,dy),1.)
-                tx,ty=np.clip([cx+48*dx/norm,cy+48*dy/norm],25,231)
+                tx,ty=np.clip([cx+48*dx/norm,cy+48*dy/norm],40,216)
                 color=track_color(int(tid))
                 ax.annotate(f"T{tid}",xy=(cx,cy),xytext=(tx,ty),ha="center",va="center",color=color,weight="bold",fontsize=8,arrowprops=dict(arrowstyle="-",color=color,lw=.8),path_effects=[patheffects.withStroke(linewidth=1.5,foreground="black")])
         ax.set(xlim=(0,256),ylim=(0,256),aspect="equal",xticks=[],yticks=[])

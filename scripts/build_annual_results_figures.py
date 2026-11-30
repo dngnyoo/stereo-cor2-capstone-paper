@@ -93,11 +93,11 @@ def main():
         def vals(df,ss):return [get(df,"Ours",c,metric=m,bin_deg=d).frame_weighted_mean for _,c,m,d in ss]
         fig,ax=plt.subplots(1,2,figsize=(7.3,4.3),gridspec_kw={"width_ratios":[1.35,1]})
         x=np.arange(len(specs));w=.36
-        for j,(df,name) in enumerate([(old,"Without expansion"),(new,"Ownership-aware")]):
+        for j,(df,name) in enumerate([(old,"Without recovery"),(new,"With recovery")]):
             ax[0].barh(x+(j-.5)*w,vals(df,specs),w,color=colors[j],label=name)
         ax[0].set_yticks(x,[s[0] for s in specs]);ax[0].invert_yaxis();ax[0].set(xlabel="IoU",xlim=(0,1),title="(a) Spatial agreement")
         es=[("MAE","MVCC","radial_mae",2),("RMSE","MVCC","radial_rmse",2),("Bias","MVCC","radial_bias",2)]
-        for j,(df,name) in enumerate([(old,"Without expansion"),(new,"Ownership-aware")]):
+        for j,(df,name) in enumerate([(old,"Without recovery"),(new,"With recovery")]):
             ax[1].bar(np.arange(3)+(j-.5)*w,vals(df,es),w,color=colors[j],label=name)
         ax[1].set_xticks(range(3),[s[0] for s in es]);ax[1].set(ylabel="Solar radii",title="(b) Radial errors")
         ax[1].axhline(0,color="black",lw=.7)

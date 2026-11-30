@@ -186,8 +186,11 @@ def main():
     pre_maps,post,fraction=replay(i)
     fig,axes=plt.subplots(2,3,figsize=(7.5,5.2))
     specs=[("(a) RD",[]),("(b) P16",[(pre_maps[16],"red",1)]),("(c) P08",[(pre_maps[8],"red",1)]),("(d) Preliminary P04",[(pre_maps[4],"red",1)]),("(e) Final P04",[(post,"red",1)]),("(f) Tracking input",[(inp,"red",1)])]
-    for ax,(title,layers) in zip(axes.flat,specs):panel(ax,i,L,title,layers)
-    fig.subplots_adjust(top=.92,bottom=.11,wspace=.06,hspace=.15)
+    for ax,(title,layers) in zip(axes.flat,specs):
+        panel(ax,i,L,title,layers)
+        if layers:
+            ax.set_xlabel(f"{np.count_nonzero(layers[0][0])} patches",fontsize=8)
+    fig.subplots_adjust(top=.92,bottom=.13,wspace=.06,hspace=.30)
     fig.text(.5,.035,ts(i)+"  |  Red boxes: active patches  |  RD: -600 to +600 DN/s",ha="center",fontsize=8)
     save(fig,"observed_patch_detection")
     # Segmentation: show only archived admitted and final masks, not fabricated cores.

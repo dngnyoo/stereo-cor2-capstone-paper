@@ -17,6 +17,7 @@ from cme_pipeline.standard_global_validation import settings_for
 from scripts.inter_catalog_global_masks import binned_front, front_region
 from scripts.inter_catalog_front_profile import profile
 from cme_pipeline.utils.geometry import compute_wcs_rasters
+from cme_pipeline.stages.segmentation.visualization import get_rd_cmap
 from astropy.io import fits
 from astropy.wcs import WCS
 
@@ -121,7 +122,7 @@ def main():
         limit=float(np.percentile(np.abs(rd[i][domain]),99))
         if limit<=0:limit=1.
         for ax in axes[j]:
-            ax.imshow(np.ma.masked_where(~domain,rd[i]),origin="lower",cmap="RdBu_r",vmin=-limit,vmax=limit)
+            ax.imshow(np.ma.masked_where(~domain,rd[i]),origin="lower",cmap=get_rd_cmap(),vmin=-limit,vmax=limit)
             ax.set_xticks([]);ax.set_yticks([])
         def overlay(ax,x,y=None):
             rgba=np.zeros((256,256,4))
