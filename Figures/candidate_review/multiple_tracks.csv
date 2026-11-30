@@ -1,0 +1,2 @@
+pair,day,stamp,global_iou,common_iou,pixels,tracks,substantial_tracks,track_pixels
+461,2010-12-12,2010-12-12T07:54:24.005000,0.1356039104383475,0.4714912280701754,898,2,2,"{95: 781, 96: 117}"
