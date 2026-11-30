@@ -403,8 +403,7 @@
 
 \titleformat{name=\chapter,numberless}[display]
 {\chapterheadingsize}
-{\color{white}\chapterheadposition\chaptertitlename\hspace{0em}
-  {\chapternumbersize\thechapter}\ \afterchaptername}{\chapterbetweentitle}
+{}{0pt}
 {\chaptertitleposition\bfseries\chaptertitleheadsize\singlespace}[]
 
 \titlespacing*{\chapter}{0pt}{\chapterheadspace}{\titleheadspace}
