@@ -1,0 +1,12 @@
+{
+  "pair": 10988,
+  "timestamp": "2011-10-05 04:54:24.007000+00:00",
+  "baseline_patches": 117,
+  "r1_patches": 228,
+  "baseline_pixels": 1254,
+  "r1_pixels": 2782,
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001",
+  "r1": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e11_r1_2011_full_001",
+  "selection": "Fixed timestamp selected before inspecting annual R1 output.",
+  "limitations": "Archived union masks only; no ROI or family-level attribution."
+}
