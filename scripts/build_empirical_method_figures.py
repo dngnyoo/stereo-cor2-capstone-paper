@@ -24,6 +24,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--pair",type=int,choices=[288,459],default=288)
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     root=a.run/"stage_runs"
@@ -137,15 +138,20 @@ def main():
         plt.close(fig)
     audit={}
     # Frozen representative observation previously used in the paper.
-    i=index[459]; L=limit([i])
+    i=index[a.pair]; L=limit([i])
     raw=arrays["raw"][i]>0; qc=arrays["qc"][i]>0
     inp=arrays["input"][i]>0; own=arrays["owners"][i]
     admitted=arrays["admitted"][i].astype(bool); final=arrays["final"][i].astype(bool)
     if np.any(final & ~expand(admitted)):
         raise ValueError("Final pixels outside admitted patches")
     counts=[int(qc.sum()),int((own>0).sum()),int(admitted.sum()),int(final.sum())]
-    if counts!=[160,158,158,1741]:
+    if a.pair==459 and counts!=[160,158,158,1741]:
         raise ValueError(("Unexpected frozen benchmark counts",counts))
+    if a.pair==288:
+        if counts[3]!=1406 or np.any(final & ~expand((own==46)&admitted)):
+            raise ValueError(("Selected candidate differs from reviewed T46 mask",counts))
+    if np.any(admitted & ~(own>0)) or np.any((own>0)&~inp) or np.any(inp&~qc):
+        raise ValueError("Unexpected stage support relationship")
     ids=[int(x) for x in np.unique(own) if x>0]
     cmap=plt.get_cmap("tab20")
     colors={tid:track_color(tid) for tid in ids}
@@ -160,7 +166,7 @@ def main():
     ]
     for ax,(title,layers) in zip(axes,specs):panel(ax,i,L,title,layers,tracks="tracking" in title)
     fig.subplots_adjust(left=.01,right=.99,top=.84,bottom=.16,wspace=.05)
-    fig.text(.5,.045,ts(i)+"  |  Pair 459  |  RD range: +/- %.1f DN/s"%L,ha="center",fontsize=9)
+    fig.text(.5,.045,ts(i)+f"  |  Pair {a.pair}  |  RD range: +/- {L:.1f} DN/s",ha="center",fontsize=9)
     save(fig,"processing_pipeline")
     pre_maps,post,fraction=replay(i)
     fig,axes=plt.subplots(2,3,figsize=(7.5,5.2))
@@ -176,7 +182,7 @@ def main():
     fig.subplots_adjust(top=.85,bottom=.16,wspace=.06)
     fig.text(.5,.045,ts(i)+"  |  %d patches; %d final pixels"%(admitted.sum(),final.sum()),ha="center",fontsize=9)
     save(fig,"observed_pixel_segmentation")
-    audit["representative"]={"pair":459,"timestamp":ts(i),"counts":counts,"rd_limit":L,"tracking_input":int(inp.sum())}
+    audit["representative"]={"pair":a.pair,"timestamp":ts(i),"counts":counts,"rd_limit":L,"tracking_input":int(inp.sum()),"final_track_ids":[int(t) for t in np.unique(own[admitted]) if t>0],"preliminary_active_fraction":fraction,"activation_counts":{str(k):int(v.sum()) for k,v in pre_maps.items()}}
     # Join actual QC decisions and metrics. Select median-ranked activity examples.
     q=pd.read_csv(paths["qc_metrics"]).merge(pd.read_csv(paths["qc_decisions"]),on="pair_index",validate="one_to_one",suffixes=("","_decision"))
     if not pd.to_datetime(q.end_time,utc=True,format="mixed").eq(pd.to_datetime(q.end_time_decision,utc=True,format="mixed")).all():
@@ -189,7 +195,7 @@ def main():
         if rows.empty: raise ValueError("No QC examples: "+key)
         return rows.iloc[(len(rows)-1)//2]
     qc_examples=[
-        ("Valid",q.loc[q.pair_index.eq(459)&q.qc_status.eq("VALID")].iloc[0]),
+        ("Valid",q.loc[q.pair_index.eq(a.pair)&q.qc_status.eq("VALID")].iloc[0]),
         ("Global activation",choose(q.loc[q.original_status.eq("GLOBAL_ACTIVATION")],"p16_active_fraction")),
         ("Spatial QC rejection",choose(q.loc[q.original_status.eq("VALID") & q.normalized_variance.lt(1.5)],"normalized_variance")),
     ]
@@ -246,7 +252,7 @@ def main():
     save(fig,"observed_frame_qc")
     audit["qc_examples"]=qa
     audit["qc_rd_limit"]=Lq
-    audit["qc_selection"]="Valid representative pair 459; rejected examples retained from v2. Tile means verified against archived Q."
+    audit["qc_selection"]=f"Valid representative pair {a.pair}; rejected examples retained from v2. Tile means verified against archived Q."
     # Require actual direct-overlap partition decisions and final assigned patches.
     scores=pd.read_csv(paths["scores"])
     selected=scores.loc[(scores.direct_overlap_patches>0)&scores.final_ownership_outcome.eq("PARTITIONED")]
