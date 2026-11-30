@@ -1,102 +1,29 @@
 \chapter{RELATED WORK}
-\label{chap:related}
+\label{chap:relatedwork}
+\section{Automated Detection and Tracking}
+CACTus identifies inclined ridges in position-angle-specific height--time maps using the Hough transform and associates detections across neighboring angles \citep{robbrecht2004,cactuscor2}. SEEDS uses running differences, radial projection, and outward motion to identify events \citep{olmedo2008}. CORIMP separates dynamic and quiescent coronal structures and applies multiscale filtering \citep{morgan2012,byrne2012}. These methods establish the usefulness of motion and multiscale evidence, but catalog parameters do not uniquely specify event-associated pixels.
 
-Automated CME analysis encompasses several distinct tasks: identifying an event, associating observations over time, estimating its apparent propagation, and delineating its spatial extent. Methods designed for one task do not necessarily produce outputs suitable for another. This chapter reviews representative approaches with particular attention to the observational products they use, the evidence employed for detection and tracking, and the types of measurements they provide.
-
-\section{Automated CME Detection}
-
-\subsection{CACTus}
-
-Computer Aided CME Tracking (CACTus), introduced by \citet{robbrecht2004}, was originally developed for LASCO coronagraph observations. Its central representation is a height--time map constructed at a given position angle. Outward-moving brightness structures produce inclined patterns in this representation. A Hough-transform-based procedure identifies these patterns and provides estimates of their propagation speeds. Detections at neighboring position angles are subsequently associated into events. A COR2 implementation is also available through the SECCHI CACTus catalog \citep{cactuscor2}.
-
-The height--time representation is attractive because motion becomes an explicit source of evidence rather than merely a consequence of independent image detections. However, a cataloged angular interval and speed distribution do not uniquely determine which pixels belong to an event in each observation. The present framework likewise exploits temporal evidence but treats the assignment of localized image regions and the construction of event masks as explicit computational tasks.
-
-\subsection{SEEDS}
-
-The Solar Eruptive Event Detection System (SEEDS) was developed by \citet{olmedo2008} for automated analysis of coronagraph time series. The method operates on running-difference observations and uses radial projection to identify angular regions of enhanced activity. It then follows outward-moving features to characterize CME propagation. Implementations of SEEDS have also been applied to STEREO COR2 observations \citep{kirnosov2015}.
-
-SEEDS demonstrates the usefulness of temporal differencing and radial constraints for identifying coronal transients. Projection simplifies the detection problem but reduces spatial information during the initial identification of candidate events. By contrast, the present framework retains a localized two-dimensional representation during detection and association, so that event-specific masks can be generated from the associated image regions.
-
-\subsection{CORIMP}
-
-The CORonal IMage Processing (CORIMP) approach combines separation of dynamic and slowly varying coronal structures with multiscale image analysis. \citet{morgan2012} described the separation of dynamic and quiescent components, while \citet{byrne2012} developed multiscale filtering for CME detection and tracking. The two studies illustrate how background suppression and structure extraction can be treated as distinct operations. Their use of multiple spatial scales is especially relevant to the present project, although the proposed hierarchy of local patches differs from multiscale edge filtering.
-
-These methods establish that automated CME recognition can exploit physical motion and spatial organization without relying on large annotated training sets. They also motivate a separation between the detection of activity and the subsequent estimation of event characteristics.
-
-\section{Beacon Observations}
-
-Near-real-time Beacon observations provide a practical source of CME monitoring data, but image resolution and transmission constraints affect the information available for automated analysis. \citet{kirnosov2014} investigated CME segmentation directly in STEREO SECCHI COR2 Beacon images. This work is a particularly relevant predecessor because it addresses the same instrument and low-resolution observational context. Its discussion of intensity instability also motivates attention to robust preprocessing and adaptive detection.
-
-In subsequent work, \citet{kirnosov2015} developed an automated procedure for identifying CME leading edges from red-colored COR2 RGB images. The procedure extracts a single color channel for segmentation before estimating CME fronts and propagation characteristics. While closely related to the present project, its input representation differs from the total-brightness FITS observations used here. This distinction is important when comparing preprocessing requirements and the information available for quantitative analysis.
-
-A different strategy is to improve the quality of the input itself. Beacon2Science, introduced by \citet{lelouedec2025}, uses machine learning to enhance STEREO heliospheric imager Beacon observations and evaluates the resulting images in the context of CME tracking. The study demonstrates the value of comparing Beacon-derived measurements with Science observations. However, HI and COR2 have different fields of view and observational characteristics; results for HI enhancement cannot be interpreted as direct evidence of performance on COR2 Beacon segmentation. The present project instead analyzes the available COR2 observations without a learned image-enhancement stage.
-
-\section{CME Tracking and Segmentation}
-
-\subsection{Learning-Based Approaches}
-
-Deep learning offers an alternative to explicitly designed image-processing rules. The Solar Transient Recognition Using Deep Learning (STRUDL) framework uses a U-Net-based model to segment CME fronts in STEREO heliospheric imager data and supports their subsequent tracking \citep{bauer2025}. Its reliance on annotated examples differs from the statistical detection strategy considered here. Moreover, the front-oriented masks and the HI observational setting should be distinguished from event-associated COR2 pixel masks.
-
-\citet{iglesias2026} used synthetically generated coronagraph observations to train a Mask R-CNN instance-segmentation model. The method produces separate masks for CME envelopes in individual difference images and was evaluated on real observations from COR2-A, COR2-B, and LASCO C2. Synthetic training provides a way to reduce dependence on manually labeled training observations while preserving the ability to evaluate the model against independent manual masks. This study is especially relevant because it addresses coronagraph instance segmentation rather than only event detection.
-
-The existence of synthetic and annotated training strategies means that the motivation for a non-learning-based approach should not be framed as an absence of all CME segmentation datasets. Rather, the issue is whether suitable training and evaluation data represent the specific low-resolution Beacon conditions and the desired definition of event-associated pixels. For example, a recently published dataset provides curated instance masks derived from LASCO C2 observations \citep{wang2026}. Such resources support future benchmarking, but their transferability to COR2 Beacon observations requires investigation.
-
-\subsection{Temporal Association and Spatial Representation}
-
-Detection, tracking, and segmentation provide different forms of information. A detector identifies candidate activity, a tracker determines which observations correspond to the same evolving event, and segmentation specifies the pixels assigned to an event. For diffuse or interacting CMEs, an activity region may be fragmented or may become temporarily indistinguishable from background variations. Consequently, a strong detection response alone does not establish a consistent event identity.
-
-The present project considers a hierarchical patch representation as an intermediate level between individual pixels and complete events. This design is intended to preserve local spatial evidence while allowing temporal association to operate on more compact regions. The final pixel masks are derived after association rather than being treated as independent frame-wise predictions. Whether this separation improves continuity or reduces incorrect associations is an empirical question addressed in the subsequent evaluation.
-
-\section{External CME Catalogs}
-
-\subsection{Automated Event Catalogs}
-
-CACTus and SEEDS provide automated event records and derived propagation measurements. Their respective representations emphasize motion evidence and angular activity, making them useful external references for comparing detection times, angular extent, and apparent propagation. Because their event definitions and measurement procedures differ, agreement between either catalog and the proposed method should be interpreted relative to the particular quantity under comparison. A catalog entry does not necessarily provide a complete event mask at each image timestamp.
-
-\subsection{Multi-View CME Catalog and CORSET}
-
-The Multi-View CME Catalog (MVCC), introduced by \citet{vourlidas2017}, is based on STEREO COR2 observations. Its event records connect observations from the two spacecraft and include morphology classifications. Geometrical and kinematic measurements are obtained through a supervised image-segmentation procedure, associated with the CORonal SEgmentation Technique (CORSET). The catalog covers the dual-viewpoint interval from March 2007 to September 2014.
-
-MVCC/CORSET is useful for this project because its spatial measurements provide a more detailed reference than event summary parameters alone where corresponding records are available. Nevertheless, its event-selection and segmentation procedures differ from the fully automated Beacon framework. Comparisons must therefore distinguish agreement with reference morphology from independently established pixel-level segmentation accuracy.
-
-\subsection{G\"ottingen COR2 Catalog}
-
-The G\"ottingen COR2 catalog provides a complementary observational reference. \citet{bosman2012} compiled events from STEREO COR2 synoptic observations and applied the Graduated Cylindrical Shell forward-modeling technique to selected events with well-defined structures. The associated Best-of CME collection and modeling products emphasize selected events suitable for detailed characterization.
-
-This reference differs from continuously generated automated catalogs in its selection criteria and measurement objectives. For evaluation of the present framework, only compatible observational quantities should be compared; three-dimensional model parameters cannot be treated as direct equivalents of two-dimensional image-plane measurements.
-
-\subsection{Implications for Validation}
-
-Differences among the catalogs are not merely differences in numerical accuracy. Catalogs may identify different event populations, associate structures differently, or report different definitions of onset, angular width, and speed. Coverage also varies with the observation period and instrument. Consequently, the evaluation should establish reference availability and measurement compatibility before calculating agreement. Catalog-to-catalog comparisons provide additional context for interpreting discrepancies between the proposed framework and external records.
-
-\section{Comparison and Research Gap}
-
-Table~\ref{tab:related-methods} summarizes representative methods according to their observational inputs, primary computational evidence, and outputs. It is a methodological comparison rather than a ranking of performance, because the studies do not share a common test dataset or segmentation definition.
+\section{Beacon and Learning-Based Segmentation}
+\citet{kirnosov2014} investigated COR2 Beacon segmentation, while \citet{kirnosov2015} addressed leading-edge extraction from COR2 RGB images. Beacon2Science enhances heliospheric imager (HI) Beacon data \citep{lelouedec2025}; STRUDL uses learned front segmentation and tracking in HI data \citep{bauer2025}. HI results are not directly transferable to COR2. Synthetic-data-trained Mask R-CNN provides coronagraph instance masks \citep{iglesias2026}, and curated LASCO C2 masks support supervised benchmarking \citep{wang2026}. Suitable annotations for the specific low-resolution COR2 representation remain a separate question.
 
 \begin{table}[htbp]
 \centering
-\caption{Representative automated CME analysis approaches. The observational products and output definitions differ across studies; the table does not imply comparable accuracy.}
+\caption{Representative CME analysis approaches.}
 \label{tab:related-methods}
-{\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{p{0.19\textwidth}p{0.22\textwidth}p{0.25\textwidth}p{0.24\textwidth}}
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{.23\textwidth}p{.34\textwidth}p{.32\textwidth}}
 \hline
-Method & Input & Main evidence & Principal output \\
-\hline
-CACTus & LASCO; COR2 implementation & Height--time ridges & Events and speeds \\
-SEEDS & LASCO; COR2 implementation & Radial projection and motion & Events and kinematics \\
-CORIMP & Coronagraph images & Dynamic separation and multiscale filtering & Detected structures and kinematics \\
-Kirnosov et al. & COR2 Beacon / RGB products & Image segmentation & CME regions and fronts \\
-Beacon2Science & STEREO HI Beacon & Learned enhancement & Enhanced images \\
-STRUDL & STEREO HI & Learned front segmentation & Front masks and tracks \\
-Mask R-CNN & COR2 and LASCO & Synthetic-data-trained instance segmentation & CME envelope masks \\
-Present project & COR2-A Beacon FITS & Hierarchical patches and temporal association & Event-associated pixel masks and measurements \\
-\hline
-\end{tabular}
-}
+Method & Evidence & Output\\ \hline
+CACTus & Height--time ridges & Events, speeds\\
+SEEDS & Radial projection, motion & Events, kinematics\\
+CORIMP & Dynamic separation, multiscale filtering & Structures, kinematics\\
+Kirnosov et al. & COR2 image segmentation & Regions, fronts\\
+Beacon2Science & Learned HI enhancement & Enhanced imagery\\
+STRUDL & Learned HI front segmentation & Front masks, tracks\\
+Mask R-CNN & Synthetic training & Instance masks\\
+Proposed & Hierarchical patches, temporal ownership & Event-associated masks\\ \hline
+\end{tabular}}
 \end{table}
 
-Prior research already demonstrates automated detection, motion analysis, multiscale processing, and CME segmentation. The contribution pursued here is therefore not the introduction of any one of these tasks in isolation. It is the integration and evaluation of a localized, hierarchical detection representation with explicit temporal association and event-level pixel refinement for low-resolution COR2 Beacon observations.
-
-The framework is intended to operate without large-scale annotated training masks and to yield interpretable intermediate products that can be examined when detection or association fails. Its evaluation emphasizes the relationship between these processing stages and the final event measurements, rather than assuming that catalog agreement establishes segmentation accuracy. The following chapters describe the observational data, formalize the computational problem, and specify the experimental procedures used to assess this approach.
+\section{Reference Catalogs and Research Gap}
+MVCC links dual-viewpoint COR2 records and supplies CORSET morphology for a subset \citep{vourlidas2017}. The G\"ottingen selected-event collection complements automated catalogs through observations associated with detailed modeling \citep{bosman2012}. Differences in coverage, event selection, and geometry require explicit matching policies. The present contribution is the integration of localized multiscale detection, temporal ownership, and pixel refinement with continuous, coverage-aware comparison, rather than the introduction of detection or segmentation alone.
