@@ -51,9 +51,7 @@ T_{k,s}=m_{k,s}+3(1.4826)
 \end{equation}
 The scaled median absolute deviation provides a robust measure of the recent score distribution. The current frame is excluded from this pool. Raw eligible scores are added to history after processing even when the frame is subsequently rejected by activity-based quality control. The detector requires 24 hours of elapsed acquisition context and nonempty finite threshold histories before producing valid activations.
 
-\textbf{Coarse-to-fine detection.}
-
-A patch activates only when its score exceeds the threshold at its own scale and its immediate parent is active. Detection proceeds from P16 to P08 to P04 without expansion into neighboring parents.
+\noindent\textbf{Coarse-to-fine detection.}\enspace A patch activates only when its score exceeds the threshold at its own scale and its immediate parent is active. Detection proceeds from P16 to P08 to P04 without expansion into neighboring parents.
 
 For frames passing the preliminary global activation check described below, a frame-specific background floor is calculated from the eligible P04 scores in an outer annulus. The annulus uses patch centers measured relative to the fixed raster center $(128,128)$, with radii from 88 to 116 pixels. If at least three eligible samples are available, their 95th percentile defines $F_k$. The effective P04 threshold is
 \begin{equation}
@@ -73,9 +71,7 @@ Figure~\ref{fig:observed-patch-detection} illustrates coarse-to-fine detection a
 
 \section{Frame Quality Control}
 
-\textbf{Global activation.}
-
-Before applying the P04 background floor, the detector measures $g_k$, the fraction of eligible P04 patches activated by the preliminary hierarchy. If $g_k\ge0.70$, the observation is rejected as global activation. This prevents the background floor from concealing a widespread response.
+\noindent\textbf{Global activation.}\enspace Before applying the P04 background floor, the detector measures $g_k$, the fraction of eligible P04 patches activated by the preliminary hierarchy. If $g_k\ge0.70$, the observation is rejected as global activation. This prevents the background floor from concealing a widespread response.
 
 \textbf{Spatial QC.}
 
@@ -117,11 +113,12 @@ S=(CAKD)^{1/4}.
 \end{equation}
 The implementation evaluates this geometric mean in log space. The terms are bounded positive quantities, not calibrated probabilities.
 
-The four score terms have different roles:
+Table~\ref{tab:tracking-score} summarizes the four score terms.
 \begin{table}[htbp]
 \centering
 \caption[Tracking score terms]{Tracking score terms and their calculation.}
 \label{tab:tracking-score}
+\vspace{6pt}
 {\small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.67\textwidth}}
@@ -134,7 +131,7 @@ Detection confidence ($D$) & Increases from 0.5 toward 1 with median patch activ
 \end{tabular}}
 \end{table}
 
-For kinematic consistency, let $\hat r$ be the predicted front radius and $r_{\rm obs}$ the candidate front radius. The score uses a Gaussian kernel,
+For kinematic consistency, the predicted and observed front radii are $\hat r$ and $r_{\rm obs}$. The score uses a Gaussian kernel,
 \[
 K=\max\left(\epsilon,\exp\left[-\frac{(r_{\rm obs}-\hat r)^2}{2\sigma_r^2}\right]\right),
 \qquad \sigma_r=\max(\sigma_{\min},\alpha\hat r).
@@ -163,9 +160,7 @@ Figure~\ref{fig:observed-patch-assignment} illustrates persistent ownership for 
 \label{fig:observed-patch-assignment}
 \end{figure}
 
-\textbf{Track updates.}
-
-After continuation assignments, unclaimed patches are relabeled into eight-connected components. A new track is initialized only when its minimum patch-center radius is at most 30 pixels. Its initial CPA and angular span determine the adaptive region of interest.
+\noindent\textbf{Track updates.}\enspace After continuation assignments, unclaimed patches are relabeled into eight-connected components. A new track is initialized only when its minimum patch-center radius is at most 30 pixels. Its initial CPA and angular span determine the adaptive region of interest.
 
 After an observed update, the ROI is centered on the observed CPA, with half-width equal to the larger of the configured minimum and half the observed span plus padding. The tracked CPA is updated by circular exponential smoothing. The observed front is accepted if its displacement is at least $-4$ pixels; otherwise the previous front is retained as a prediction, without removing the assigned patches.
 
@@ -249,6 +244,7 @@ Table~\ref{tab:pipeline-parameters} summarizes principal settings. Patch dimensi
 \centering
 \caption{Principal settings of the evaluated pipeline. Recovery settings apply only to the full pipeline.}
 \label{tab:pipeline-parameters}
+\vspace{6pt}
 {\small\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}}
 \hline

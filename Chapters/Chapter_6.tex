@@ -8,7 +8,8 @@ The configuration without recovery was evaluated over December 2010, September--
 \centering
 \caption{Benchmark counts without recovery.}
 \label{tab:benchmark-counts}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
 \hline
 \textbf{Quantity} & \textbf{Dec. 2010} & \textbf{Sep.--Nov. 2011} & \textbf{2011}\\
@@ -24,7 +25,7 @@ Of 1,036 December evaluation pairs, one lacked sufficient history, 18 were globa
 
 The December 12, 2010 development case (family \texttt{20101212\_FAM\_T95}) is retained for analysis of apparent front evolution.
 
-The selected family's front retreats after its peak (Figure~\ref{fig:observed-height-time}), illustrating potential loss of outer-front support rather than necessarily physical inward motion. Development diagnostics on December 10 and 12 also suggest detection omissions and fragmented identities. Tracking alone cannot restore undetected evidence; positive-difference refinement may further restrict support.
+The selected family's front retreats after its peak (Figure~\ref{fig:observed-height-time}), illustrating potential loss of outer-front support rather than necessarily physical inward motion. Development diagnostics on December 10 and 12 also suggest detection omissions and fragmented identities. Tracking cannot recover undetected evidence, and pixel refinement may further limit coverage.
 
 \begin{figure}[!htbp]
 \centering
@@ -38,7 +39,8 @@ The selected family's front retreats after its peak (Figure~\ref{fig:observed-he
 \centering
 \caption{MVCC profile agreement at two-degree resolution. Radial errors are in solar radii and conditional on shared PA.}
 \label{tab:profile-results}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
 \hline
 \textbf{Measure} & \textbf{Dec. 2010} & \textbf{Sep.--Nov. 2011} & \textbf{2011}\\
@@ -57,7 +59,7 @@ Common-PA scored frames & 70 & 385 & 1,304\\
 
 Global profile IoU is low despite much higher common-PA overlap. Conditional scores exclude nonshared angles; low front-band IoU and positive radial bias indicate additional front-location discrepancies. Three-month bin sensitivity (1--8 degrees) yields global IoUs 0.0695--0.0705, common-PA IoUs 0.7524--0.7587, and radial MAE 1.0376--1.1096 solar radii. These changes reflect the comparison representation, not improved segmentation.
 
-Two contrasting frames with at least ten degrees of common support were selected: pair 462 maximizes conditional minus global IoU, and pair 288 maximizes global IoU among remaining candidates (earliest pair breaks ties). They are deliberately contrasting, not representative samples.
+Two contrasting frames with at least ten degrees of common support were selected: pair 462 maximizes conditional minus global IoU, and pair 288 maximizes global IoU among remaining candidates (earliest pair breaks ties). These cases are illustrative rather than representative (Table~\ref{tab:mvcc-profile-cases}, Figure~\ref{fig:mvcc-profile-overlay}).
 
 Pair 462 shares only $10^\circ$ despite proposed and MVCC supports of $38^\circ$ and $92^\circ$. Pair 288 shares the entire $74^\circ$ reference support. The contrast illustrates the distinction between angular coverage and radial localization, without establishing which catalog is physically correct.
 
@@ -65,7 +67,8 @@ Pair 462 shares only $10^\circ$ despite proposed and MVCC supports of $38^\circ$
 \centering
 \caption{Contrasting December profile comparisons (global frame unions).}
 \label{tab:mvcc-profile-cases}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrr}
 \hline
 \textbf{Measure} & \textbf{Pair 462} & \textbf{Pair 288}\\
@@ -96,7 +99,8 @@ Radial bias ($R_\odot$) & 0.5284 & 0.1427\\
 \centering
 \caption{Frame-weighted angular IoU and annual scored counts for the configuration without recovery. CACTus uses its liftoff proxy.}
 \label{tab:global-angular}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \hline
 \textbf{Comparison} & \textbf{Dec. 2010} & \textbf{Sep.--Nov. 2011} & \textbf{2011} & \textbf{Annual $n$}\\
@@ -117,7 +121,8 @@ CACTus agreement remains similar across periods, whereas annual SEEDS agreement 
 \centering
 \caption{Time-only event matching; MVCC total includes native CORSET and non-CORSET records.}
 \label{tab:time-only-results}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \hline
 \textbf{Comparison} & \textbf{Dec. Dice} & \textbf{Three-month Dice} & \textbf{Annual Dice} & \textbf{Annual matches}\\
@@ -144,7 +149,8 @@ Annual time--PA matching assigns 542 SEEDS and 410 CACTus pairs; angular matchin
 \centering
 \caption{Annual angular assignment counts and conditional mean IoU.}
 \label{tab:event-angular}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrr}
 \hline
 \textbf{Comparison} & \textbf{Assigned pairs} & \textbf{Mean matched IoU}\\
@@ -165,7 +171,8 @@ Matched-only angular overlap is comparable in magnitude to inter-catalog overlap
 \centering
 \caption{Three-month nearest-CPA comparison with 34 strict single-PA G\"ottingen references.}
 \label{tab:gottingen-results}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrr}
 \hline
 \textbf{Catalog} & \textbf{Matched references} & \textbf{CPA MAE ($^\circ$)}\\
@@ -179,7 +186,7 @@ MVCC CORSET morphology & 27 & 18.81\\
 \end{tabular}}
 \end{table}
 
-For the proposed method, 15 of 34 selected three-month references have a candidate within $30^\circ$, and 19 of 20 matched PAs lie within its event angular union. In the annual strict single-PA comparison, 74 of 119 references have a temporal candidate, with conditional CPA MAE $26.71^\circ$ and RMSE $38.03^\circ$. The fraction within $30^\circ$ is 73.0 percent of matched references and 45.4 percent of all strict references. Conditional errors alone do not establish overall recall.
+For the proposed method, 15 of 34 selected three-month references have a candidate within $30^\circ$, and 19 of 20 matched PAs lie within its event angular union. In the annual strict single-PA comparison, 74 of 119 references have a temporal candidate, with conditional CPA MAE $26.71^\circ$ and RMSE $38.03^\circ$. The fraction within $30^\circ$ is 73.0 percent of matched references and 45.4 percent of all strict references. Conditional errors do not measure recall.
 
 \begin{figure}[!htbp]
 \centering
@@ -197,7 +204,8 @@ Patch recovery preserves the admitted patch support while extending it using loc
 \centering
 \caption{December recovery ablation using identical upstream tracking and filtering. Profile metrics use two-degree bins; radial errors are in solar radii.}
 \label{tab:recovery-ablation}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrr}
 \hline
 \textbf{Metric} & \textbf{Without recovery} & \textbf{With recovery}\\
@@ -212,7 +220,7 @@ Common-PA region IoU & \textbf{0.8063} & 0.6949\\
 Front-band IoU & \textbf{0.0314} & 0.0065\\
 Radial MAE & \textbf{0.7704} & 1.1032\\
 Radial RMSE & \textbf{0.9364} & 1.2737\\
-Radial bias & 0.1399 & -0.9230\\
+Radial bias & 0.1399 & $-0.9230$\\
 \hline
 \end{tabular}}
 \end{table}
@@ -225,7 +233,8 @@ The annual ablation reproduces this pattern. Cumulative patch-observations incre
 \centering
 \caption{Annual recovery ablation. Profile metrics use two-degree bins and radial errors are in solar radii.}
 \label{tab:annual-recovery}
-{\small\renewcommand{\arraystretch}{1.1}
+\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrr}
 \hline
 \textbf{Metric} & \textbf{Without recovery} & \textbf{With recovery}\\
@@ -240,7 +249,7 @@ Common-PA region IoU & \textbf{0.7462} & 0.6498\\
 Front-band IoU & \textbf{0.0182} & 0.0076\\
 Radial MAE & \textbf{1.0165} & 1.4269\\
 Radial RMSE & \textbf{1.2433} & 1.6633\\
-Radial bias & 0.3325 & -0.8244\\
+Radial bias & 0.3325 & $-0.8244$\\
 \hline
 \end{tabular}}
 \end{table}
@@ -254,10 +263,10 @@ Annual time-only matches change from 746 to 748 (SEEDS), 538 to 539 (CACTus), an
 \label{fig:annual-recovery}
 \end{figure}
 
-The ablation without recovery achieves higher aggregate spatial agreement with the available catalogs. Patch recovery remains a stage of the proposed full pipeline, but the results identify its evidence-selection rule as a target for improvement rather than establishing a physical accuracy benefit.
+Without recovery, spatial agreement is higher. Recovery remains part of the full pipeline, but its evidence-selection rule requires refinement.
 
 \section{Discussion}
-The profile comparison separates angular coverage from radial-envelope agreement. Without recovery, the annual global profile IoU is 0.0741, compared with 0.7462 on shared PA bins. The latter is conditional on a smaller scored population and does not imply accurate leading-front localization: the front-band IoU is only 0.0182. The contrasting December examples illustrate how agreement on shared angles can coexist with substantial differences in angular extent. Catalog-specific reporting conventions and incomplete coverage also contribute to the observed differences.
+The profile comparison separates angular coverage from radial-envelope agreement. Without recovery, the annual global profile IoU is 0.0741, compared with 0.7462 on shared PA bins. The latter is conditional on a smaller scored population and does not imply accurate leading-front localization: the front-band IoU is only 0.0182. The contrasting December examples illustrate how agreement on shared angles can coexist with substantial differences in angular extent. Catalog conventions and incomplete coverage may also contribute.
 
 Patch recovery preserves admitted ownership and increases available support, but the annual increase in pixel-observations does not translate into higher catalog agreement. The larger radial error and negative reference-minus-estimated height bias suggest overextension relative to MVCC. The results motivate stronger evidence of coherent outward propagation before adding patches, rather than indiscriminate expansion. Because scoring populations may differ and no independent masks are available, these results do not identify every added pixel as erroneous.
 
