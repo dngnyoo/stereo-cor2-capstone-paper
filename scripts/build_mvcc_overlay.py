@@ -156,7 +156,7 @@ def main():
     handles=[Patch(color="#19ac8b",label="Proposed only / mask"),Patch(color="#e6408c",label="MVCC only"),
              Patch(color="#ffd526",label="Overlap"),Line2D([],[],marker=".",linestyle="none",color="#ff6da8",label="HT points")]
     fig.legend(handles=handles,loc="lower center",ncol=4,fontsize=8,frameon=False)
-    fig.tight_layout(rect=(0,.06,1,1))
+    fig.tight_layout(rect=(0,.06,1,1),h_pad=1.8)
     fig.savefig(a.out/"mvcc_profile_overlay.pdf",bbox_inches="tight",dpi=220);plt.close(fig)
     ax2[-1].set_xlabel("Position angle (degrees)")
     fig2.tight_layout();fig2.savefig(a.out/"mvcc_profile_curves.pdf",bbox_inches="tight");plt.close(fig2)

@@ -46,9 +46,10 @@
 \renewcommand\CaptionLabelFont{\normalsize}
 \renewcommand\CaptionTextFont{\normalsize}
 \usepackage{aas}                   % Some abbreviations for AAS references.
-\citestyle{aa}                     % Astronomy & Astrophysics cite style.
+\setcitestyle{authoryear,round,aysep={,},yysep={;}}                     % Astronomy & Astrophysics cite style.
 \usepackage{eucal}                 % Euler fonts for equations.
 \usepackage{verbatim}              % Allows quoting source with commands.
+\usepackage{placeins}
 \usepackage{graphicx}              % For powerful manipulation of figures.
 \usepackage{amsmath,amsthm,amsfonts,amsopn,amssymb} % Some nice math packages.
 \usepackage{ctable}                % My preference table package.
@@ -86,7 +87,7 @@
 \renewcommand{\bottomfraction}{0.85}     % the page and various other space
 \renewcommand{\textfraction}{0.10}       % requirements for figures.
 \renewcommand{\floatpagefraction}{0.80}  % These 5 lines are not
-\renewcommand{\arraystretch}{0.5}        % necessary but I think its better
+\renewcommand{\arraystretch}{1.0}        % necessary but I think its better
                                          % than latex default.
 
 \setlength{\tabcolsep}{3pt}        % shrink column spacing so your tables 

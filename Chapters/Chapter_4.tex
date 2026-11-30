@@ -100,6 +100,7 @@ Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The accepte
 \end{figure}
 
 
+\FloatBarrier
 \section{Patch Tracking}
 
 \textbf{Candidate selection.}
@@ -123,9 +124,10 @@ The four score terms have different roles:
 \caption[Tracking score terms]{Tracking score terms and their calculation.}
 \label{tab:tracking-score}
 {\small
-\begin{tabular}{p{.22\textwidth}p{.66\textwidth}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.67\textwidth}}
 \hline
-Term & Calculation\\ \hline
+\textbf{Term} & \textbf{Calculation}\\ \hline
 Spatial continuity ($C$) & Highest for direct overlap (Dice-based); lower for adjacent patches; decreases with patch-grid distance otherwise.\\
 Angular consistency ($A$) & Gaussian decay with circular CPA difference. Angular scale is half the ROI half-width, bounded to $12^\circ$--$30^\circ$.\\
 Kinematic consistency ($K$) & Gaussian decay with error from predicted front radius. Velocity uses the last two observed states, bounded to 0--0.025 pixels/s; default 0.005 pixels/s.\\
@@ -157,7 +159,7 @@ Figure~\ref{fig:observed-patch-assignment} illustrates persistent ownership for 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v7/observed_patch_tracking.pdf}
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{Figures/empirical_v7/observed_patch_tracking.pdf}
 \caption[Patch tracking]{Two persistent tracks on October 5, 2011, 04:24--05:24 UTC (three-month evaluation). Columns show RD, tracked patches, and final pixels without recovery expansion. Track labels and colors identify the same tracked regions across observations.}
 \label{fig:observed-patch-assignment}
 \end{figure}
@@ -170,6 +172,7 @@ After an observed update, the ROI is centered on the observed CPA, with half-wid
 
 The evaluated configuration terminates tracks on global-activation or spatial-QC boundaries. Other unavailable observations do not increment the missed-frame count; a sufficiently long gap between usable observations terminates active tracks. A usable observation without accepted components increments the missed-frame count, with termination at the configured limit of one in the evaluated configuration. Such a state carries no observed ownership.
 
+\FloatBarrier
 \section{Track Filtering}
 
 The tracker already permits multiple components per identity. The evaluated association stage therefore maps each track to one candidate family, without merging separate tracks. The birth-radius filter requires the first observed minimum radius to be at most 30 pixels. This image-plane criterion does not locate the physical solar source.
@@ -208,6 +211,7 @@ Figure~\ref{fig:observed-recovery} illustrates recovery at the annual evaluation
 \label{fig:observed-recovery}
 \end{figure}
 
+\FloatBarrier
 \section{Pixel Segmentation}
 
 Each recovered P04 patch expands to its $4\times4$ pixel block. The effective ROI $B_k$ intersects their union with cached valid pixels and the WCS-derived radial range 22--122.5 pixels. The cached signed standardized RD, $Z_k^*$, uses the same conceptual smoothing and standardization as detection but its own numerical precision.
@@ -237,9 +241,9 @@ Table~\ref{tab:pipeline-parameters} summarizes principal settings. Patch dimensi
 \caption{Principal settings of the evaluated pipeline. Recovery settings apply only to the full pipeline.}
 \label{tab:pipeline-parameters}
 {\small\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{lll}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}}
 \hline
-Stage & Parameter & Value\\
+\textbf{Stage} & \textbf{Parameter} & \textbf{Value}\\
 \hline
 Detection & Patch side lengths & 16, 8, 4 pixels\\
 Detection & Gaussian standard deviation & 1 pixel\\
@@ -261,6 +265,7 @@ Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
 \end{tabular}}
 \end{table}
 
+\FloatBarrier
 \section{CME Measurements}
 \label{chap:catalog}
 Each admitted family with nonempty masks yields an event ID comprising its first-mask UTC date and family identity. Its first/last timestamps and observed-frame count describe observed support, not physical lifetime. For end-image apparent solar radius $\alpha_k$ (arcsec) and mean isotropic target WCS pixel scale $s$ (arcsec/pixel), $q_k=\alpha_k/s$. The scales must agree within relative tolerance $10^{-5}$ and FITS timestamps within one second of the manifest.
@@ -269,4 +274,4 @@ For nonempty pixel support $P_{f,k}$, count $N_{f,k}=|P_{f,k}|$ and height $h_{f
 
 Apparent speed is the ordinary least-squares slope of front height (converted using 695,700 km per solar radius) against elapsed seconds. Fits require at least three distinct observed timestamps. Positive slopes with finite $R^2\ge0.5$ are flagged EXPLORATORY; other available fits are LOW CONFIDENCE. No acceleration, deprojection, or calibrated uncertainty is provided.
 
-Six CSVs contain full-history events, frames, kinematics, evaluation-intersecting events, evaluation frames, and observation geometry. Source hashes, configuration, and mask ancestry are retained. Evaluation events retain full available history; boundary flags distinguish context intersection and potential censoring. Catalog generation verifies mask union and pixel totals before external comparison.
+The output catalog contains event-level and frame-level measurements, apparent kinematics, and observation geometry. Source provenance and boundary flags are retained to support reproducibility and identify potentially incomplete event histories.
