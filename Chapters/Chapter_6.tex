@@ -28,6 +28,47 @@ Evaluation duration (days) & 31 & 91\\
 \end{tabular}}
 \end{table}
 
+\subsection{Illustrative Observation Sequence}
+
+An illustrative sequence from December 12, 2010 is selected using the largest event-frame segmented pixel count on that date. The selected event is \texttt{20101212\_FAM\_T95}; its first, peak-on-date, and last evaluation observations correspond to pair indices 456, 459, and 463, respectively. The date was used during development, and the selection favors a large segmented observation rather than an independently sampled or demonstrably successful detection.
+
+\IfFileExists{Figures/observed_pipeline_case.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/observed_pipeline_case.pdf}
+\caption{Observed processing sequence at 05:24, 06:54, and 08:54 UTC on December 12, 2010 (pairs 456, 459, and 463). Columns show the signed running difference, QC-filtered P04 activation, track ownership, admitted patch ROI after identity recovery, and final pixel segmentation. Overlays include all active structures in each frame, not only the selected family. A common symmetric RD display range of approximately $\pm322.26$ DN/s is used.}
+\label{fig:observed-pipeline-case}
+\end{figure}
+}{}
+
+\begin{table}[htbp]
+\centering
+\caption{Global frame-level processing counts at the three illustrative observations. These counts include all families and are not event-specific measurements.}
+\label{tab:observed-stage-counts}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrr}
+\hline
+Quantity & Pair 456 & Pair 459 & Pair 463\\
+\hline
+QC detected patches & 35 & 160 & 89\\
+Owned patches & 35 & 158 & 80\\
+Admitted patches & 35 & 158 & 70\\
+Final segmented pixels & 508 & 1,741 & 464\\
+\hline
+\end{tabular}}
+\end{table}
+
+At pair 459, 158 of the 160 detected patches are assigned to tracks and retained in the admitted ROI. At pair 463, the corresponding counts decrease from 89 detected patches to 80 owned patches and 70 admitted patches. These counts illustrate the distinct effects of ownership and admission; the final pixel count uses a different spatial unit and is not directly comparable with the patch counts. The observed decline in segmented support cannot by itself distinguish physical evolution from reduced detection or segmentation coverage.
+
+\IfFileExists{Figures/observed_height_time.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{Figures/observed_height_time.pdf}
+\caption{Event-specific height--time measurements for \texttt{20101212\_FAM\_T95}. The plotted values are the outermost segmented radii of the selected family, not the global frame union. Time is measured from its first evaluation-period mask. No external reference or extrapolated measurements are included.}
+\label{fig:observed-height-time}
+\end{figure}
+}{}
+
 \subsection{Qualitative Failure Mechanisms}
 
 Development and diagnostic observations show that a temporally coherent track need not represent a complete CME. In the December 10, 2010 diagnostic case, the detected outer-front support decreased while the reference retained outward measurements. In the December 12 case, the proposed event narrowed and its measured outer radius decreased before the identity terminated; a subsequent identity occupied a different portion of the angular extent. These cases suggest possible fragmentation and loss of front support, rather than proving that two identities belong to one physical eruption.
