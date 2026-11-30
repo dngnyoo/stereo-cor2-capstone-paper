@@ -1,0 +1,114 @@
+{
+  "date": "20111231",
+  "evaluation_start_date": "20110101",
+  "evaluation_end_date": "20111231",
+  "source_revision": "c3d09beaec7cbd8bb6a786df3783ca92a04822e5",
+  "target_stage": "validation",
+  "status": "COMPLETED",
+  "steps": [
+    {
+      "stage": "preprocessing",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection",
+      "parent_run": null,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "detection",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection",
+      "parent_run": null,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "tracking",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/03_05_tracking_association_gates",
+      "parent_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection",
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "association",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/03_05_tracking_association_gates",
+      "parent_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection",
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "gates",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/03_05_tracking_association_gates",
+      "parent_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection",
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "recovery",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/06_recovery",
+      "parent_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/03_05_tracking_association_gates",
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "segmentation",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/07_segmentation",
+      "parent_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/06_recovery",
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "catalog",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/08_catalog",
+      "parent_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/07_segmentation",
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "validation",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/09_validation",
+      "parent_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/08_catalog",
+      "status": "COMPLETED"
+    }
+  ],
+  "run_layout": "continuous_explicit_parent_stage_runs",
+  "visualization_policy": "validation only; upstream science runs with visualization off",
+  "elapsed_seconds": 11818.78058424592,
+  "execution_groups": [
+    {
+      "stages": [
+        "preprocessing",
+        "detection"
+      ],
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection",
+      "elapsed_seconds": 9994.071193493903
+    },
+    {
+      "stages": [
+        "tracking",
+        "association",
+        "gates"
+      ],
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/03_05_tracking_association_gates",
+      "elapsed_seconds": 201.45649883896112
+    },
+    {
+      "stages": [
+        "recovery"
+      ],
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/06_recovery",
+      "elapsed_seconds": 88.89683476835489
+    },
+    {
+      "stages": [
+        "segmentation"
+      ],
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/07_segmentation",
+      "elapsed_seconds": 209.34428354352713
+    },
+    {
+      "stages": [
+        "catalog"
+      ],
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/08_catalog",
+      "elapsed_seconds": 613.3395748585463
+    },
+    {
+      "stages": [
+        "validation"
+      ],
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/09_validation",
+      "elapsed_seconds": 711.6634771376848
+    }
+  ]
+}

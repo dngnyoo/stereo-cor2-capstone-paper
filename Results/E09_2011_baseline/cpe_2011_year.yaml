@@ -1,0 +1,82 @@
+experiment:
+  name: cpe_2011_year
+  source: local
+  start_date: '20110101'
+  end_date: '20111231'
+input:
+  raw_dir: /home/dyoo12/cor2_evaluation/benchmark/input_cpe_2011_year
+  warmup_days: 2
+visualization:
+  default: 'off'
+preprocessing:
+  method: dual_archive_rd
+detection:
+  method: d4
+  denoiser: gaussian
+  score_mode: abs
+  gaussian_sigma: 1.0
+  threshold_method: causal_t24
+  t24_mad_multiplier: 3.0
+  floor_mode: outer_p95
+  absolute_p04_floor: 0.5
+  qc:
+    global_activation_threshold: 0.7
+    normalized_weighted_tile_variance_min: 1.5
+tracking:
+  method: a5b_nr2
+  pre_size:
+    connectivity: 8
+    min_component_patches: 8
+  parameters:
+    max_missed_frames: 1
+    terminate_on_qc: true
+    outward_gate_enabled: true
+    outward_gate_tolerance_px: 4.0
+    score_weight_beta: 1.0
+association:
+  method: identity
+gates:
+  birth_max_radius_px: 30.0
+  persistence:
+    method: consecutive_size_qualified
+    min_detected_patches: 10
+    min_observed_pairs: 3
+  outward_split:
+    enabled: false
+recovery:
+  method: identity
+segmentation:
+  method: island_first
+catalog:
+  method: event_kinematics
+validation:
+  method: external_catalogs
+  catalogs:
+  - SEEDS
+  - CACTus
+  - MVCC
+  acquisition:
+    mode: auto
+    reuse_existing: true
+    cache_root: /home/dyoo12/cor2_evaluation/catalogs
+  global_frames:
+    absence_policy: report-union
+    frame_tolerance_sec: 60
+    rmin: 2.7
+    rmax: 15
+    seeds_height_origin: center
+    mvcc_height_origin: center
+  event_time_pa:
+    tolerance_min: 120
+    max_pa_deg: 30
+    gottingen_csv: /home/dyoo12/stereo_cor2_cpe/data/catalogs/gottingen/gottingen_best_cmes_2007_2011.csv
+  mvcc_assume_ht_rsun_deg: true
+  global_profiles:
+    bin_degrees:
+    - 1
+    - 2
+    - 4
+    - 8
+    max_gap_deg: 10
+    band_rsun: 0.5
+    edge_height_origin: center
