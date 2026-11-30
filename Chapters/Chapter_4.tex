@@ -133,7 +133,12 @@ Detection confidence ($D$) & Increases from 0.5 toward 1 with median patch activ
 \end{tabular}}
 \end{table}
 
-For kinematic consistency, the prediction scale is $\max(8,0.15\hat r)$ pixels with velocity history or $\max(12,0.25\hat r)$ otherwise, where $\hat r$ is the predicted front. Spatial, angular, and kinematic scores have a lower bound of $10^{-4}$ where applicable. The tracker uses an order statistic (index 14 of 16 absolute standardized pixel entries) rather than the detector's interpolated valid-only percentile; missing confidence defaults to 0.5. Exact score definitions are preserved in the accompanying reproducibility notes.
+For kinematic consistency, let $\hat r$ be the predicted front radius and $r_{\rm obs}$ the candidate front radius. The score uses a Gaussian kernel,
+\[
+K=\max\left(\epsilon,\exp\left[-\frac{(r_{\rm obs}-\hat r)^2}{2\sigma_r^2}\right]\right),
+\qquad \sigma_r=\max(\sigma_{\min},\alpha\hat r).
+\]
+The radial tolerance increases with the predicted radius and is relaxed when velocity history is unavailable to avoid unduly penalizing newly initialized tracks. The tolerance parameters are heuristic design settings rather than statistically estimated uncertainties. A positive floor $\epsilon=10^{-4}$ is applied to angular and kinematic scores and the non-contact spatial score to prevent a single zero-valued term from collapsing the geometric mean. The exact floor and tolerance values are fixed implementation choices, not calibrated probabilities or empirically established optimal values. The tracker uses an order statistic (index 14 of 16 absolute standardized pixel entries) rather than the detector's interpolated valid-only percentile; missing confidence defaults to 0.5. Exact score definitions are preserved in the accompanying reproducibility notes.
 
 \textbf{Patch assignment.}
 
@@ -225,7 +230,7 @@ Figure~\ref{fig:observed-pixel-segmentation} shows each intermediate operation f
 \label{fig:observed-pixel-segmentation}
 \end{figure}
 
-Table~\ref{tab:pipeline-parameters} summarizes the principal settings described above.
+Table~\ref{tab:pipeline-parameters} summarizes principal settings. Patch dimensions, activity thresholds, QC cutoffs, tracking tolerances, persistence requirements and morphological size limits are fixed algorithmic design choices. The adaptive threshold is computed from preceding observations, but its multiplier and history duration are fixed. No comprehensive parameter sensitivity analysis establishes an optimal configuration.
 
 \begin{table}[htbp]
 \centering
@@ -244,6 +249,9 @@ Detection & Outer annulus; absolute P04 floor & 88--116 pixels; 0.5\\
 QC & Global activation; spatial variance & 0.70; 1.5\\
 Pre-tracking & Minimum component size & 8 patches\\
 Tracking & Maximum birth radius & 30 pixels\\
+Tracking & Radial scale (history): $(\sigma_{\min},\alpha)$ & 8 px, 0.15\\
+Tracking & Radial scale (no history) & 12 px, 0.25\\
+Tracking & Score floor $\epsilon$ & $10^{-4}$\\
 Filtering & Minimum size; persistence & 10 patches; 3 observations\\
 Patch recovery & PA margin per side & $5^\circ$\\
 Patch recovery & Inner radius; front margin & 16.326; 13.35 pixels\\
@@ -252,10 +260,6 @@ Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
 \hline
 \end{tabular}}
 \end{table}
-
-\section{Sparse Mask Storage}
-
-Dense masks require $FNhw$ Boolean entries for $F$ families, $N$ observations and raster $h\times w$. Frame-sparse storage retains shape, nonempty frame indices $\mathcal A_f=\{k:|M_{f,k}|>0\}$, and corresponding rasters; omitted frames reconstruct exactly as zero. Payload scales as $hw\sum_f|\mathcal A_f|$ plus metadata. Global union masks remain dense; legacy dense archives are readable. Indexed filtering traverses observed memberships instead of all family-frame combinations. Recovery additionally stores per-track diagnostic masks sparsely, indexes observed states by track and frame, computes the global patch means once per frame, and evaluates local percentiles only for patches satisfying the remaining candidate predicates. These changes preserve the percentile definition and the original allocation rules.
 
 \section{CME Measurements}
 \label{chap:catalog}

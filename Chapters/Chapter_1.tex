@@ -5,14 +5,13 @@ Coronal mass ejections (CMEs) are eruptions of plasma and magnetic fields that c
 This project develops a deterministic framework for detecting, tracking, and segmenting candidate CMEs on a $256\times256$ COR2-A raster without annotated training masks. Retrospective acquisition combines compatible D7 Science and Beacon files, preferring Science copies of duplicate filenames. Thus the study addresses Beacon-resolution analysis, not operational Beacon-only latency.
 
 \section{Objectives and Contributions}
-The research addresses four questions:
+The research addresses three questions:
 \begin{enumerate}
 \item How can causal hierarchical patch detection and temporal ownership produce event-associated pixel masks without annotated training data?
 \item How closely do the resulting angular and radial measurements agree with existing catalogs over continuous observation periods, including calendar-year 2011?
 \item Does patch recovery improve catalog agreement by extending admitted patch support?
-\item Can computational optimization reduce execution time and memory requirements while preserving tested scientific outputs?
 \end{enumerate}
 
-The contributions are a causal multiscale detector with frame quality control, score-aware patch ownership and persistence-based admission, event-associated pixel masks and apparent kinematics, and a continuous, coverage-aware catalog evaluation against multiple reporting systems. Patch recovery is a component of the proposed pipeline and is evaluated through an ablation that removes the recovery stage. Indexed filtering, frame-sparse storage, and equivalent recovery computation reduce the computational burden of long-duration evaluation. The experiments distinguish support expansion from improved agreement and computational equivalence from physical accuracy.
+The contributions are a causal multiscale detector with frame quality control, score-aware patch ownership and persistence-based admission, event-associated pixel masks and apparent kinematics, and a continuous, coverage-aware catalog evaluation against multiple reporting systems. Patch recovery is a component of the proposed pipeline and is evaluated through an ablation that removes the recovery stage. The experiments distinguish support expansion from improved catalog agreement.
 
 The scope is two-dimensional apparent morphology and propagation. External catalogs provide comparative measurements, not independent pixel-level ground truth. Three-dimensional reconstruction, arrival prediction, and certified operational detection are outside the scope.
