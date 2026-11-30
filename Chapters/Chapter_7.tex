@@ -1,11 +1,126 @@
 \chapter{CME CATALOG GENERATION}
 \label{chap:catalog}
-% Draft outline; content pending verification.
+
+The proposed framework produces an independent, machine-readable catalog of candidate CME events as well as their associated segmentation masks. Catalog construction is a deterministic transformation of verified segmentation products, not a process of fitting event parameters to external reference catalogs. This separation enables subsequent comparison with different references without modifying the proposed measurements.
+
 \section{Event Metadata}
-% TODO: Write and verify against research evidence.
+
+Each admitted family with at least one nonempty segmentation mask becomes a catalog event. Families with no segmented pixels are omitted. The event identifier consists of the UTC date of the first nonempty segmentation followed by the family identifier. It is unique within a run; it is not intended as a globally persistent physical eruption identifier across configurations or independently executed periods.
+
+Let $\mathcal I_f$ denote the ordered set of observation indices for which the mask $M_{f,k}$ is nonempty. For each event,
+\begin{equation}
+t_f^{\rm first}=\min_{k\in\mathcal I_f}t_k,\qquad
+t_f^{\rm last}=\max_{k\in\mathcal I_f}t_k.
+\end{equation}
+The reported observed duration in minutes is
+\begin{equation}
+D_f=(t_f^{\rm last}-t_f^{\rm first})/60,
+\end{equation}
+where the time difference is expressed in seconds. This is the elapsed span between the first and last nonempty masks, not the sum of uninterrupted visibility intervals or the physical lifetime of the CME. The observed-frame count is $|\mathcal I_f|$. Gaps in observations or mask support do not generate interpolated measurements.
+
+The catalog retains the family identity and member-track identifiers, allowing an event to be traced to its associated upstream products. Under the evaluated identity association policy, a family corresponds to an individual admitted track. Calendar boundaries do not create new identifiers within one continuous run.
 
 \section{Morphological Characterization}
-% TODO: Write and verify against research evidence.
+
+\subsection{Observation-Specific Geometry}
+
+Radial coordinates on the common north-up raster are initially expressed in pixels. To express front heights in solar radii, the continuous catalog reads the apparent solar angular radius, \texttt{RSUN}, from the end observation FITS header for each running-difference pair. The two celestial pixel scales derived from the common target WCS must be finite, positive, and equal within a relative tolerance of $10^{-5}$. Their mean, $s$, is expressed in arcseconds per pixel. For an end observation with apparent solar angular radius $\alpha_k$ in arcseconds,
+\begin{equation}
+q_k=\frac{\alpha_k}{s}
+\end{equation}
+is the apparent solar radius in pixels. The code verifies that the FITS observation timestamp agrees with the manifest timestamp within one second. Each geometry record retains its pair index, source path, source SHA-256 checksum, angular solar radius, pixel scale, and derived $q_k$. This avoids assuming a constant apparent solar radius over a long observation interval.
+
+\subsection{Frame-Level Measurements}
+
+For each nonempty family mask, define its pixel support as
+\begin{equation}
+\mathcal P_{f,k}=\{p\in\Omega:M_{f,k}(p)=1\}.
+\end{equation}
+The segmented pixel count and outermost radial extent are
+\begin{equation}
+N_{f,k}=|\mathcal P_{f,k}|,\qquad
+h_{f,k}=\max_{p\in\mathcal P_{f,k}}\frac{r(p)}{q_k},
+\end{equation}
+where $r(p)$ denotes the radial distance in pixels from the solar center. The measured height $h_{f,k}$ is expressed in solar radii.
+
+For angular characterization, the set of PAs of all segmented pixels is enclosed by the shortest circular arc. Equivalently, for at least two distinct angles, its span is the complement of the largest gap between consecutive sorted angles, including the wrap-around gap. The midpoint of the selected arc defines CPA and its span defines angular width. A single distinct angle has zero angular span. This definition handles sectors crossing north without interpreting them as nearly full-circle events. The enclosing arc may contain angular gaps between disconnected structures, and the outermost radius is sensitive to isolated surviving pixels. Neither quantity implies that all material inside the corresponding sector has been segmented.
+
+\subsection{Event-Level Measurements}
+
+Event-level representative geometry is derived from the observed frame with the largest segmented pixel count,
+\begin{equation}
+k_f^\ast=\arg\max_{k\in\mathcal I_f}N_{f,k}.
+\end{equation}
+If several frames tie, the earliest observation is selected. The event catalog reports CPA and angular width at this representative frame, together with the maximum observed front radius over the full history. These quantities need not originate from the same observation. The event angular union used in catalog validation is a separate representation constructed from frame-level angular sectors, rather than the single representative width.
+
+The total mask pixel count $\sum_{k\in\mathcal I_f}N_{f,k}$ measures cumulative pixel-observations. It is not a physical area, mass, or count of spatially distinct pixels. The peak pixel count and corresponding pair index provide a reproducible representative observation for qualitative inspection.
 
 \section{Kinematic Estimation}
-% TODO: Write and verify against research evidence.
+
+The current catalog estimates an apparent radial propagation speed by a linear least-squares fit to the observed maximum front heights. Define the elapsed time in seconds and radial distance in kilometers by
+\begin{equation}
+x_k=(t_k-t_f^{\rm first})_{\rm sec},\qquad
+y_k=695700h_{f,k}.
+\end{equation}
+The adopted physical solar radius is 695,700 km. For at least three nonempty observations and three distinct timestamps, the parameters are estimated by
+\begin{equation}
+(\hat a_f,\hat v_f)=\arg\min_{a,v}\sum_{k\in\mathcal I_f}(y_k-a-vx_k)^2.
+\end{equation}
+The fitted slope $\hat v_f$ is reported in km/s. Actual elapsed timestamps are used, rather than assuming a constant frame-index interval. The coefficient of determination is
+\begin{equation}
+R_f^2=1-\frac{\sum_k(y_k-\hat a_f-\hat v_fx_k)^2}
+{\sum_k(y_k-\bar y_f)^2},
+\end{equation}
+when the denominator is positive; otherwise it is undefined.
+
+\begin{table}[htbp]
+\centering
+\caption{Kinematic quality flags in the generated catalog.}
+\label{tab:kinematic-quality}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.35\textwidth}p{0.55\textwidth}}
+\hline
+Flag & Definition\\
+\hline
+\texttt{EXPLORATORY} & Positive fitted slope, finite $R^2$, and $R^2\geq0.5$\\
+\texttt{LOW\_CONFIDENCE} & Fit available but the exploratory criterion is not satisfied\\
+\texttt{INSUFFICIENT\_FRAMES} & Fewer than three nonempty observations\\
+\texttt{DUPLICATE\_TIMESTAMPS} & At least three observations but fewer than three distinct times\\
+\hline
+\end{tabular}}
+\end{table}
+
+A negative fitted slope is retained with its quality flag, not silently replaced by zero or a positive value. Missing fits remain undefined. The number of observed frames used as fit support is retained in the catalog. These flags describe the simple fitting procedure and are not calibrated uncertainties. In particular, apparent inward motion or a poor fit may result from loss of the outer front, changing angular support, or imperfect identity association. The fitted slope is an exploratory plane-of-sky measurement; no deprojection, acceleration fit, or uncertainty estimate is currently provided.
+
+\section{Catalog Products and Provenance}
+
+The continuous implementation writes six principal scientific CSV tables, listed in Table~\ref{tab:catalog-products}. Event and frame-level tables retain full available segmentation history. Evaluation frame tables restrict timestamps to the requested UTC date interval. Evaluation event tables retain full-history event measurements for events having at least one evaluation-period frame. A separate onset-scoped population is constructed by the validation stage.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal continuous catalog products.}
+\label{tab:catalog-products}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.50\textwidth}p{0.40\textwidth}}
+\hline
+File & Contents\\
+\hline
+\texttt{cme\_event\_catalog.csv} & Full-history event metadata, morphology, kinematics\\
+\texttt{cme\_frame\_measurements.csv} & Nonempty family-frame observations\\
+\texttt{cme\_kinematics.csv} & Event identifiers, speed, fit diagnostics, maximum front\\
+\texttt{evaluation\_event\_catalog.csv} & Events intersecting the evaluation interval\\
+\texttt{evaluation\_frame\_measurements.csv} & Frame measurements inside the evaluation interval\\
+\texttt{observation\_geometry.csv} & Pair-specific geometry and FITS provenance\\
+\hline
+\end{tabular}}
+\end{table}
+
+Boundary flags indicate whether a mask begins before the evaluation interval, whether it extends beyond the interval, and whether the associated track touches the first or last usable observation. Potential left and right censoring are based on the latter track boundaries. The current acquisition supplies preceding context but no post-context, so a right-censored event may have incomplete observed evolution. Boundary flags are indicators of incomplete observational support, not proof of the true physical onset or end.
+
+Before catalog generation, the implementation verifies the saved segmentation ancestry, expected family identifiers, mask shape and Boolean type, and reconstruction of the global union from individual family masks. Framewise and family pixel totals are checked against the saved tables. The sparse representation preserves the original observation indices; inactive frames are not treated as missing entries in the underlying timeline. A run manifest, configuration snapshot, stage metadata, and catalog summary describe the source revision and parent artifacts. External reference acquisition is performed only after catalog construction.
+
+\section{Research Use and Interpretation}
+
+The separation of image-space masks, frame measurements, event summaries, and reference validation enables investigation of individual candidate events without repeating the entire detection procedure. Frame measurements support height--time and angular-evolution plots; event tables support temporal inventories and filtering by fit quality; masks support inspection of the spatial evidence underlying each measurement.
+
+These products are research outputs, not a certified operational warning catalog. An event identifier denotes an automatically admitted segmented structure rather than a confirmed physical CME. Counts and fitted speeds depend on observation coverage, preprocessing, detection thresholds, and temporal association. The dual-archive acquisition policy also means that the retrospective catalog is not a strictly Beacon-only operational product. Any future public release should accompany the CSVs with configuration and version metadata, coverage information, mask provenance, and explicit measurement limitations. The annual release inventory and its final statistics are contingent on successful completion and verification of E09.
