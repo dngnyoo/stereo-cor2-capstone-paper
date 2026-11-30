@@ -10,7 +10,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
-from matplotlib.patches import Patch
+from matplotlib.patches import Patch, Rectangle
+from matplotlib.collections import PatchCollection, LineCollection
+from matplotlib import patheffects
+from cme_pipeline.stages.segmentation.visualization import get_rd_cmap, VMIN_RD, VMAX_RD
+from cme_pipeline.family_colors import track_color
+from cme_pipeline.live_detection import _smooth_and_z, _scores, _pure_hierarchy
 import numpy as np
 import pandas as pd
 
@@ -32,6 +37,7 @@ def main():
         "manifest":pre/"01_rd_manifest.csv",
         "tracking_manifest":tr/"tables/live_observation_manifest.csv",
         "raw":det/"raw/patch_state_p04.npy",
+        "raw_summary":det/"raw/frame_detection_summary.csv",
         "qc":det/"qc/patch_state_p04.npy",
         "input":tr/"arrays/tracking_input_activation_p04.npy",
         "labels":tr/"arrays/tracking_input_component_labels.npy",
@@ -56,25 +62,74 @@ def main():
         return pd.to_datetime(m.iloc[i].end_time,utc=True).strftime("%Y-%m-%d %H:%M UTC")
     def expand(x):
         return np.repeat(np.repeat(x,4,axis=0),4,axis=1)
+    summary=pd.read_csv(paths["raw_summary"])
+    if not np.array_equal(summary.pair_index,m.pair_index):
+        raise ValueError("Raw detection summary order mismatch")
+    if not pd.to_datetime(summary.end_time,utc=True,format="mixed").eq(pd.to_datetime(m.end_time,utc=True,format="mixed")).all():
+        raise ValueError("Raw detection timestamps differ")
+    def replay(i):
+        row=summary.iloc[i]
+        if row.detector!="d4" or row.denoiser!="gaussian" or row.score_mode!="abs":
+            raise ValueError("Unexpected detector configuration")
+        rd=np.asarray(arrays["rd"][i],dtype=np.float64)
+        valid=np.asarray(arrays["valid"][i],dtype=bool)
+        z,_,mean,std=_smooth_and_z(rd,valid,denoiser="gaussian")
+        if z is None: raise ValueError("Missing standardized image")
+        np.testing.assert_allclose([mean,std],[row.frame_z_mean,row.frame_z_std],rtol=1e-9,atol=1e-9)
+        scores={}; eligible={}
+        for size in (16,8,4):
+            scores[size],eligible[size]=_scores(z,valid,size,score_mode="abs")
+        flat={size:eligible[size]&(scores[size]>float(row[f"T24_p{size:02d}"])) for size in (16,8,4)}
+        pre=_pure_hierarchy(flat)
+        fraction=float(pre[4].sum()/eligible[4].sum())
+        np.testing.assert_allclose(fraction,row.active_fraction_pre,rtol=0,atol=1e-12)
+        post=None
+        if row.status=="VALID":
+            post=eligible[4]&(scores[4]>float(row.effective_threshold_p04))&np.repeat(np.repeat(pre[8],2,axis=0),2,axis=1)
+            if not np.array_equal(post,arrays["raw"][i]==1):
+                raise ValueError("Replayed final activation differs from raw archived state")
+        elif row.status=="GLOBAL_ACTIVATION":
+            if fraction<.70 or not np.all(arrays["raw"][i]==-1):
+                raise ValueError("Global rejection mismatch")
+        else: raise ValueError("Unexpected raw status "+str(row.status))
+        return pre,post,fraction
     def limit(indices):
-        values=np.concatenate([np.abs(arrays["rd"][i][arrays["valid"][i].astype(bool)]) for i in indices])
-        values=values[np.isfinite(values)]
-        if not len(values): raise ValueError("No finite valid RD values")
-        return max(float(np.percentile(values,99)),1e-12)
+        return float(VMAX_RD)
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"pdf.fonttype":42})
-    teal="#32c6b5"; orange="#efb34c"; blue="#55a8ef"
-    def panel(ax,i,L,title,layers=()):
-        rd=np.ma.masked_where(~arrays["valid"][i].astype(bool),arrays["rd"][i])
-        ax.imshow(rd,origin="lower",cmap="gray",vmin=-L,vmax=L,interpolation="nearest")
-        rgba=np.zeros((256,256,4),dtype=np.float32)
+    teal="#00FF66"; orange="#ff0000"; blue="#00e5ff"
+    def boxes(ax,mask,color,grid=False):
+        mask=np.asarray(mask,dtype=bool)
+        size=256//mask.shape[0]
+        if grid:
+            edges=np.arange(0,257,size)
+            lines=[[(x,0),(x,256)] for x in edges]+[[(0,y),(256,y)] for y in edges]
+            ax.add_collection(LineCollection(lines,colors="black",linewidths=.18,alpha=.20,zorder=2))
+        yy,xx=np.nonzero(mask)
+        if len(xx):
+            ax.add_collection(PatchCollection([Rectangle((x*size,y*size),size,size) for y,x in zip(yy,xx)],facecolor="none",edgecolor=color,linewidth=.58 if size==4 else .8,zorder=4))
+    def track_labels(ax,owner,layers):
+        for mask,color,_ in layers:
+            mask=np.asarray(mask,dtype=bool)
+            if mask.shape!=(64,64) or not mask.any():continue
+            tids=np.unique(owner[mask]);tids=tids[tids>0]
+            if len(tids)!=1:continue
+            yy,xx=np.nonzero(mask)
+            ax.text((xx.mean()+.5)*4,(yy.mean()+.5)*4,f"T{int(tids[0])}",color=color,fontsize=8,weight="bold",ha="center",va="center",zorder=9,path_effects=[patheffects.withStroke(linewidth=2,foreground="black")])
+    def panel(ax,i,L,title,layers=(),tracks=False):
+        rd=np.asarray(arrays["rd"][i],dtype=float)
+        valid=arrays["valid"][i].astype(bool)&np.isfinite(rd)
+        ax.imshow(np.ma.masked_where(~valid,rd),origin="lower",extent=(0,256,0,256),cmap=get_rd_cmap(),vmin=VMIN_RD,vmax=VMAX_RD,interpolation="nearest")
+        grid_drawn=False
         for mask,color,alpha in layers:
             mask=np.asarray(mask,dtype=bool)
-            if mask.shape==(64,64): mask=expand(mask)
-            if mask.shape!=(256,256): raise ValueError(mask.shape)
-            rgba[mask]=[*to_rgb(color),alpha]
-        ax.imshow(rgba,origin="lower",interpolation="nearest")
+            if mask.shape==(256,256):
+                if mask.any(): ax.contour(mask.astype(float),levels=[.5],origin="lower",extent=(0,256,0,256),colors=[color],linewidths=.8,zorder=5)
+            else:
+                boxes(ax,mask,color,grid=not grid_drawn)
+                grid_drawn=True
+        if tracks: track_labels(ax,arrays["owners"][i],layers)
         ax.set_title(title,fontsize=9,pad=5)
-        ax.set_xticks([]);ax.set_yticks([])
+        ax.set(xlim=(0,256),ylim=(0,256),aspect="equal",xticks=[],yticks=[])
         for spine in ax.spines.values(): spine.set_visible(False)
     def save(fig,name):
         fig.savefig(a.out/(name+".pdf"),bbox_inches="tight",dpi=240,pad_inches=.05)
@@ -92,30 +147,30 @@ def main():
         raise ValueError(("Unexpected frozen benchmark counts",counts))
     ids=[int(x) for x in np.unique(own) if x>0]
     cmap=plt.get_cmap("tab20")
-    colors={tid:cmap(j%20)[:3] for j,tid in enumerate(ids)}
+    colors={tid:track_color(tid) for tid in ids}
     # Compact image-based pipeline overview; archived stages, no toy masks.
     fig,axes=plt.subplots(1,5,figsize=(10,2.65))
     specs=[
         ("(a) Running difference",[]),
-        ("(b) Patch detection",[(qc,teal,.58)]),
+        ("(b) Patch detection",[(qc,"red",.58)]),
         ("(c) Patch tracking",[(own==tid,colors[tid],.8) for tid in ids]),
-        ("(d) Track filtering",[(admitted,teal,.58)]),
+        ("(d) Track filtering",[(admitted,"red",.58)]),
         ("(e) Pixel segmentation",[(final,teal,.8)]),
     ]
-    for ax,(title,layers) in zip(axes,specs):panel(ax,i,L,title,layers)
+    for ax,(title,layers) in zip(axes,specs):panel(ax,i,L,title,layers,tracks="tracking" in title)
     fig.subplots_adjust(left=.01,right=.99,top=.84,bottom=.16,wspace=.05)
     fig.text(.5,.045,ts(i)+"  |  Pair 459  |  RD range: +/- %.1f DN/s"%L,ha="center",fontsize=9)
     save(fig,"processing_pipeline")
-    # Detection figure does not claim P16/P08 outputs if not archived.
-    fig,axes=plt.subplots(1,3,figsize=(7.2,2.65))
-    for ax,title,layers in zip(axes,["(a) Running difference","(b) Detected P04 patches","(c) Tracking input"],[[],[(qc,teal,.62)],[(inp,teal,.62)]]):
-        panel(ax,i,L,title,layers)
-    fig.subplots_adjust(top=.85,bottom=.16,wspace=.06)
-    fig.text(.5,.045,ts(i)+"  |  Detected: %d patches; tracking input: %d"%(qc.sum(),inp.sum()),ha="center",fontsize=9)
+    pre_maps,post,fraction=replay(i)
+    fig,axes=plt.subplots(2,3,figsize=(7.5,5.2))
+    specs=[("(a) RD",[]),("(b) P16",[(pre_maps[16],"red",1)]),("(c) P08",[(pre_maps[8],"red",1)]),("(d) Preliminary P04",[(pre_maps[4],"red",1)]),("(e) Final P04",[(post,"red",1)]),("(f) Tracking input",[(inp,"red",1)])]
+    for ax,(title,layers) in zip(axes.flat,specs):panel(ax,i,L,title,layers)
+    fig.subplots_adjust(top=.92,bottom=.11,wspace=.06,hspace=.15)
+    fig.text(.5,.035,ts(i)+"  |  Red boxes: active patches  |  RD: -600 to +600 DN/s",ha="center",fontsize=8)
     save(fig,"observed_patch_detection")
     # Segmentation: show only archived admitted and final masks, not fabricated cores.
     fig,axes=plt.subplots(1,3,figsize=(7.2,2.65))
-    for ax,title,layers in zip(axes,["(a) Running difference","(b) Filtered patches","(c) Final pixels"],[[],[(admitted,teal,.55)],[(final,teal,.85)]]):
+    for ax,title,layers in zip(axes,["(a) Running difference","(b) Filtered patches","(c) Final pixels"],[[],[(admitted,"red",.55)],[(final,teal,.85)]]):
         panel(ax,i,L,title,layers)
     fig.subplots_adjust(top=.85,bottom=.16,wspace=.06)
     fig.text(.5,.045,ts(i)+"  |  %d patches; %d final pixels"%(admitted.sum(),final.sum()),ha="center",fontsize=9)
@@ -139,18 +194,18 @@ def main():
     ]
     indices=[index[int(r.pair_index)] for _,r in qc_examples]
     Lq=limit(indices)
-    fig,axes=plt.subplots(2,3,figsize=(7.4,5.1))
+    fig,axes=plt.subplots(2,3,figsize=(7.5,5.5))
     qa=[]
     for j,((name,r),k) in enumerate(zip(qc_examples,indices)):
-        active=arrays["raw"][k]>0
-        panel(axes[0,j],k,Lq,name)
-        panel(axes[1,j],k,Lq,"Stored raw P04",[(active,teal if j==0 else orange,.65)])
+        pre_maps,post,fraction=replay(k)
         v=float(r.normalized_variance)
-        msg="Q = %.2f"%v if np.isfinite(v) else "Q unavailable"
-        axes[1,j].set_xlabel(ts(k)+"\n"+msg+"; %d active patches"%active.sum(),fontsize=8)
-        qa.append({"pair":int(r.pair_index),"timestamp":ts(k),"status":str(r.qc_status),"original_status":str(r.original_status),"variance":v if np.isfinite(v) else None,"raw_active_patches":int(active.sum())})
+        panel(axes[0,j],k,Lq,name)
+        panel(axes[1,j],k,Lq,"Preliminary P04" if j==1 else "P16 before spatial QC",[(pre_maps[4] if j==1 else pre_maps[16],"red",1)])
+        reason=("g = %.1f%% >= 70%%"%(100*fraction)) if j==1 else ("Q = %.3f %s 1.5"%(v,"<" if j==2 else ">="))
+        axes[1,j].set_xlabel(ts(k)+"\n"+reason,fontsize=8)
+        qa.append({"pair":int(r.pair_index),"timestamp":ts(k),"status":str(r.qc_status),"variance":v if np.isfinite(v) else None,"preliminary_active_fraction":fraction,"preliminary_p04_count":int(pre_maps[4].sum()),"p16_count":int(pre_maps[16].sum()),"raw_active_patches":int((arrays["raw"][k]>0).sum())})
     fig.subplots_adjust(wspace=.09,hspace=.18,bottom=.15,top=.94)
-    fig.text(.5,.025,"Common RD range: +/- %.1f DN/s; stored raw state, not reconstructed pre-QC activation"%Lq,ha="center",fontsize=8)
+    fig.text(.5,.025,"Red boxes: replayed activation; RD: -600 to +600 DN/s",ha="center",fontsize=8)
     save(fig,"observed_frame_qc")
     audit["qc_examples"]=qa
     audit["qc_rd_limit"]=Lq
@@ -177,10 +232,10 @@ def main():
     cur=arrays["owners"][k];prev=arrays["owners"][k-1]
     Lt=limit([k-1,k])
     fig,axes=plt.subplots(1,3,figsize=(7.4,3.0))
-    cols=[blue,orange]
-    panel(axes[0],k-1,Lt,"(a) Previous tracks",[(prev==t,c,.8) for t,c in zip(tids,cols)])
-    panel(axes[1],k,Lt,"(b) Shared component",[(comp,"#eeeeee",.7)])
-    panel(axes[2],k,Lt,"(c) Final patch assignment",[(comp&(cur==t),c,.85) for t,c in zip(tids,cols)])
+    cols=[track_color(t) for t in tids]
+    panel(axes[0],k-1,Lt,"(a) Previous tracks",[(prev==t,c,.8) for t,c in zip(tids,cols)],tracks=True)
+    panel(axes[1],k,Lt,"(b) Shared component",[(comp,"red",.7)])
+    panel(axes[2],k,Lt,"(c) Final patch assignment",[(comp&(cur==t),c,.85) for t,c in zip(tids,cols)],tracks=True)
     for ax,j in zip(axes,[k-1,k,k]): ax.set_xlabel(ts(j),fontsize=8)
     fig.legend(handles=[Patch(facecolor=c,label="Track %d"%t) for t,c in zip(tids,cols)],loc="lower center",ncol=2,frameon=False,bbox_to_anchor=(.5,.015))
     fig.subplots_adjust(top=.87,bottom=.23,wspace=.08)
@@ -190,7 +245,7 @@ def main():
     for name,path in paths.items():
         with path.open("rb") as f: sources[name]={"path":str(path.resolve()),"sha256":hashlib.file_digest(f,"sha256").hexdigest()}
     audit["sources"]=sources
-    audit["limitations"]=["P16/P08 activation and intermediate segmentation cores not rendered because not loaded from verified archives.","QC raw arrays may contain sentinel states on rejected frames; raw positive counts are not necessarily preliminary global activation counts.","Assignment shows final stored ownership, not the intermediate partition before fragment removal."]
+    audit["limitations"]=["P16/P08 and preliminary P04 replay use original detector helpers and saved thresholds; preliminary fractions and available final P04 masks are verified against archive.","Intermediate segmentation cores not rendered.","Assignment shows final stored ownership, not the intermediate partition before fragment removal."]
     (a.out/"empirical_method_figure_sources.json").write_text(json.dumps(audit,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in audit.items() if k!="sources"},indent=2,allow_nan=False))
 
