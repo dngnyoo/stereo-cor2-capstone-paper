@@ -29,6 +29,7 @@ def main():
     p.add_argument("--segmentation",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--top",type=int,default=12)
+    p.add_argument("--tracks",type=int,nargs=2,default=None)
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     def load(root,name):return np.load(unique(root,name),mmap_mode="r",allow_pickle=False)
@@ -83,6 +84,10 @@ def main():
         return
     d=pd.DataFrame(rows).sort_values(["weakest_rd_p95","min_pixels","pair"],ascending=[False,False,True])
     d.to_csv(a.out/"all_candidates.csv",index=False)
+    if a.tracks is not None:
+        t,u=sorted(a.tracks)
+        d=d.loc[d.track_a.eq(t)&d.track_b.eq(u)]
+        if d.empty:raise ValueError("Selected tracks have no qualifying consecutive sequence")
     chosen=d.drop_duplicates(["track_a","track_b"]).head(a.top)
     chosen.to_csv(a.out/"shortlist.csv",index=False)
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"pdf.fonttype":42})
@@ -98,6 +103,8 @@ def main():
                     color=track_color(tid)
                     yy,xx=np.nonzero(own[k]==tid)
                     axes[row,1].add_collection(PatchCollection([Rectangle((4*x,4*y),4,4) for y,x in zip(yy,xx)],facecolor="none",edgecolor=color,linewidth=.65))
+                    if len(xx):
+                        axes[row,1].annotate(f"T{tid}",xy=((xx.mean()+.5)*4,(yy.mean()+.5)*4),xytext=(.04 if tid==tids[0] else .96,.96),textcoords="axes fraction",ha="left" if tid==tids[0] else "right",va="top",color=color,weight="bold",bbox=dict(facecolor="white",edgecolor=color,pad=1),arrowprops=dict(arrowstyle="-",color=color,lw=.8))
                     pix=final[k].astype(bool)&expand((own[k]==tid)&admit[k].astype(bool))
                     axes[row,2].contour(pix.astype(float),levels=[.5],origin="lower",extent=(0,256,0,256),colors=[color],linewidths=1)
                 axes[row,0].set_xlabel(f"Pair {m.iloc[k].pair_index} | {times.iloc[k]:%Y-%m-%d %H:%M} UTC")
@@ -106,6 +113,7 @@ def main():
             fig.suptitle(f"T{tids[0]} / T{tids[1]} | weaker positive RD P95: {r.weakest_rd_p95:.1f} DN/s\nThree consecutive observations | fixed RD +/-600 DN/s")
             fig.tight_layout(rect=(0,.04,1,.94))
             pdf.savefig(fig,dpi=200)
+            fig.savefig(a.out/f"T{tids[0]}_T{tids[1]}_pair_{int(r.pair)}.png",dpi=180)
             plt.close(fig)
     print(chosen.to_string(index=False))
 if __name__=="__main__":main()
