@@ -3,11 +3,7 @@
 \section{Observation Selection}
 The input is STEREO-A COR2 D7 total-brightness FITS imagery from the NASA Science and Beacon archives. Duplicate filenames use the Science copy, with Beacon fallback. This does not establish radiometric equivalence. Each inclusive UTC evaluation interval includes preceding acquisition context. FITS DATE-OBS is authoritative; filename times must agree within one second, and duplicate or non-increasing timestamps are rejected.
 
-For nominal cadence $T=1800$ s and seconds-since-midnight $s_i$, the circular phase distance is
-\[
-d_T(s_i,\phi)=\min(|(s_i\bmod T)-\phi|,T-|(s_i\bmod T)-\phi|).
-\]
-Observations within 2 s of a candidate phase are eligible. Phase selection maximizes valid consecutive pairs, then selected observations, then favors the earliest phase. Consecutive pairs require $|(t_i-t_{i-1})-1800|\le2$ s; gaps are not bridged. Phase inference uses the full acquisition interval and is retrospective.
+Observations within 2 s of a candidate phase on the nominal 1,800 s cadence cycle are eligible, using circular phase distance. Phase selection maximizes valid consecutive pairs, then selected observations, then favors the earliest phase. Consecutive pairs require $|(t_i-t_{i-1})-1800|\le2$ s; gaps are not bridged. Phase inference uses the full acquisition interval and is retrospective.
 
 \section{Count Corrections and Geometry}
 After SECCHI trimming, exposure normalization, header-dependent SEBIP correction, and bias subtraction, the corrected detector image is
