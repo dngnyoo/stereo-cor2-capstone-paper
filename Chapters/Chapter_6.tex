@@ -28,7 +28,7 @@ Figure~\ref{fig:observed-pipeline-case} shows a development-date sequence select
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1.0\textwidth]{Figures/observed_pipeline_case.pdf}
-\caption{December 12 processing sequence (05:24, 06:54, 08:54 UTC). All active structures are shown; common RD scale is $\pm322.26$ DN/s.}
+\caption[December processing sequence]{December 12 processing sequence (05:24, 06:54, 08:54 UTC). All active structures are shown; common RD scale is $\pm322.26$ DN/s.}
 \label{fig:observed-pipeline-case}
 \end{figure}
 
@@ -36,7 +36,7 @@ Figure~\ref{fig:observed-pipeline-case} shows a development-date sequence select
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.72\textwidth]{Figures/observed_height_time.pdf}
-\caption{Observed front radii for \texttt{20101212\_FAM\_T95}, measured from its first evaluation mask.}
+\caption[Observed CME front radius]{Observed front radii for \texttt{20101212\_FAM\_T95}, measured from its first evaluation mask.}
 \label{fig:observed-height-time}
 \end{figure}
 
@@ -95,7 +95,7 @@ Radial bias ($R_\odot$) & 0.5284 & 0.1427\\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1.0\textwidth]{Figures/mvcc_profile_overlay.pdf}
-\caption{Pairs 462 (Dec. 12, 08:24 UTC; MVCC \texttt{1508.6938\_0Ac}) and 288 (Dec. 6, 21:24 UTC; \texttt{1503.2667\_0Ac}). Left: masks and HT points; middle: global envelopes; right: common-PA envelopes. Green: proposed; magenta: MVCC; yellow: overlap. HT display uses a north-up radial approximation.}
+\caption[MVCC profile comparison]{Pairs 462 (Dec. 12, 08:24 UTC; MVCC \texttt{1508.6938\_0Ac}) and 288 (Dec. 6, 21:24 UTC; \texttt{1503.2667\_0Ac}). Left: masks and HT points; middle: global envelopes; right: common-PA envelopes. Green: proposed; magenta: MVCC; yellow: overlap. HT display uses a north-up radial approximation.}
 \label{fig:mvcc-profile-overlay}
 \end{figure}
 
@@ -136,7 +136,7 @@ Comparison & E04 matches & E04 Dice & E05 matches & E05 Dice\\
 Proposed--SEEDS & 34 & 0.476 & 253 & 0.535\\
 Proposed--CACTus & 28 & 0.421 & 187 & 0.481\\
 Proposed--MVCC total & 19 & 0.352 & 156 & 0.467\\
-SEEDS--CACTus & -- & -- & 252 & 0.582\\
+SEEDS--CACTus & 39 & 0.534 & 252 & 0.582\\
 \hline
 \end{tabular}}
 \end{table}
@@ -146,7 +146,7 @@ E05 time--PA matching assigns 185 SEEDS and 139 CACTus pairs; angular matching a
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{Figures/event_matching_agreement.pdf}
-\caption{Event Dice under independent assignment policies; MVCC denotes CORSET morphology throughout.}
+\caption[Event agreement]{Event Dice under independent assignment policies; MVCC denotes CORSET morphology throughout.}
 \label{fig:event-matching-agreement}
 \end{figure}
 
@@ -213,7 +213,7 @@ Validation & 1,009.24 & 166.56 & 115.45 GiB & 4.94 GiB\\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.83\textwidth]{Figures/computational_efficiency.pdf}
-\caption{Single-run wall time and peak RSS on logarithmic axes; E05 stages are isolated, December is end to end.}
+\caption[Computational efficiency]{Single-run wall time and peak RSS on logarithmic axes; E05 stages are isolated, December is end to end.}
 \label{fig:computational-efficiency}
 \end{figure}
 
