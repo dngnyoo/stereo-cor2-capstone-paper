@@ -28,6 +28,40 @@ Evaluation duration (days) & 31 & 91\\
 \end{tabular}}
 \end{table}
 
+\subsection{Observation Availability and Quality Control}
+
+Of the 1,036 RD pairs inside the December 2010 evaluation interval, one had insufficient threshold history, 18 were marked as globally activated, and 17 were excluded by the spatial QC criterion. All 1,017 observations initially marked VALID had finite normalized weighted tile variance, of which 17 (1.67 percent) fell below the configured threshold of 1.5. The final usable population comprised 1,000 observations (96.53 percent of evaluation RD pairs).
+
+\begin{table}[htbp]
+\centering
+\caption{Final detection status in the December 2010 evaluation interval, reproduced from E08 QC decisions. Acquisition-context observations are excluded.}
+\label{tab:qc-status}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrr}
+\hline
+Status & Count & Fraction (\%)\\
+\hline
+Valid & 1,000 & 96.53\\
+Global activation & 18 & 1.74\\
+Spatial QC & 17 & 1.64\\
+Insufficient history & 1 & 0.10\\
+\hline
+Total & 1,036 & 100.00\\
+\hline
+\end{tabular}}
+\end{table}
+
+\IfFileExists{Figures/spatial_qc_diagnostics.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/spatial_qc_diagnostics.pdf}
+\caption{Observed normalized P16 weighted tile variance versus UTC observation time and P16 active fraction in December 2010. Only initially valid observations with finite variance are plotted. The horizontal threshold at 1.5 identifies the 17 spatial-QC exclusions. The variance axis uses a symmetric logarithmic scale.}
+\label{fig:spatial-qc-diagnostics}
+\end{figure}
+}{}
+
+These counts quantify observation availability under the specified rules, rather than the accuracy of quality control. A rejected observation may contain physical CME-related activity, and a retained observation may contain unrelated brightness changes. In particular, the spatial concentration criterion may exclude widespread physical structures. Independent reviewed observations would be required to quantify the corresponding error rates.
+
 \subsection{Illustrative Observation Sequence}
 
 An illustrative sequence from December 12, 2010 is selected using the largest event-frame segmented pixel count on that date. The selected event is \texttt{20101212\_FAM\_T95}; its first, peak-on-date, and last evaluation observations correspond to pair indices 456, 459, and 463, respectively. The date was used during development, and the selection favors a large segmented observation rather than an independently sampled or demonstrably successful detection.
@@ -223,6 +257,15 @@ SEEDS--CACTus & 39 & 0.534 & 252 & 0.582\\
 \end{tabular}}
 \end{table}
 
+\IfFileExists{Figures/event_matching_agreement.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/event_matching_agreement.pdf}
+\caption{Event agreement Dice under three independently optimized assignment policies. MVCC refers to the CORSET morphology subset throughout this figure. Matching populations may differ across policies.}
+\label{fig:event-matching-agreement}
+\end{figure}
+}{}
+
 In E05, the proposed method matched 253 SEEDS events under time-only assignment and 185 under time--PA assignment. Against CACTus the corresponding counts were 187 and 139. Angular assignment produced 187 and 116 pairs, respectively. These independently optimized assignments are not nested sets and should not be interpreted as successive filtering of a fixed list of matches.
 
 \begin{table}[htbp]
@@ -243,6 +286,15 @@ CACTus--MVCC CORSET morphology & 41 & 0.675\\
 \hline
 \end{tabular}}
 \end{table}
+
+\IfFileExists{Figures/matched_event_angular_iou.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/matched_event_angular_iou.pdf}
+\caption{Mean angular IoU conditional on assigned angular matches. Numbers above bars indicate matched-pair counts. MVCC refers to the CORSET morphology subset.}
+\label{fig:matched-event-angular-iou}
+\end{figure}
+}{}
 
 Matched-only angular agreement with the proposed method is of a similar numerical order to the external-to-external results. Nevertheless, match eligibility and selected event populations differ, and the threshold excludes poorly overlapping candidates. These conditional values provide evidence of angular consistency among assigned events, not evidence of equivalent overall detection performance.
 
@@ -317,6 +369,15 @@ Validation & 1,009.24 & 166.56 & 115.45 GiB & 4.94 GiB\\
 \hline
 \end{tabular}}
 \end{table}
+
+\IfFileExists{Figures/computational_efficiency.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/computational_efficiency.pdf}
+\caption{Observed wall-clock time and peak resident set size on logarithmic axes. The E05 catalog and validation comparisons are stage-isolated invocations, whereas the December comparison is an end-to-end invocation. These are single-run measurements.}
+\label{fig:computational-efficiency}
+\end{figure}
+}{}
 
 The optimized catalog and validation invocations show observed speedups of approximately 4.87 and 6.06, respectively, with peak RSS reductions exceeding a factor of 23. These are single-invocation measurements and may include filesystem and cache effects. They do not establish asymptotic complexity or a controlled hardware-independent speedup.
 
