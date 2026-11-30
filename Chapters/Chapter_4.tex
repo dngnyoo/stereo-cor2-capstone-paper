@@ -96,11 +96,13 @@ Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The accepte
 \end{figure}
 
 
+\begin{samepage}
 \section{Patch Tracking}
 
 \textbf{Candidate selection.}
 
 Patch tracking links eight-connected P04 components across observations. A component is described by its minimum and maximum patch-center radii, circular mean position angle (CPA), and smallest enclosing angular span. Let $U$ be the previous observed track mask and $V$ the current component. Angular differences use the shortest signed circular difference $\delta(a,b)$.
+\end{samepage}
 
 A candidate must overlap $U$, touch its eight-neighbor dilation, or satisfy all three geometry checks: its CPA lies within the track's angular ROI plus $5^\circ$; its minimum radius is no more than 30 pixels beyond the previous front; and its maximum radius is no more than 8 pixels inside the previous minimum radius.
 
@@ -239,33 +241,3 @@ Apparent speed is the ordinary least-squares slope of front height (converted us
 The output catalog contains event-level and frame-level measurements, apparent kinematics, and observation geometry. Source provenance and boundary flags are retained to support reproducibility and identify potentially incomplete event histories.
 
 Table~\ref{tab:pipeline-parameters} summarizes principal settings. Patch dimensions, activity thresholds, QC cutoffs, tracking tolerances, persistence requirements and morphological size limits are fixed algorithmic design choices. The adaptive threshold is computed from preceding observations, but its multiplier and history duration are fixed. No comprehensive parameter sensitivity analysis establishes an optimal configuration.
-
-\begin{table}[htbp]
-\centering
-\caption{Principal settings of the evaluated pipeline. Recovery settings apply only to the full pipeline.}
-\label{tab:pipeline-parameters}
-\vspace{6pt}
-{\small\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}}
-\hline
-\textbf{Stage} & \textbf{Parameter} & \textbf{Value}\\
-\hline
-Detection & Patch side lengths & 16, 8, 4 pixels\\
-Detection & Gaussian standard deviation & 1 pixel\\
-Detection & Minimum valid fraction & 0.5\\
-Detection & Threshold history; scaled MAD multiplier & 24 h; 3\\
-Detection & Outer annulus; absolute P04 floor & 88--116 pixels; 0.5\\
-QC & Global activation; spatial variance & 0.70; 1.5\\
-Pre-tracking & Minimum component size & 8 patches\\
-Tracking & Maximum birth radius & 30 pixels\\
-Tracking & Radial scale (history): $(\sigma_{\min},\alpha)$ & 8 px, 0.15\\
-Tracking & Radial scale (no history) & 12 px, 0.25\\
-Tracking & Score floor $\epsilon$ & $10^{-4}$\\
-Filtering & Minimum size; persistence & 10 patches; 3 observations\\
-Patch recovery & PA margin per side & $5^\circ$\\
-Patch recovery & Inner radius; front margin & 16.326; 13.35 pixels\\
-Segmentation & Radial ROI & 22--122.5 pixels\\
-Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
-\hline
-\end{tabular}}
-\end{table}
