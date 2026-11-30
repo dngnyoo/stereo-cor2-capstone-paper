@@ -59,6 +59,15 @@ v_k(P)=\frac{1}{|P|}\sum_{\mathbf{x}\in P} W_k(\mathbf{x}).
 \end{equation}
 A patch is eligible for scoring when at least half its pixels are valid and a finite score can be calculated. The hierarchy preserves coarse spatial context while permitting localization at a finer scale.
 
+\IfFileExists{Figures/hierarchical_detection.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/hierarchical_detection.pdf}
+\caption{Illustrative coarse-to-fine activation of a single P16 patch. Colored cells indicate active patches; each child requires its own threshold and an active parent.}
+\label{fig:hierarchical-detection}
+\end{figure}
+}{}
+
 \section{Adaptive Detection}
 
 \subsection{Validity-Aware Gaussian Smoothing}
@@ -138,6 +147,15 @@ It is defined only when at least two tiles contribute and their mean exceeds $10
 
 Unavailable observations are stored with explicit status and sentinel values rather than interpreted as valid empty detections. Before tracking, eight-connected components containing fewer than eight P04 patches are removed from valid frames. The remaining components are relabeled without changing their patch scores.
 
+\IfFileExists{Figures/adaptive_threshold_qc.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/adaptive_threshold_qc.pdf}
+\caption{Conceptual order of adaptive detection and quality-control decisions. The diagram omits exceptional invalid-input states; the spatial variance rejection requires a finite statistic.}
+\label{fig:adaptive-threshold-qc}
+\end{figure}
+}{}
+
 \section{Temporal Tracking}
 
 \subsection{Candidate Geometry and Eligibility}
@@ -209,6 +227,15 @@ with $\beta=1$ in the evaluated configuration. The smallest cost wins; higher sc
 
 Tracks are processed in descending order of their best remaining candidate score, and candidates within each track are likewise processed in score order. Already assigned patches cannot be assigned again. Continuity checks require temporal contact or compatible angular and radial geometry. Multiple accepted components may belong to a single track. The resulting integer ownership raster assigns at most one track ID to each active patch, distinguishing spatial connected-component labels from persistent event identities.
 
+\IfFileExists{Figures/ownership_arbitration.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/ownership_arbitration.pdf}
+\caption{Illustrative PA-dependent partition costs for two direct-overlap claimants, with the corresponding winning identity. Values are illustrative; subsequent spatial continuity and fragment checks are not shown.}
+\label{fig:ownership-arbitration}
+\end{figure}
+}{}
+
 \subsection{Track Birth, Update, and Termination}
 
 After continuation assignments, unclaimed patches are relabeled into eight-connected components. A new track is initialized only when its minimum patch-center radius is at most 30 pixels. Its initial CPA and angular span determine the adaptive region of interest.
@@ -266,6 +293,15 @@ Family-specific masks are obtained by restricting the global result to each fami
 M_{f,k}=M_k\land\mathcal{U}(E_{f,k}).
 \end{equation}
 Island filtering is thus performed globally before assigning pixels to individual families, not independently for each family. The final masks represent positive difference structures associated with admitted patch regions; they are not filled physical CME envelopes and may omit faint or negative-difference structures. Apparent morphology and kinematics are derived separately from these masks as described in Chapter~\ref{chap:catalog}.
+
+\IfFileExists{Figures/island_first_segmentation.pdf}{
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{Figures/island_first_segmentation.pdf}
+\caption{Illustrative Boolean masks showing island-first segmentation. Small eight-connected islands are removed before restricted hole filling and final ROI intersection. These are toy masks, not observed CME pixels.}
+\label{fig:island-first-segmentation}
+\end{figure}
+}{}
 
 \section{Scalable Mask Representation}
 
