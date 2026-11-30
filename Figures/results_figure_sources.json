@@ -1,0 +1,31 @@
+{
+  "csv_sha256": {
+    "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/02_detection/data/p16_spatial_diagnostics/p16_spatial_metrics.csv": "06020401d2e84a48bcf285730e4925d3e02474621dd0b5dbee41f53314c9621b",
+    "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv": "cc6bd78cf39075141dc0694932c64305c13960962a798f1f6f93a2e55d0da64e",
+    "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/09_validation/09_validation/data/tables/subset_event_summary.csv": "4f8f7a0991796219cbe67110e5c3151a7d8b418d59b11927f087516b5e99918f",
+    "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e07_o5a_001/09_validation/data/tables/subset_event_summary.csv": "5d3c3cf626a1428f0aa02c92d33d5c90e6312f6bdb6fcd28208d368dc02ec8c6"
+  },
+  "resource_transcription": {
+    "source": "Previously recorded E04/E07/E08 resource observations; original resource logs require final verification",
+    "E05_catalog": {
+      "original_s": 920.27,
+      "optimized_s": 188.87,
+      "original_rss_gib": 115.28,
+      "optimized_rss_gib": 4.94
+    },
+    "E05_validation": {
+      "original_s": 1009.24,
+      "optimized_s": 166.56,
+      "original_rss_gib": 115.45,
+      "optimized_rss_gib": 4.94
+    },
+    "E04_E08_full": {
+      "original_s": 1350.39,
+      "optimized_s": 977.86,
+      "original_rss_gib": 7.72,
+      "optimized_rss_gib": 2.93
+    }
+  },
+  "spatial_qc_eligible": 1017,
+  "spatial_qc_below_threshold": 17
+}
