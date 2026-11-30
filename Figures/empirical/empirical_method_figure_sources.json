@@ -1,0 +1,121 @@
+{
+  "representative": {
+    "pair": 459,
+    "timestamp": "2010-12-12 06:54 UTC",
+    "counts": [
+      160,
+      158,
+      158,
+      1741
+    ],
+    "rd_limit": 304.3331604003906,
+    "tracking_input": 158
+  },
+  "qc_examples": [
+    {
+      "pair": 485,
+      "timestamp": "2010-12-12 23:24 UTC",
+      "status": "VALID",
+      "original_status": "VALID",
+      "variance": 5.36617593257119,
+      "raw_active_patches": 67
+    },
+    {
+      "pair": 166,
+      "timestamp": "2010-12-02 11:24 UTC",
+      "status": "GLOBAL_ACTIVATION",
+      "original_status": "GLOBAL_ACTIVATION",
+      "variance": 0.0266156896039079,
+      "raw_active_patches": 0
+    },
+    {
+      "pair": 435,
+      "timestamp": "2010-12-11 10:24 UTC",
+      "status": "SPATIAL_QC",
+      "original_status": "VALID",
+      "variance": 0.8052595678633898,
+      "raw_active_patches": 210
+    }
+  ],
+  "qc_rd_limit": 484.349853515625,
+  "assignment": {
+    "previous_pair": 568,
+    "pair": 569,
+    "timestamp": "2010-12-15 07:24 UTC",
+    "component_id": 1,
+    "tracks": [
+      132,
+      133
+    ],
+    "component_patches": 101,
+    "assigned_patches": [
+      42,
+      59
+    ],
+    "rd_limit": 80.60606384277344,
+    "eligible_examples": 20
+  },
+  "sources": {
+    "rd": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_RD_DNs_per_second.npy",
+      "sha256": "7ca149ff4489941bc6047b78c108b283721857cb47673e6f18eb57b48b3f0683"
+    },
+    "valid": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_pair_valid_masks.npy",
+      "sha256": "0143861f75b970f93da5b8cf5e3c1f5d515b958d00602d2e9b6cfe2c4914764a"
+    },
+    "manifest": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
+      "sha256": "876bf086153a825d6367bdce99c5bcf5f13eec4619b5483f805162d8d0baae68"
+    },
+    "tracking_manifest": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/live_observation_manifest.csv",
+      "sha256": "7a9dbd55ed888db800e72ee7f207684e7f7627479aff9b0bae6503045a0c7081"
+    },
+    "raw": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/02_detection/data/raw/patch_state_p04.npy",
+      "sha256": "4ad2839df54b7b222ab7b12586bdaa94472e8310908aee85012a612c9a8b8492"
+    },
+    "qc": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/02_detection/data/qc/patch_state_p04.npy",
+      "sha256": "43057d31ad921df5be0261c21324dfb1461a4914dcdcfa8dcf603109bf99bc8b"
+    },
+    "input": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/tracking_input_activation_p04.npy",
+      "sha256": "be181c8d28bca5d1651b1db009eac617b43e8c5aab4da865dba8e66feca8d81c"
+    },
+    "labels": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/tracking_input_component_labels.npy",
+      "sha256": "5d468153e16a8143b360d2b74afb251ab997201bbe573f8b291368463adccfa8"
+    },
+    "owners": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/track_ownership_masks.npy",
+      "sha256": "eb11a4c577abdc3e62051124fb0e4b90d6672f2d5e9df9ba23cfa0cd26b5ba24"
+    },
+    "admitted": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/06_recovery/06_recovery/data/arrays/recovered_patch_masks_pipeline_b_full_day.npy",
+      "sha256": "3d39f48c0d924e82e093db63d14936bc7e3846da9b30e742df4453ea83762a71"
+    },
+    "final": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/07_segmentation/07_segmentation/data/arrays/final_pixel_segmentation_union.npy",
+      "sha256": "12c018434f6d424224f5379060559cf70d3329e7a6ec63d012ca8746dcdb0167"
+    },
+    "scores": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/normalized_candidate_scores.csv",
+      "sha256": "c22a7abf0c6f161f9b43178554d5bcf934194e251ef328efcc0ea4e396a764e0"
+    },
+    "qc_metrics": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/02_detection/data/p16_spatial_diagnostics/p16_spatial_metrics.csv",
+      "sha256": "06020401d2e84a48bcf285730e4925d3e02474621dd0b5dbee41f53314c9621b"
+    },
+    "qc_decisions": {
+      "path": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs/01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv",
+      "sha256": "cc6bd78cf39075141dc0694932c64305c13960962a798f1f6f93a2e55d0da64e"
+    }
+  },
+  "limitations": [
+    "P16/P08 activation and intermediate segmentation cores not rendered because not loaded from verified archives.",
+    "QC raw arrays may contain sentinel states on rejected frames; raw positive counts are not necessarily preliminary global activation counts.",
+    "Assignment shows final stored ownership, not the intermediate partition before fragment removal."
+  ]
+}
