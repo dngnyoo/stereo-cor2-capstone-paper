@@ -99,6 +99,7 @@ Front-band IoU & 0.0314 & 0.0182\\
 Radial MAE & 0.7704 & 1.0978\\
 Radial RMSE & 0.9364 & 1.3819\\
 Radial bias (MVCC minus proposed) & 0.1399 & 0.6100\\
+Global profile scored frames & 446 & 2,816\\
 Common-PA scored frames & 70 & 385\\
 \hline
 \end{tabular}}
@@ -154,13 +155,12 @@ Comparison & E04 IoU & E04 $n$ & E05 IoU & E05 $n$\\
 Proposed--SEEDS & 0.2843 & 494 & 0.2811 & 3,055\\
 Proposed--CACTus & 0.2172 & 498 & 0.2236 & 2,983\\
 Proposed--MVCC & 0.1027 & 445 & 0.0795 & 2,817\\
-SEEDS--CACTus & 0.2396 & -- & 0.2619 & 2,404\\
-SEEDS--MVCC & 0.1707 & -- & 0.0912 & 2,006\\
-CACTus--MVCC & 0.1270 & -- & 0.0980 & 1,678\\
+SEEDS--CACTus & 0.2396 & 392 & 0.2619 & 2,404\\
+SEEDS--MVCC & 0.1707 & 304 & 0.0912 & 2,006\\
+CACTus--MVCC & 0.1270 & 282 & 0.0980 & 1,678\\
 \hline
 \end{tabular}}
 \end{table}
-% Populate E04 external-pair counts from the archived period_frame_summary.csv.
 
 \IfFileExists{Figures/global_angular_agreement.pdf}{
 \begin{figure}[htbp]
