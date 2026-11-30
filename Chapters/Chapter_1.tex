@@ -1,45 +1,12 @@
 \chapter{INTRODUCTION}
 \label{chap:introduction}
+Coronal mass ejections (CMEs) are eruptions of plasma and magnetic fields that can drive space-weather disturbances \citep{webb2012}. Coronagraph images enable measurements of apparent angular extent, leading-edge position, and propagation. The STEREO SECCHI COR2 instrument observes approximately 2.5--15 solar radii \citep{howard2008}. Low-resolution Beacon imagery is valuable for timely monitoring but presents faint, diffuse, fragmented structures and irregular observation coverage.
 
-Coronal mass ejections (CMEs) are large-scale eruptions of plasma and magnetic fields from the solar corona. When they propagate toward Earth, they can drive disturbances in the heliosphere and contribute to severe space weather \citep{webb2012}. Coronagraph observations provide a means of examining their apparent morphology and motion before they propagate far from the Sun. Measurements such as angular extent, leading-edge position, and radial propagation speed are therefore important for characterizing individual events. Extracting these quantities consistently from large collections of images is an image analysis problem as well as a problem in solar physics.
+This project develops a deterministic framework for detecting, tracking, and segmenting candidate CMEs on a $256\times256$ COR2-A raster without annotated training masks. Retrospective acquisition combines compatible D7 Science and Beacon files, preferring Science copies of duplicate filenames. Thus the study addresses Beacon-resolution analysis, not operational Beacon-only latency.
 
-The Solar TErrestrial RElations Observatory (STEREO) carries the Sun Earth Connection Coronal and Heliospheric Investigation (SECCHI) instrument suite. Its outer coronagraph, COR2, observes the corona in visible light over approximately 2.5--15 solar radii \citep{howard2008}. This project focuses on observations from STEREO-A. Whereas Science observations support detailed retrospective analysis, the near-real-time availability of Beacon observations makes them particularly relevant to timely CME monitoring. The primary input considered here is the low-resolution total-brightness Beacon image product, typically containing $256\times256$ pixels.
+\section{Objectives and Contributions}
+The research addresses three questions: (1) Can hierarchical patch detection support automated CME segmentation? (2) How effectively can spatial and temporal association preserve candidate identities? (3) How closely do derived angular and radial measurements agree with established catalogs?
 
-The reduced spatial resolution of Beacon images introduces challenges beyond those encountered in higher-quality coronagraph observations. Faint structures may occupy only a small number of pixels, diffuse boundaries complicate spatial delineation, and background variations may resemble eruption-related brightness changes. Furthermore, irregular observation intervals and intermittent visibility make it difficult to associate the same CME across successive images. A detection method must therefore distinguish localized activity from background variability, while a tracking method must preserve event identity as the observed structure evolves.
+The contributions are a causal multiscale detector with frame quality control, score-aware patch ownership and persistence-based admission, event-associated pixel masks and apparent kinematics, and a continuous catalog evaluation against multiple reporting systems. Indexed gating and sparse mask storage enable longer observation periods while preserving tested scientific outputs.
 
-Existing automated approaches exploit temporal brightness variations and radial propagation. CACTus identifies CME signatures in time--height representations \citep{robbrecht2004}, while SEEDS uses running-difference observations and radial motion to detect and characterize events \citep{olmedo2008}. Image-processing approaches have also been applied directly to STEREO coronagraph segmentation \citep{kirnosov2014}. More recent work includes enhancement of STEREO heliospheric imager Beacon data \citep{lelouedec2025}, deep learning for heliospheric imager segmentation and tracking \citep{bauer2025}, and synthetic-data-trained coronagraph segmentation \citep{iglesias2026}. These approaches address related but not identical observational products and analysis objectives.
-
-A particular challenge for supervised pixel-level segmentation is obtaining sufficiently reliable training annotations. In low-resolution Beacon observations, diffuse boundaries and overlapping coronal structures can make even manual delineation uncertain. Synthetic training data may reduce the need for manual annotations, but an alternative is to investigate how directly observable spatial and temporal evidence can support event segmentation. The objective of this project is not to assume that a non-learning-based method is superior, but to evaluate its feasibility, strengths, and limitations under these observational conditions.
-
-This project develops a modular patch-based framework for automated CME detection, temporal tracking, and pixel-level segmentation from STEREO-A COR2 Beacon images. Running-difference observations and robust statistical normalization provide the basis for hierarchical detection of localized brightness changes. Temporal association then uses spatial and propagation-related evidence to connect detections across observations. Subsequent refinement converts event-associated regions into pixel-level masks, from which apparent morphology and kinematics can be estimated. This formulation separates the detection of local activity, the assignment of that activity to evolving events, and the delineation of event-associated pixels.
-
-\section{Research Objectives}
-
-The primary objective is to develop and evaluate a framework that produces event-level CME segmentation masks without requiring large-scale manually annotated training masks. The following research questions guide the investigation:
-
-\begin{enumerate}
-\item How effectively can a hierarchical patch-based approach detect CME-related structures in low-resolution COR2 Beacon images?
-\item To what extent can spatial and temporal continuity constraints improve tracking of CME structures across consecutive observations?
-\item To what extent do CME characteristics derived from the segmentation framework agree with established CME catalogs in terms of angular extent and propagation characteristics?
-\end{enumerate}
-
-\section{Research Scope}
-
-The analysis is restricted to two-dimensional, image-plane observations from the STEREO-A COR2 Beacon product. The resulting masks represent observable event-associated brightness structures rather than a reconstruction of the complete three-dimensional plasma volume. Derived radial speeds and angular extents are apparent quantities in the observing geometry. Three-dimensional reconstruction, interplanetary propagation modeling, and Earth-arrival prediction are outside the scope of this project.
-
-Evaluation uses independent observational references and established catalogs, including SEEDS, CACTus, MVCC/CORSET, and the G\"ottingen reference catalog where compatible observations are available. Differences in event definitions, observation times, and measurement procedures must be considered when interpreting agreement. Because these references do not necessarily provide pixel-level ground-truth masks, catalog agreement is not interpreted as direct evidence of pixel-level segmentation accuracy. Comparative evaluation and inspection of representative cases are intended to characterize both the capabilities and limitations of the framework.
-
-\section{Research Contributions}
-
-The methodological contributions of this project are organized around four components:
-
-\begin{enumerate}
-\item \textbf{Hierarchical patch-based detection.} A coarse-to-fine representation of localized brightness activity, using robust statistical measures and adaptive thresholds rather than supervised pixel classification.
-\item \textbf{Temporal association of CME structures.} A framework for connecting detected regions across observations using spatial and temporal evidence, with particular attention to fragmentation, intermittent visibility, and incorrect associations.
-\item \textbf{Event-level segmentation and characterization.} An integrated procedure for transforming associated regions into pixel-level masks and deriving apparent angular and radial characteristics.
-\item \textbf{External-reference evaluation.} A comparative assessment of derived CME characteristics against multiple catalogs, accounting for differences in reference coverage and measurement definitions rather than assuming a single catalog constitutes ground truth.
-\end{enumerate}
-
-\section{Organization of the Paper}
-
-Chapter~\ref{chap:related} reviews related work in automated CME detection, Beacon image analysis, tracking, segmentation, and external catalogs. Chapter~\ref{chap:data} describes the observational data and preprocessing. Chapter~\ref{chap:methods} formulates the problem and presents the proposed methodology. Chapter~\ref{chap:experiments} describes the experimental design and validation protocol, while Chapter~\ref{chap:results} presents and discusses the evaluation results. Chapter~\ref{chap:catalog} describes the generation of event-level catalog information and derived measurements. Chapters~\ref{chap:conclusion} and~\ref{chap:future} summarize the conclusions and identify directions for future research.
+The scope is two-dimensional apparent morphology and propagation. External catalogs provide comparative measurements, not independent pixel-level ground truth. Three-dimensional reconstruction, arrival prediction, and certified operational detection are outside the scope.
