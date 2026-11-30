@@ -16,6 +16,7 @@ from matplotlib import patheffects
 from cme_pipeline.stages.segmentation.visualization import get_rd_cmap, VMIN_RD, VMAX_RD
 from cme_pipeline.family_colors import track_color
 from cme_pipeline.live_detection import _smooth_and_z, _scores, _pure_hierarchy
+from cme_pipeline.p16_spatial_diagnostics import spatial_metrics
 import numpy as np
 import pandas as pd
 
@@ -103,7 +104,7 @@ def main():
         if grid:
             edges=np.arange(0,257,size)
             lines=[[(x,0),(x,256)] for x in edges]+[[(0,y),(256,y)] for y in edges]
-            ax.add_collection(LineCollection(lines,colors="black",linewidths=.18,alpha=.20,zorder=2))
+            ax.add_collection(LineCollection(lines,colors="black",linewidths=.12,alpha=.12,zorder=2))
         yy,xx=np.nonzero(mask)
         if len(xx):
             ax.add_collection(PatchCollection([Rectangle((x*size,y*size),size,size) for y,x in zip(yy,xx)],facecolor="none",edgecolor=color,linewidth=.58 if size==4 else .8,zorder=4))
@@ -188,27 +189,64 @@ def main():
         if rows.empty: raise ValueError("No QC examples: "+key)
         return rows.iloc[(len(rows)-1)//2]
     qc_examples=[
-        ("Valid",choose(q.loc[q.qc_status.eq("VALID")],"normalized_variance")),
+        ("Valid",q.loc[q.pair_index.eq(459)&q.qc_status.eq("VALID")].iloc[0]),
         ("Global activation",choose(q.loc[q.original_status.eq("GLOBAL_ACTIVATION")],"p16_active_fraction")),
         ("Spatial QC rejection",choose(q.loc[q.original_status.eq("VALID") & q.normalized_variance.lt(1.5)],"normalized_variance")),
     ]
     indices=[index[int(r.pair_index)] for _,r in qc_examples]
     Lq=limit(indices)
-    fig,axes=plt.subplots(2,3,figsize=(7.5,5.5))
-    qa=[]
+    fig,axes=plt.subplots(3,3,figsize=(7.4,8.0))
+    qa=[]; tile_maps=[]
     for j,((name,r),k) in enumerate(zip(qc_examples,indices)):
         pre_maps,post,fraction=replay(k)
         v=float(r.normalized_variance)
         panel(axes[0,j],k,Lq,name)
-        panel(axes[1,j],k,Lq,"Preliminary P04" if j==1 else "P16 before spatial QC",[(pre_maps[4] if j==1 else pre_maps[16],"red",1)])
-        reason=("g = %.1f%% >= 70%%"%(100*fraction)) if j==1 else ("Q = %.3f %s 1.5"%(v,"<" if j==2 else ">="))
-        axes[1,j].set_xlabel(ts(k)+"\n"+reason,fontsize=8)
-        qa.append({"pair":int(r.pair_index),"timestamp":ts(k),"status":str(r.qc_status),"variance":v if np.isfinite(v) else None,"preliminary_active_fraction":fraction,"preliminary_p04_count":int(pre_maps[4].sum()),"p16_count":int(pre_maps[16].sum()),"raw_active_patches":int((arrays["raw"][k]>0).sum())})
-    fig.subplots_adjust(wspace=.09,hspace=.18,bottom=.15,top=.94)
-    fig.text(.5,.025,"Red boxes: replayed activation; RD: -600 to +600 DN/s",ha="center",fontsize=8)
+        axes[0,j].set_xlabel(ts(k),fontsize=8)
+        panel(axes[1,j],k,Lq,"Preliminary P04",[(pre_maps[4],"red",1)])
+        axes[1,j].set_xlabel("g = %.1f%% %s 70%%"%(100*fraction,">=" if j==1 else "<"),fontsize=8)
+        z,_,_,_=_smooth_and_z(np.asarray(arrays["rd"][k],dtype=np.float64),np.asarray(arrays["valid"][k],dtype=bool),denoiser="gaussian")
+        score,eligible=_scores(z,np.asarray(arrays["valid"][k],dtype=bool),16,score_mode="abs")
+        metrics,accepted,active,_,clipped=spatial_metrics(score,eligible,float(summary.iloc[k].T24_p16),tile_size=4)
+        np.testing.assert_allclose(metrics["p16_normalized_weighted_tile_variance"],v,rtol=1e-9,atol=1e-12)
+        tiles=np.full((4,4),np.nan)
+        for y in range(4):
+            for x in range(4):
+                region=np.s_[4*y:4*y+4,4*x:4*x+4]
+                valid_tile=accepted[region]
+                if valid_tile.sum()>=4: tiles[y,x]=clipped[region][valid_tile].mean()
+        finite=tiles[np.isfinite(tiles)]
+        np.testing.assert_allclose(np.var(finite)/np.mean(finite)**2,v,rtol=1e-9,atol=1e-12)
+        tile_maps.append(tiles)
+        qa.append({"pair":int(r.pair_index),"timestamp":ts(k),"status":str(r.qc_status),"variance":v,"preliminary_active_fraction":fraction,"preliminary_p04_count":int(pre_maps[4].sum()),"p16_count":int(active.sum()),"tile_means":[[float(t) if np.isfinite(t) else None for t in row] for row in tiles],"raw_active_patches":int((arrays["raw"][k]>0).sum())})
+    # Relative tile means retain exactly the spatial QC statistic (variance
+    # of mean-normalized tiles); compare the two evaluated cases on one scale.
+    relative=[t/np.nanmean(t) for t in tile_maps]
+    vmax=max(np.nanmax(relative[0]),np.nanmax(relative[2]))
+    cm=plt.get_cmap("YlOrBr").copy();cm.set_bad("#cccccc")
+    for j in (0,2):
+        ax=axes[2,j]
+        im=ax.imshow(relative[j],origin="lower",extent=(0,256,0,256),cmap=cm,vmin=0,vmax=vmax,interpolation="nearest")
+        ax.set_title("Relative tile weight")
+        ax.set(xticks=[],yticks=[],aspect="equal")
+        for edge in range(0,257,64):
+            ax.axhline(edge,color="white",lw=.7);ax.axvline(edge,color="white",lw=.7)
+        ax.set(xlim=(0,256),ylim=(0,256))
+        for y in range(4):
+            for x in range(4):
+                v=relative[j][y,x]
+                if np.isfinite(v):
+                    ax.text(32+64*x,32+64*y,f"{v:.1f}",ha="center",va="center",fontsize=8,color="white" if v>vmax*.65 else "black")
+        ax.set_xlabel("Q = %.3f %s 1.5"%(qa[j]["variance"],">=" if j==0 else "<"),fontsize=8)
+    axes[2,1].axis("off")
+    axes[2,1].text(.5,.55,"Spatial QC not applied\n(already rejected)",ha="center",va="center",transform=axes[2,1].transAxes,fontsize=9)
+    cax=fig.add_axes([.37,.065,.26,.016])
+    fig.colorbar(im,cax=cax,orientation="horizontal",label="Tile excess / frame mean")
+    fig.subplots_adjust(wspace=.08,hspace=.30,bottom=.14,top=.95)
+    fig.text(.5,.01,"Red boxes: preliminary activation | RD: -600 to +600 DN/s | Gray tiles: ineligible",ha="center",fontsize=8)
     save(fig,"observed_frame_qc")
     audit["qc_examples"]=qa
     audit["qc_rd_limit"]=Lq
+    audit["qc_selection"]="Valid representative pair 459; rejected examples retained from v2. Tile means verified against archived Q."
     # Require actual direct-overlap partition decisions and final assigned patches.
     scores=pd.read_csv(paths["scores"])
     selected=scores.loc[(scores.direct_overlap_patches>0)&scores.final_ownership_outcome.eq("PARTITIONED")]
@@ -233,14 +271,30 @@ def main():
     Lt=limit([k-1,k])
     fig,axes=plt.subplots(1,3,figsize=(7.4,3.0))
     cols=[track_color(t) for t in tids]
-    panel(axes[0],k-1,Lt,"(a) Previous tracks",[(prev==t,c,.8) for t,c in zip(tids,cols)],tracks=True)
+    panel(axes[0],k-1,Lt,"(a) Previous tracks",[(prev==t,c,.8) for t,c in zip(tids,cols)],tracks=False)
     panel(axes[1],k,Lt,"(b) Shared component",[(comp,"red",.7)])
-    panel(axes[2],k,Lt,"(c) Final patch assignment",[(comp&(cur==t),c,.85) for t,c in zip(tids,cols)],tracks=True)
-    for ax,j in zip(axes,[k-1,k,k]): ax.set_xlabel(ts(j),fontsize=8)
+    panel(axes[2],k,Lt,"(c) Final patch assignment",[(comp&(cur==t),c,.85) for t,c in zip(tids,cols)],tracks=False)
+    yy,xx=np.nonzero(comp|np.isin(prev,tids))
+    # Common square crop includes all prior and shared patches plus margin.
+    side=min(256,max((xx.max()-xx.min()+1)*4,(yy.max()-yy.min()+1)*4)+32)
+    x0=float(np.clip((xx.min()+xx.max()+1)*2-side/2,0,256-side))
+    y0=float(np.clip((yy.min()+yy.max()+1)*2-side/2,0,256-side))
+    for ax,j in zip(axes,[k-1,k,k]):
+        ax.set(xlim=(x0,x0+side),ylim=(y0,y0+side))
+        ax.set_xlabel(ts(j),fontsize=8)
+    for ax,owner,region in [(axes[0],prev,np.ones_like(comp,bool)),(axes[2],cur,comp)]:
+        for ordinal,(tid,color) in enumerate(zip(tids,cols)):
+            yy,xx=np.nonzero((owner==tid)&region)
+            ax.annotate(f"T{tid}",xy=((xx.mean()+.5)*4,(yy.mean()+.5)*4),
+                        xycoords="data",xytext=(.05 if ordinal==0 else .95,.96),
+                        textcoords="axes fraction",ha="left" if ordinal==0 else "right",va="top",
+                        fontsize=8,weight="bold",color=color,
+                        bbox=dict(facecolor="white",edgecolor=color,boxstyle="round,pad=.15"),
+                        arrowprops=dict(arrowstyle="-",color=color,lw=.9),zorder=12)
     fig.legend(handles=[Patch(facecolor=c,label="Track %d"%t) for t,c in zip(tids,cols)],loc="lower center",ncol=2,frameon=False,bbox_to_anchor=(.5,.015))
     fig.subplots_adjust(top=.87,bottom=.23,wspace=.08)
     save(fig,"observed_patch_assignment")
-    audit["assignment"]={"previous_pair":int(m.iloc[k-1].pair_index),"pair":pair,"timestamp":ts(k),"component_id":cid,"tracks":tids,"component_patches":int(comp.sum()),"assigned_patches":[int(np.sum(comp&(cur==t))) for t in tids],"rd_limit":Lt,"eligible_examples":len(candidates)}
+    audit["assignment"]={"previous_pair":int(m.iloc[k-1].pair_index),"pair":pair,"timestamp":ts(k),"component_id":cid,"tracks":tids,"component_patches":int(comp.sum()),"assigned_patches":[int(np.sum(comp&(cur==t))) for t in tids],"rd_limit":Lt,"eligible_examples":len(candidates),"crop_xy_side":[x0,y0,float(side)]}
     sources={}
     for name,path in paths.items():
         with path.open("rb") as f: sources[name]={"path":str(path.resolve()),"sha256":hashlib.file_digest(f,"sha256").hexdigest()}
