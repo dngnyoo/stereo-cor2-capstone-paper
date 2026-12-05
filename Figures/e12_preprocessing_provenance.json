@@ -1,0 +1,35 @@
+{
+  "revision": "a705fb81c9d9fc73cd912a41e2986162417bdfa1",
+  "run": "/home/dyoo12/stereo_cor2_e12/runs/e12_2010_identity_002",
+  "row": {
+    "pair_index": "14331",
+    "date_str": "20101212",
+    "rd_pair_id": "20101231_14331",
+    "start_time": "2010-12-12T22:24:24.010000",
+    "end_time": "2010-12-12T22:54:24.006000",
+    "delta_t_min": "29.999933333333335",
+    "start_file": "/data/STEREO_COR/STEREO-A/beacon/20101212/20101212_222424_d7c2A.fts",
+    "end_file": "/data/STEREO_COR/STEREO-A/beacon/20101212/20101212_225424_d7c2A.fts",
+    "unit": "DN/s"
+  },
+  "array_index": 14330,
+  "mask": "/home/dyoo12/stereo_cor2_e12/Calibration/cor2A_mask.fts",
+  "mask_sha256": "7cde9474fa9d1fe93d9a6ff08464598d5d2250b423b00be449ca24b2ec7ca606",
+  "max_absolute_rd_error": 0.0,
+  "validity_exact": true,
+  "rd_allclose": true,
+  "raw_shape": [
+    256,
+    256
+  ],
+  "trimmed_shape": [
+    256,
+    256
+  ],
+  "reduced_shape": [
+    256,
+    256
+  ],
+  "selection": "highest P99 absolute RD on date",
+  "display": "Independent 2nd-98th percentile intensity stretches in preprocessing; shared stretch in aligned pair; symmetric P99 absolute RD limits."
+}
