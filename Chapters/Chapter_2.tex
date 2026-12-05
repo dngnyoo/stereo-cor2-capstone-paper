@@ -21,9 +21,13 @@ Kirnosov et al. & COR2 image segmentation & Regions, fronts\\
 Beacon2Science & Learned HI enhancement & Enhanced imagery\\
 STRUDL & Learned HI front segmentation & Front masks, tracks\\
 Mask R-CNN & Synthetic training & Instance masks\\
-Proposed & Hierarchical patches, temporal ownership & Event-associated masks\\ \hline
+Ours & Hierarchical patches, temporal ownership & Event-associated masks\\ \hline
 \end{tabular}}
 \end{table}
 
 \section{Reference Catalogs and Research Gap}
-MVCC links dual-viewpoint COR2 records and supplies CORSET morphology for a subset \citep{vourlidas2017}. The G\"ottingen selected-event collection complements automated catalogs through observations associated with detailed modeling \citep{bosman2012}. Differences in coverage, event selection, and geometry require explicit matching policies. The present contribution is the integration of localized multiscale detection, temporal ownership, and pixel refinement with continuous, coverage-aware comparison, rather than the introduction of detection or segmentation alone.
+MVCC links dual-viewpoint COR2 records and supplies CORSET morphology for a subset \citep{vourlidas2017}. The G\"ottingen selected-event collection complements automated catalogs through observations associated with detailed modeling \citep{bosman2012}. Differences in coverage, event selection, and geometry require explicit matching policies. These catalogs provide complementary descriptions of CMEs, but their reported events and geometric parameters are not interchangeable with manually verified pixel masks.
+
+Three practical challenges motivate the present work. First, weak and fragmented signatures in low-resolution images require a detector that can respond to localized evidence while limiting widespread image artifacts. Second, spatial segmentation alone does not establish which structures observed at different times belong to the same candidate event. Third, a long-term evaluation must account for changes in observation coverage and the availability of reference measurements. A comparison with any single catalog would leave the extent of disagreement among the reference methods unexamined.
+
+Our framework addresses these challenges by combining hierarchical patch detection and adaptive thresholds with frame quality control, temporal assignment of patch ownership, and pixel refinement. The resulting masks preserve candidate identities across observations without requiring annotated training masks. We apply the framework over the available COR2-A observations from 2007 through November 2026 and compare its event and geometric measurements with multiple external catalogs. Inter-catalog agreement provides context for interpreting these comparisons. We also evaluate patch recovery separately to determine whether additional spatial support leads to better agreement. The contribution is the integration and long-term evaluation of these capabilities, rather than the introduction of CME detection or segmentation alone.
