@@ -33,33 +33,48 @@ The phase describes the position of an observation time within a repeating 30-mi
 The selected images are sorted by their observation times. Two consecutive images form a pair only if their separation is within two seconds of 30 minutes. Duplicate timestamps are not permitted, and gaps are not bridged. Pairs may cross midnight when the time interval satisfies this rule. The phase selection uses observations from the entire day and is therefore retrospective, even though the subsequent detection threshold uses only preceding observations.
 
 \section{Detector Corrections and Resolution}
-The earlier benchmark experiments used the original No-MSB preprocessing implementation. For the full-period experiment, we implemented partial detector corrections based on the SolarSoft SECCHI IDL routines \texttt{scc\_img\_trim.pro} (v2.4), \texttt{scc\_sebip.pro} (v1.16), \texttt{get\_biasmean.pro} (v1.8), and \texttt{get\_exptime.pro} (v1.3). These corrections are not a complete implementation of SECCHI\_PREP.
+The preprocessing steps are summarized in Table~\ref{tab:preprocessing-steps}. The earlier benchmark experiments used the original No-MSB implementation; the full-period experiment uses partial corrections derived from SolarSoft SECCHI IDL routines. The latter reverses supported onboard processing before exposure normalization and is not a complete implementation of SECCHI\_PREP.
 
-First, trimming removes pixels outside the usable detector region using the FITS header bounds \texttt{DSTART1}, \texttt{DSTOP1}, \texttt{DSTART2}, and \texttt{DSTOP2}. The image geometry is adjusted to account for the crop. Next, the Science Electronics Box image-processing (SEBIP) correction reverses supported onboard intensity transformations using the processing history in \texttt{IP\_00\_19} and associated header flags. This can involve multiplicative factors and nonlinear inversion. The detector bias, an electronic offset in the measured counts, is estimated from \texttt{BIASMEAN} and adjusted according to the recorded processing operations and binning.
+\begin{table}[htbp]
+\centering
+\caption{Preprocessing operations in the full-period experiment.}
+\label{tab:preprocessing-steps}
+\begin{tabular}{p{.28\textwidth}p{.63\textwidth}}
+\hline
+\textbf{Operation} & \textbf{Purpose}\\ \hline
+Detector trimming & Remove margins outside the usable detector region.\\
+SEBIP correction & Reverse supported onboard intensity transformations.\\
+Bias subtraction & Remove the electronic detector offset.\\
+Exposure normalization & Divide by exposure duration to obtain DN/s.\\
+Resolution reduction & Convert images to a common $256\times256$ grid.\\
+North-up alignment & Align images in a common coordinate system.\\
+Validity masking & Exclude unsupported and occulted pixels.\\
+Running difference & Highlight intensity changes between observations.\\ \hline
+\end{tabular}
+\end{table}
 
-For the full-period calibration, the corrected image is
-\[
-I_i(x)=\frac{S_i(D_i(x))-b_i}{e_i},
-\]
-where $D_i$ is the trimmed detector image, $S_i$ is the SEBIP correction, $b_i$ is the corrected bias in digital numbers (DN), and $e_i$ is the exposure duration in seconds from \texttt{EXPTIME}. The onboard correction is applied before exposure normalization so that nonlinear transformations operate on the original detector counts. Dividing by exposure duration expresses intensity in DN/s. No conversion to mean solar brightness (MSB) or separate background subtraction is performed.
+Trimming uses the detector bounds in the FITS header (\texttt{DSTART1}, \texttt{DSTOP1}, \texttt{DSTART2}, and \texttt{DSTOP2}). The onboard correction uses \texttt{IP\_00\_19} and associated processing flags. After correcting the original detector counts, we subtract the bias derived from \texttt{BIASMEAN} and divide by the exposure duration in \texttt{EXPTIME}. The result is expressed in digital numbers per second (DN/s), without conversion to mean solar brightness or additional background subtraction.
 
-After these corrections, images are reduced to a common $256\times256$ resolution. Native $256\times256$ images are retained; calibrated $512\times512$ and $2048\times2048$ images are reduced by summing nonoverlapping $2\times2$ and $8\times8$ blocks, respectively. Summation retains the total corrected counts per second represented by each block. The associated world coordinate system (WCS) is updated to preserve the location of the block centers and their angular scale. A reduced pixel is valid only when all contributing native pixels are valid and finite.
+Images are then standardized to $256\times256$ pixels. Native $256\times256$ images are retained, while calibrated $512\times512$ and $2048\times2048$ images are reduced by summing nonoverlapping $2\times2$ and $8\times8$ blocks, respectively. The coordinate metadata is updated to preserve the block centers and angular scale. Reduced pixels require all contributing native pixels to be valid and finite. In 2014, 47 selected $1024\times1024$ observations exhibited inconsistent intensity scaling. We excluded these images and their 48 associated pairs without bridging the resulting gaps.
 
-An audit of the nonstandard products identified 47 selected observations with $1024\times1024$ resolution in 2014 for which intensity scaling was inconsistent. These observations and their 48 associated running-difference pairs were excluded. No replacement pair was constructed across an excluded observation.
+The implementation follows the relevant operations in \texttt{scc\_img\_trim.pro} (v2.4), \texttt{scc\_sebip.pro} (v1.16), \texttt{get\_biasmean.pro} (v1.8), and \texttt{get\_exptime.pro} (v1.3). The full-period implementation is preserved in the pipeline repository at revision \texttt{a705fb8}.
 
 \section{Image Alignment and Validity Masks}
-A common north-up WCS aligns the images so that apparent changes are measured on the same spatial grid rather than at the original detector coordinates. The target grid uses the median solar-origin pixel coordinates, converted to FITS one-based indexing, and the median absolute source pixel scales. The world origin is set to zero and the rotation matrix to the identity. Intensities are reprojected by bilinear interpolation, retaining the relevant observation-specific coordinate metadata.
+The corrected images are reprojected onto a common north-up grid using their world coordinate system (WCS) metadata. The target grid is defined by median solar-origin pixel coordinates and median absolute source scales, with zero world origin and identity rotation. Bilinear interpolation is used for intensity images.
 
-The official COR2-A instrument mask identifies detector regions suitable for analysis. For a $256\times256$ image, the original $2048\times2048$ mask is reduced by averaging $8\times8$ blocks, with a block considered valid when its mean is at least 0.95. In higher-resolution images, the corresponding native-resolution mask is used before reduction. The central eight-connected invalid region in the reduced instrument mask identifies the occulter, which blocks direct sunlight. Unlike intensity images, binary masks are reprojected using nearest-neighbor interpolation.
+The official COR2-A instrument mask identifies usable detector regions. At $256\times256$ resolution, an original $8\times8$ mask block is considered valid when its mean is at least 0.95. Higher-resolution images use the corresponding native-resolution mask before reduction. The central eight-connected invalid region identifies the occulter that blocks direct sunlight. Masks are aligned using nearest-neighbor interpolation.
 
-Let $J_i$ denote the aligned intensity image and $V_i$ its binary validity mask. A pixel in $V_i$ is one only if the reprojection is supported, its intensity is finite, it belongs to the valid instrument region, and it lies outside the projected occulter. Otherwise, it is zero. The mask therefore prevents unsupported or obstructed pixels from being interpreted as physical intensity changes.
+Each aligned image has a binary validity mask marking finite, supported pixels inside the usable detector region and outside the occulter. This prevents missing or obstructed measurements from contributing to running differences.
 
 \section{Running Differences}
-For an accepted pair of images, the earlier image is subtracted from the later image at locations valid in both observations. Let $k$ index the pair and $i-1$ and $i$ denote the earlier and later images. The common validity mask $W_k$ and running difference $R_k$ are
+For each accepted 30-minute pair, the earlier aligned image is subtracted from the later image only where both validity masks permit the calculation:
 \[
-W_k=V_i\land V_{i-1},\qquad R_k(x)=
-\begin{cases}J_i(x)-J_{i-1}(x),&W_k(x)=1,\\0,&\text{otherwise}.\end{cases}
+R_k(x)=J_i(x)-J_{i-1}(x).
 \]
-The intersection of the validity masks excludes pixels obscured by either occulter, even if their projected locations differ slightly. A zero outside the common valid region represents missing support, not a measured zero intensity difference. Pairs with an empty valid domain are rejected.
+Here, $J_i$ and $J_{i-1}$ are the current and previous aligned images, and $k$ identifies their pair. Pixels invalid in either image are stored as zero and excluded using the common validity mask. Pairs with no common valid pixels are rejected.
 
-No additional division by the elapsed time is performed, so the running differences retain units of DN/s. Positive differences indicate local brightening and negative differences indicate dimming. A moving bright CME structure can produce a positive advancing front and a negative trailing region, although artifacts and evolving streamers can also generate such changes. The signed running differences, pair validity masks, target WCS, and source and pair manifests are retained for detection and subsequent evaluation.
+The difference retains units of DN/s without further time normalization. Moving bright structures can produce positive advancing fronts and negative trailing regions, although evolving streamers and artifacts can produce similar changes. The signed differences, validity masks, target WCS, and observation manifests are retained for downstream analysis.
+
+% Publication figure pending generation from an actual E12 observation pair.
+% Intended panels: original, trimmed, corrected, reduced, north-up, validity,
+% previous/current aligned images, common validity and signed difference.
