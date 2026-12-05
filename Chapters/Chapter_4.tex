@@ -22,9 +22,7 @@ Patches require at least 50 percent valid pixels and a finite activity score.
 
 \section{Adaptive Patch Detection}
 
-\textbf{Normalized smoothing.}
-
-Let $G_{\sigma}$ denote the discrete Gaussian smoothing operator with $\sigma=1$ pixel and zero boundary extension. The normalized convolution used by the detector is
+\noindent\textbf{Normalized smoothing.}\enspace Let $G_{\sigma}$ denote the discrete Gaussian smoothing operator with $\sigma=1$ pixel and zero boundary extension. The normalized convolution used by the detector is
 \begin{equation}
 L_k(\mathbf{x})=
 \frac{[G_{\sigma}*(W_kR_k)](\mathbf{x})}
@@ -34,9 +32,7 @@ evaluated on valid pixels with a positive denominator. This prevents zero-filled
 
 The smoothed image is standardized using its valid-pixel mean and population standard deviation: $Z_k=(L_k-\mu_k)/\sigma_k$. Frames with insufficient data or nonpositive standard deviation are unavailable.
 
-\textbf{Adaptive threshold.}
-
-For each eligible patch, the activity score is the 95th percentile of the absolute standardized values over its valid pixels:
+\noindent\textbf{Adaptive threshold.}\enspace For each eligible patch, the activity score is the 95th percentile of the absolute standardized values over its valid pixels:
 \begin{equation}
 q_{k,s}(P)=Q_{0.95}\left(\{|Z_k(\mathbf{x})|:
 \mathbf{x}\in P,\ W_k(\mathbf{x})=1\}\right).
@@ -73,9 +69,7 @@ Figure~\ref{fig:observed-patch-detection} illustrates coarse-to-fine detection a
 
 \noindent\textbf{Global activation.}\enspace Before applying the P04 background floor, the detector measures $g_k$, the fraction of eligible P04 patches activated by the preliminary hierarchy. If $g_k\ge0.70$, the observation is rejected as global activation. This prevents the background floor from concealing a widespread response.
 
-\textbf{Spatial QC.}
-
-Spatial QC measures how concentrated the coarse-scale response is. For each eligible P16 patch, the excess weight is its score above the threshold, or zero if below it: $e_k(P)=\max(q_{k,16}(P)-T_{k,16},0)$.
+\noindent\textbf{Spatial QC.}\enspace Spatial QC measures how concentrated the coarse-scale response is. For each eligible P16 patch, the excess weight is its score above the threshold, or zero if below it: $e_k(P)=\max(q_{k,16}(P)-T_{k,16},0)$.
 
 The positive excess weights are clipped at their 95th percentile (zero when no positive excess exists). The $16\times16$ P16 grid is partitioned into non-overlapping $4\times4$ tiles. For each tile $j$ with at least four eligible P16 patches, let $u_j$ be the mean clipped excess over eligible patches, including zero excesses. The normalized weighted tile variance is
 \begin{equation}
@@ -99,15 +93,11 @@ Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The accepte
 \newpage
 \section{Patch Tracking}
 
-\textbf{Candidate selection.}
-
-Patch tracking links eight-connected P04 components across observations. A component is described by its minimum and maximum patch-center radii, circular mean position angle (CPA), and smallest enclosing angular span. Let $U$ be the previous observed track mask and $V$ the current component. Angular differences use the shortest signed circular difference $\delta(a,b)$.
+\noindent\textbf{Candidate selection.}\enspace Patch tracking links eight-connected P04 components across observations. A component is described by its minimum and maximum patch-center radii, circular mean position angle (CPA), and smallest enclosing angular span. Let $U$ be the previous observed track mask and $V$ the current component. Angular differences use the shortest signed circular difference $\delta(a,b)$.
 
 A candidate must overlap $U$, touch its eight-neighbor dilation, or satisfy all three geometry checks: its CPA lies within the track's angular ROI plus $5^\circ$; its minimum radius is no more than 30 pixels beyond the previous front; and its maximum radius is no more than 8 pixels inside the previous minimum radius.
 
-\textbf{Tracking score.}
-
-The candidate score combines spatial continuity $C$, angular consistency $A$, kinematic consistency $K$, and detection confidence $D$:
+\noindent\textbf{Tracking score.}\enspace The candidate score combines spatial continuity $C$, angular consistency $A$, kinematic consistency $K$, and detection confidence $D$:
 \begin{equation}
 S=(CAKD)^{1/4}.
 \label{eq:nr-score}
@@ -137,9 +127,7 @@ K=\max\left(\epsilon,\exp\left[-\frac{(r_{\rm obs}-\hat r)^2}{2\sigma_r^2}\right
 \]
 The radial tolerance increases with the predicted radius and is relaxed when velocity history is unavailable to avoid unduly penalizing newly initialized tracks. The tolerance parameters are heuristic design settings rather than statistically estimated uncertainties. A positive floor $\epsilon=10^{-4}$ is applied to angular and kinematic scores and the non-contact spatial score to prevent a single zero-valued term from collapsing the geometric mean. The exact floor and tolerance values are fixed implementation choices, not calibrated probabilities or empirically established optimal values. The tracker uses an order statistic (index 14 of 16 absolute standardized pixel entries) rather than the detector's interpolated valid-only percentile; missing confidence defaults to 0.5. Exact score definitions are preserved in the accompanying reproducibility notes.
 
-\textbf{Patch assignment.}
-
-When multiple tracks claim one component, direct temporal overlap takes priority over non-overlapping claims. If exactly one claimant has direct overlap, it wins. If none has direct overlap, the highest normalized score wins, with smaller track ID resolving ties. If multiple claimants directly overlap, the component is partitioned patch by patch.
+\noindent\textbf{Patch assignment.}\enspace When multiple tracks claim one component, direct temporal overlap takes priority over non-overlapping claims. If exactly one claimant has direct overlap, it wins. If none has direct overlap, the highest normalized score wins, with smaller track ID resolving ties. If multiple claimants directly overlap, the component is partitioned patch by patch.
 
 For patch position angle $\theta_p$, track $i$ with previous angular span $w_i$ (bounded below by the configured minimum width), and component score $S_i$, the partition cost is
 \begin{equation}
@@ -180,17 +168,13 @@ The distinction between the eight-patch pre-tracking component filter and the te
 
 Two configurations share the same detection, tracking, and filtering stages. The full pipeline uses patch recovery to expand the observed support of admitted tracks using local evidence. The ablation without recovery retains the admitted patch masks unchanged. Recovery does not initiate new tracks or generate predicted-only observations.
 
-\textbf{Local evidence and search region.}
-
-For an observed admitted track, its original owned P04 patches are immutable seeds. The angular search sector is the smallest enclosing PA arc of the preceding finalized recovered support, expanded by $5^\circ$ at each end. At the first observation the current observed PA bounds initialize the sector. The radial search interval extends from 16.326 pixels to the predicted front plus 13.35 pixels. With two preceding observed fronts, prediction extrapolates the last displacement at nonnegative velocity; with one preceding observation it uses that front, and otherwise it uses the current tracked front. The implementation uses pair-index differences at nominal half-hour cadence rather than actual elapsed timestamps for this recovery prediction.
+\noindent\textbf{Local evidence and search region.}\enspace For an observed admitted track, its original owned P04 patches are immutable seeds. The angular search sector is the smallest enclosing PA arc of the preceding finalized recovered support, expanded by $5^\circ$ at each end. At the first observation the current observed PA bounds initialize the sector. The radial search interval extends from 16.326 pixels to the predicted front plus 13.35 pixels. With two preceding observed fronts, prediction extrapolates the last displacement at nonnegative velocity; with one preceding observation it uses that front, and otherwise it uses the current tracked front. The implementation uses pair-index differences at nominal half-hour cadence rather than actual elapsed timestamps for this recovery prediction.
 
 Within the angular sector, the cached smoothed intensities are standardized using their median and $1.4826$ times the median absolute deviation. When the deviation is zero, the sample standard deviation is used instead; a scale floor of $10^{-4}$ is imposed. With fewer than two finite samples the location and scale default to zero and one. Local standardized values outside the sector are zero.
 
 A candidate P04 patch must lie within the search region by its center, have at least half of its pixels valid, exceed the original causal P04 threshold $T_{k,4}$ in its valid-pixel absolute local 95th percentile, and have a strictly positive mean cached global standardized value across its pixel block. The recovery score uses the causal threshold rather than the final outer-annulus floor. Any patch originally owned by another track, including a non-admitted track, is excluded. Eight-connected propagation from the original seeds through the eligible candidate mask produces a provisional proposal.
 
-\textbf{Joint ownership allocation.}
-
-All admitted observed tracks propose their expansions before any contested patch is assigned. A patch with only one claimant is assigned to that claimant. For an unowned patch with multiple claimants, the selected track minimizes the circular distance from its patch PA to the preceding tracked CPA divided by the preceding observed angular span, with a minimum span of $8^\circ$. The current tracked CPA and minimum span are used when prior observations are unavailable. Ties favor the smaller track ID. This recovery allocation does not use the component tracking score in Eq.~\ref{eq:voronoi}.
+\noindent\textbf{Joint ownership allocation.}\enspace All admitted observed tracks propose their expansions before any contested patch is assigned. A patch with only one claimant is assigned to that claimant. For an unowned patch with multiple claimants, the selected track minimizes the circular distance from its patch PA to the preceding tracked CPA divided by the preceding observed angular span, with a minimum span of $8^\circ$. The current tracked CPA and minimum span are used when prior observations are unavailable. Ties favor the smaller track ID. This recovery allocation does not use the component tracking score in Eq.~\ref{eq:voronoi}.
 
 After allocation, eight-connected propagation from each track's original seeds removes any newly disconnected fragments without reassignment. The smallest enclosing PA arc of the finalized valid pixel support updates the angular history. Thus the recovered masks preserve original admitted ownership and have no inter-track overlap. The global recovered support $E_k$ is the union of these finalized family masks $E_{f,k}$. In the configuration without recovery $E_{f,k}=U_{f,k}$ instead.
 
