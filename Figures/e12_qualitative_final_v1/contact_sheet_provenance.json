@@ -1,0 +1,254 @@
+[
+  {
+    "category": "C_reference_only",
+    "case": "64856",
+    "stamp": "2011-03-14 05:24:24.005000+00:00",
+    "global_pair_index": 64856,
+    "source_pair_index": 2405,
+    "f_idx": 2404,
+    "rd_limit": 142.02117919921875,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "ALIGNED",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "C_reference_only",
+    "case": "64856",
+    "stamp": "2011-03-14 07:24:24.005000+00:00",
+    "global_pair_index": 64860,
+    "source_pair_index": 2409,
+    "f_idx": 2408,
+    "rd_limit": 142.02117919921875,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "ALIGNED",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "C_reference_only",
+    "case": "64856",
+    "stamp": "2011-03-14 12:24:24.005000+00:00",
+    "global_pair_index": 64870,
+    "source_pair_index": 2419,
+    "f_idx": 2418,
+    "rd_limit": 142.02117919921875,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "ASSUMED_REPORT_ABSENT",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2012:2983",
+    "stamp": "2012-09-17 02:54:24.005000+00:00",
+    "global_pair_index": 88296,
+    "source_pair_index": 11282,
+    "f_idx": 11281,
+    "rd_limit": 238.45849609375,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "ALIGNED",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2012:2983",
+    "stamp": "2012-09-17 05:24:24.004000+00:00",
+    "global_pair_index": 88301,
+    "source_pair_index": 11287,
+    "f_idx": 11286,
+    "rd_limit": 238.45849609375,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "ALIGNED",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2012:2983",
+    "stamp": "2012-09-17 07:24:24.005000+00:00",
+    "global_pair_index": 88305,
+    "source_pair_index": 11291,
+    "f_idx": 11290,
+    "rd_limit": 238.45849609375,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "ALIGNED",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2013:4222",
+    "stamp": "2013-12-05 21:54:24.004000+00:00",
+    "global_pair_index": 105483,
+    "source_pair_index": 13057,
+    "f_idx": 13056,
+    "rd_limit": 448.0680847167969,
+    "reference_policies": {
+      "SEEDS": "ASSUMED_REPORT_ABSENT",
+      "MVCC": "ASSUMED_REPORT_ABSENT",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2013:4222",
+    "stamp": "2013-12-05 22:24:24.004000+00:00",
+    "global_pair_index": 105484,
+    "source_pair_index": 13058,
+    "f_idx": 13057,
+    "rd_limit": 448.0680847167969,
+    "reference_policies": {
+      "SEEDS": "ASSUMED_REPORT_ABSENT",
+      "MVCC": "ASSUMED_REPORT_ABSENT",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2013:4222",
+    "stamp": "2013-12-05 23:54:24.004000+00:00",
+    "global_pair_index": 105487,
+    "source_pair_index": 13061,
+    "f_idx": 13060,
+    "rd_limit": 448.0680847167969,
+    "reference_policies": {
+      "SEEDS": "ASSUMED_REPORT_ABSENT",
+      "MVCC": "ASSUMED_REPORT_ABSENT",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "E_long_track_diagnostic",
+    "case": "2022:3800",
+    "stamp": "2022-10-04 07:53:54.014000+00:00",
+    "global_pair_index": 230094,
+    "source_pair_index": 12649,
+    "f_idx": 12648,
+    "rd_limit": 150.18202209472656,
+    "reference_policies": {
+      "SEEDS": "ASSUMED_REPORT_ABSENT",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "E_long_track_diagnostic",
+    "case": "2022:3800",
+    "stamp": "2022-10-06 04:53:54.005000+00:00",
+    "global_pair_index": 230184,
+    "source_pair_index": 12739,
+    "f_idx": 12738,
+    "rd_limit": 150.18202209472656,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "E_long_track_diagnostic",
+    "case": "2022:3800",
+    "stamp": "2022-10-10 02:53:54.019000+00:00",
+    "global_pair_index": 230372,
+    "source_pair_index": 12927,
+    "f_idx": 12926,
+    "rd_limit": 150.18202209472656,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "A_matched_both",
+    "case": "2023:880",
+    "stamp": "2023-03-07 21:23:54.005000+00:00",
+    "global_pair_index": 237174,
+    "source_pair_index": 3215,
+    "f_idx": 3214,
+    "rd_limit": 241.91180419921875,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "A_matched_both",
+    "case": "2023:880",
+    "stamp": "2023-03-07 23:53:54.004000+00:00",
+    "global_pair_index": 237179,
+    "source_pair_index": 3220,
+    "f_idx": 3219,
+    "rd_limit": 241.91180419921875,
+    "reference_policies": {
+      "SEEDS": "ASSUMED_REPORT_ABSENT",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "A_matched_both",
+    "case": "2023:880",
+    "stamp": "2023-03-08 02:23:54.005000+00:00",
+    "global_pair_index": 237184,
+    "source_pair_index": 3225,
+    "f_idx": 3224,
+    "rd_limit": 241.91180419921875,
+    "reference_policies": {
+      "SEEDS": "ASSUMED_REPORT_ABSENT",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2024:1543",
+    "stamp": "2024-04-26 20:53:54.005000+00:00",
+    "global_pair_index": 255566,
+    "source_pair_index": 5249,
+    "f_idx": 5248,
+    "rd_limit": 547.703125,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2024:1543",
+    "stamp": "2024-04-26 22:23:54.006000+00:00",
+    "global_pair_index": 255569,
+    "source_pair_index": 5252,
+    "f_idx": 5251,
+    "rd_limit": 547.703125,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2024:1543",
+    "stamp": "2024-04-27 00:23:54.006000+00:00",
+    "global_pair_index": 255573,
+    "source_pair_index": 5256,
+    "f_idx": 5255,
+    "rd_limit": 547.703125,
+    "reference_policies": {
+      "SEEDS": "ALIGNED",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  }
+]
