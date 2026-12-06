@@ -41,6 +41,13 @@ s["pixel_ratio"]=s.pixels_r1/s.pixels_id
 s["width_gain"]=s.angular_width_deg_r1-s.angular_width_deg_id
 s["front_gain"]=s.max_front_rsun_r1-s.max_front_rsun_id
 s["start"]=times(s.first_observed_time)
+s["duration_hours"]=(times(s.last_observed_time)-s.start).dt.total_seconds()/3600
+# Actual observed front progression, not extrapolated speed alone.
+f["stamp"]=times(f.timestamp)
+f=f.sort_values("stamp")
+progress=f.groupby(key).front_rsun.agg(["first","last","min","max"])
+s=s.merge(progress.rename(columns={"first":"first_front","last":"last_front","min":"min_front","max":"max_front"}),on=key,validate="one_to_one")
+s["net_front_gain"]=s.last_front-s.first_front
 # Use interior events with sufficient support; selection does not assert truth.
 base=s[s.identity_eligible_CACTus.eq(True)&s.identity_eligible_SEEDS.eq(True)&
        s.frames_id.ge(4)&~s.boundary_merged.astype(str).str.lower().eq("true")&
@@ -53,9 +60,12 @@ both=base[base.identity_match_CACTus.notna()&base.identity_match_SEEDS.notna()]
 none=base[(base.eligible_counterparts_id_CACTus==0)&(base.eligible_counterparts_id_SEEDS==0)&
           (base.eligible_counterparts_r1_CACTus==0)&(base.eligible_counterparts_r1_SEEDS==0)]
 exp=base[base.width_gain.gt(15)&base.front_gain.gt(.5)]
-short=pd.concat([diverse(both,"A_matched_both","frames_id"),
-                 diverse(none,"B_no_eligible_counterpart","frames_id"),
-                 diverse(exp,"D_expansion","pixel_ratio")],ignore_index=True)
+compact=base.duration_hours.between(1.5,12)&base.frames_id.between(4,24)&base.net_front_gain.ge(2)
+compact_ids=set(base.loc[compact,key])
+short=pd.concat([diverse(both[both[key].isin(compact_ids)],"A_matched_both","net_front_gain"),
+                 diverse(none[none[key].isin(compact_ids)],"B_no_eligible_counterpart","net_front_gain"),
+                 diverse(exp[exp[key].isin(compact_ids)],"D_expansion","pixel_ratio"),
+                 diverse(none[none.duration_hours.gt(24)],"E_long_track_diagnostic","duration_hours")],ignore_index=True)
 short.to_csv(a.out/"event_case_shortlist.csv",index=False)
 # Frame-level screening for reference-only observations: three successive
 # QC-eligible half-hour anchors with SEEDS geometry but no own event geometry.
