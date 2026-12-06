@@ -57,7 +57,7 @@ Trimming uses the detector bounds in the FITS header (\texttt{DSTART1}, \texttt{
 
 Images are then standardized to $256\times256$ pixels. Native $256\times256$ images are retained, while calibrated $512\times512$ and $2048\times2048$ images are reduced by summing nonoverlapping $2\times2$ and $8\times8$ blocks, respectively. The coordinate metadata is updated to preserve the block centers and angular scale. Reduced pixels require all contributing native pixels to be valid and finite. In 2014, 47 selected $1024\times1024$ observations exhibited inconsistent intensity scaling. We excluded these images and their 48 associated pairs without bridging the resulting gaps.
 
-The implementation follows the relevant operations in \texttt{scc\_img\_trim.pro} (v2.4), \texttt{scc\_sebip.pro} (v1.16), \texttt{get\_biasmean.pro} (v1.8), and \texttt{get\_exptime.pro} (v1.3). The full-period implementation is preserved in the pipeline repository at revision \texttt{a705fb8}.
+Detector trimming follows \texttt{scc\_img\_trim.pro} (v2.4). Onboard correction follows \texttt{scc\_sebip.pro} (v1.16). The bias and exposure routines are \texttt{get\_biasmean.pro} (v1.8) and \texttt{get\_exptime.pro} (v1.3), respectively. The full-period implementation is preserved in the pipeline repository at revision \texttt{a705fb8}.
 
 Figure~\ref{fig:e12-preprocessing} illustrates the detector corrections and alignment using the current image of a Beacon observation pair acquired on December 12, 2010. The example uses a native $256\times256$ product, so trimming and resolution standardization do not change its dimensions.
 
