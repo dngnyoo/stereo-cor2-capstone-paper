@@ -1,0 +1,592 @@
+{
+  "qc": {
+    "all_rd": 296807,
+    "usable": 289878,
+    "excluded": 6929,
+    "warmup": 1449
+  },
+  "catalog": {
+    "identity": {
+      "events": 25416,
+      "evaluation_event_frames": 230979,
+      "evaluation_pixel_observations": 104740801,
+      "catalog_history_pixel_observations": 104741188,
+      "speed_quality": {
+        "LOW_CONFIDENCE": 15133,
+        "EXPLORATORY": 6643,
+        "INSUFFICIENT_FRAMES": 3640
+      },
+      "median_width_deg": 82.61129909647622,
+      "median_duration_min": 150.0
+    },
+    "r1": {
+      "events": 25470,
+      "evaluation_event_frames": 249504,
+      "evaluation_pixel_observations": 338914513,
+      "catalog_history_pixel_observations": 338915023,
+      "speed_quality": {
+        "LOW_CONFIDENCE": 14427,
+        "EXPLORATORY": 8917,
+        "INSUFFICIENT_FRAMES": 2126
+      },
+      "median_width_deg": 99.95748898206844,
+      "median_duration_min": 150.00001666666668
+    }
+  },
+  "annual_events": [
+    {
+      "year": 2007,
+      "without_recovery": 843,
+      "with_recovery": 844
+    },
+    {
+      "year": 2008,
+      "without_recovery": 643,
+      "with_recovery": 644
+    },
+    {
+      "year": 2009,
+      "without_recovery": 391,
+      "with_recovery": 391
+    },
+    {
+      "year": 2010,
+      "without_recovery": 800,
+      "with_recovery": 801
+    },
+    {
+      "year": 2011,
+      "without_recovery": 1362,
+      "with_recovery": 1366
+    },
+    {
+      "year": 2012,
+      "without_recovery": 1484,
+      "with_recovery": 1486
+    },
+    {
+      "year": 2013,
+      "without_recovery": 1619,
+      "with_recovery": 1621
+    },
+    {
+      "year": 2014,
+      "without_recovery": 1179,
+      "with_recovery": 1183
+    },
+    {
+      "year": 2015,
+      "without_recovery": 343,
+      "with_recovery": 345
+    },
+    {
+      "year": 2016,
+      "without_recovery": 1660,
+      "with_recovery": 1668
+    },
+    {
+      "year": 2017,
+      "without_recovery": 1471,
+      "with_recovery": 1476
+    },
+    {
+      "year": 2018,
+      "without_recovery": 1294,
+      "with_recovery": 1295
+    },
+    {
+      "year": 2019,
+      "without_recovery": 1247,
+      "with_recovery": 1247
+    },
+    {
+      "year": 2020,
+      "without_recovery": 1299,
+      "with_recovery": 1299
+    },
+    {
+      "year": 2021,
+      "without_recovery": 1465,
+      "with_recovery": 1465
+    },
+    {
+      "year": 2022,
+      "without_recovery": 1774,
+      "with_recovery": 1780
+    },
+    {
+      "year": 2023,
+      "without_recovery": 1782,
+      "with_recovery": 1785
+    },
+    {
+      "year": 2024,
+      "without_recovery": 1839,
+      "with_recovery": 1844
+    },
+    {
+      "year": 2025,
+      "without_recovery": 1575,
+      "with_recovery": 1577
+    },
+    {
+      "year": 2026,
+      "without_recovery": 1346,
+      "with_recovery": 1353
+    }
+  ],
+  "event_agreement": [
+    {
+      "scope": "common_rd_days",
+      "catalog_a": "CACTus",
+      "catalog_b": "SEEDS",
+      "tolerance_min": 120,
+      "max_pa_deg": 30,
+      "days": 6524,
+      "events_a": 13387,
+      "events_b": 42643,
+      "matched": 6672,
+      "unmatched_a": 6715,
+      "unmatched_b": 35971,
+      "matched_fraction_a": 0.4983939642937178,
+      "matched_fraction_b": 0.1564617873976971,
+      "agreement_dice": 0.2381581295734428,
+      "median_abs_delta_min": 30.5,
+      "median_pa_delta_deg": 8.0
+    },
+    {
+      "scope": "common_rd_days",
+      "catalog_a": "E12_IDENTITY",
+      "catalog_b": "CACTus",
+      "tolerance_min": 120,
+      "max_pa_deg": 30,
+      "days": 6524,
+      "events_a": 24763,
+      "events_b": 13387,
+      "matched": 4342,
+      "unmatched_a": 20421,
+      "unmatched_b": 9045,
+      "matched_fraction_a": 0.1753422444776481,
+      "matched_fraction_b": 0.3243445133338313,
+      "agreement_dice": 0.2276277850589777,
+      "median_abs_delta_min": 30.4,
+      "median_pa_delta_deg": 6.872360631386016
+    },
+    {
+      "scope": "common_rd_days",
+      "catalog_a": "E12_R1",
+      "catalog_b": "CACTus",
+      "tolerance_min": 120,
+      "max_pa_deg": 30,
+      "days": 6524,
+      "events_a": 24814,
+      "events_b": 13387,
+      "matched": 4268,
+      "unmatched_a": 20546,
+      "unmatched_b": 9119,
+      "matched_fraction_a": 0.171999677601354,
+      "matched_fraction_b": 0.3188167625308135,
+      "agreement_dice": 0.223449647914976,
+      "median_abs_delta_min": 30.4,
+      "median_pa_delta_deg": 7.6228487948355905
+    },
+    {
+      "scope": "common_rd_days",
+      "catalog_a": "E12_IDENTITY",
+      "catalog_b": "SEEDS",
+      "tolerance_min": 120,
+      "max_pa_deg": 30,
+      "days": 6524,
+      "events_a": 24763,
+      "events_b": 42643,
+      "matched": 6818,
+      "unmatched_a": 17945,
+      "unmatched_b": 35825,
+      "matched_fraction_a": 0.2753301296288818,
+      "matched_fraction_b": 0.1598855615224069,
+      "agreement_dice": 0.2022965314660416,
+      "median_abs_delta_min": 30.4,
+      "median_pa_delta_deg": 9.669718052891454
+    },
+    {
+      "scope": "common_rd_days",
+      "catalog_a": "E12_R1",
+      "catalog_b": "SEEDS",
+      "tolerance_min": 120,
+      "max_pa_deg": 30,
+      "days": 6524,
+      "events_a": 24814,
+      "events_b": 42643,
+      "matched": 6667,
+      "unmatched_a": 18147,
+      "unmatched_b": 35976,
+      "matched_fraction_a": 0.2686789715483195,
+      "matched_fraction_b": 0.1563445348591797,
+      "agreement_dice": 0.1976666617252472,
+      "median_abs_delta_min": 30.4,
+      "median_pa_delta_deg": 9.885795530163648
+    }
+  ],
+  "spatial_agreement": [
+    {
+      "catalog_a": "Identity",
+      "catalog_b": "R1",
+      "metric": "angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 184509,
+      "scored_days": 6354,
+      "frame_weighted_mean": 0.6836156826519489,
+      "day_weighted_mean": 0.6875044722517429
+    },
+    {
+      "catalog_a": "Identity",
+      "catalog_b": "R1",
+      "metric": "region_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 184509,
+      "scored_days": 6354,
+      "frame_weighted_mean": 0.4237610831658399,
+      "day_weighted_mean": 0.4276057544052503
+    },
+    {
+      "catalog_a": "Identity",
+      "catalog_b": "SEEDS",
+      "metric": "angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 198881,
+      "scored_days": 6252,
+      "frame_weighted_mean": 0.169173111272148,
+      "day_weighted_mean": 0.1465323809944668
+    },
+    {
+      "catalog_a": "Identity",
+      "catalog_b": "SEEDS",
+      "metric": "region_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 198881,
+      "scored_days": 6252,
+      "frame_weighted_mean": 0.1131986575822138,
+      "day_weighted_mean": 0.0979058388329431
+    },
+    {
+      "catalog_a": "Identity",
+      "catalog_b": "MVCC",
+      "metric": "angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 60249,
+      "scored_days": 2376,
+      "frame_weighted_mean": 0.0684441855522943,
+      "day_weighted_mean": 0.0622435218193922
+    },
+    {
+      "catalog_a": "Identity",
+      "catalog_b": "MVCC",
+      "metric": "region_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 60075,
+      "scored_days": 2376,
+      "frame_weighted_mean": 0.0515206306160767,
+      "day_weighted_mean": 0.0466308924310917
+    },
+    {
+      "catalog_a": "Identity",
+      "catalog_b": "CACTus",
+      "metric": "cactus_liftoff_angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 181819,
+      "scored_days": 6258,
+      "frame_weighted_mean": 0.1506148808205603,
+      "day_weighted_mean": 0.1267487914449082
+    },
+    {
+      "catalog_a": "R1",
+      "catalog_b": "SEEDS",
+      "metric": "angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 205186,
+      "scored_days": 6252,
+      "frame_weighted_mean": 0.1692954700784995,
+      "day_weighted_mean": 0.1486355941286043
+    },
+    {
+      "catalog_a": "R1",
+      "catalog_b": "SEEDS",
+      "metric": "region_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 205186,
+      "scored_days": 6252,
+      "frame_weighted_mean": 0.0955380495411523,
+      "day_weighted_mean": 0.083716708520231
+    },
+    {
+      "catalog_a": "R1",
+      "catalog_b": "MVCC",
+      "metric": "angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 62380,
+      "scored_days": 2376,
+      "frame_weighted_mean": 0.056813511471929,
+      "day_weighted_mean": 0.0529417295169789
+    },
+    {
+      "catalog_a": "R1",
+      "catalog_b": "MVCC",
+      "metric": "region_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 62206,
+      "scored_days": 2376,
+      "frame_weighted_mean": 0.0343335881716143,
+      "day_weighted_mean": 0.0317214956724363
+    },
+    {
+      "catalog_a": "R1",
+      "catalog_b": "CACTus",
+      "metric": "cactus_liftoff_angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 190083,
+      "scored_days": 6258,
+      "frame_weighted_mean": 0.1366703926207599,
+      "day_weighted_mean": 0.1172756325978824
+    },
+    {
+      "catalog_a": "SEEDS",
+      "catalog_b": "MVCC",
+      "metric": "angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 33190,
+      "scored_days": 1887,
+      "frame_weighted_mean": 0.1036719162168396,
+      "day_weighted_mean": 0.0889072660503058
+    },
+    {
+      "catalog_a": "SEEDS",
+      "catalog_b": "MVCC",
+      "metric": "region_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 33013,
+      "scored_days": 1887,
+      "frame_weighted_mean": 0.0783337319486335,
+      "day_weighted_mean": 0.0679387934871062
+    },
+    {
+      "catalog_a": "SEEDS",
+      "catalog_b": "CACTus",
+      "metric": "cactus_liftoff_angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 136404,
+      "scored_days": 5729,
+      "frame_weighted_mean": 0.1695302769536426,
+      "day_weighted_mean": 0.1414104414890001
+    },
+    {
+      "catalog_a": "MVCC",
+      "catalog_b": "CACTus",
+      "metric": "cactus_liftoff_angular_iou",
+      "scope": "full",
+      "period": "2007-2026",
+      "eligible_rows": 289878,
+      "scored_rows": 29187,
+      "scored_days": 1853,
+      "frame_weighted_mean": 0.1086606504371835,
+      "day_weighted_mean": 0.0943611546291191
+    }
+  ],
+  "profile_1deg": [
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "identity",
+      "bin_deg": 1,
+      "metric": "profile_region_iou",
+      "anchors": 111774,
+      "scored_rows": 58745,
+      "frame_weighted_mean": 0.0564716410329431,
+      "day_weighted_mean": 0.0493450065983679
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "identity",
+      "bin_deg": 1,
+      "metric": "common_pa_region_iou",
+      "anchors": 111774,
+      "scored_rows": 7321,
+      "frame_weighted_mean": 0.7005401211094211,
+      "day_weighted_mean": 0.6976924259121389
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "identity",
+      "bin_deg": 1,
+      "metric": "front_band_iou",
+      "anchors": 111774,
+      "scored_rows": 58745,
+      "frame_weighted_mean": 0.0133477060284716,
+      "day_weighted_mean": 0.0117912810596667
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "identity",
+      "bin_deg": 1,
+      "metric": "angular_support_iou",
+      "anchors": 111774,
+      "scored_rows": 58745,
+      "frame_weighted_mean": 0.063666795282432,
+      "day_weighted_mean": 0.0558829189111114
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "identity",
+      "bin_deg": 1,
+      "metric": "radial_mae",
+      "anchors": 111774,
+      "scored_rows": 7321,
+      "frame_weighted_mean": 1.2487581526970593,
+      "day_weighted_mean": 1.286574491876301
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "identity",
+      "bin_deg": 1,
+      "metric": "radial_rmse",
+      "anchors": 111774,
+      "scored_rows": 7321,
+      "frame_weighted_mean": 1.4726191970812497,
+      "day_weighted_mean": 1.501839885478472
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "identity",
+      "bin_deg": 1,
+      "metric": "radial_bias",
+      "anchors": 111774,
+      "scored_rows": 7321,
+      "frame_weighted_mean": 0.5890298143039043,
+      "day_weighted_mean": 0.6564452119386006
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "r1",
+      "bin_deg": 1,
+      "metric": "profile_region_iou",
+      "anchors": 111774,
+      "scored_rows": 60876,
+      "frame_weighted_mean": 0.0420597338276021,
+      "day_weighted_mean": 0.0374805728977293
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "r1",
+      "bin_deg": 1,
+      "metric": "common_pa_region_iou",
+      "anchors": 111774,
+      "scored_rows": 7521,
+      "frame_weighted_mean": 0.6216162083375489,
+      "day_weighted_mean": 0.6313652145943863
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "r1",
+      "bin_deg": 1,
+      "metric": "front_band_iou",
+      "anchors": 111774,
+      "scored_rows": 60876,
+      "frame_weighted_mean": 0.0061159571281039,
+      "day_weighted_mean": 0.00542601630341
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "r1",
+      "bin_deg": 1,
+      "metric": "angular_support_iou",
+      "anchors": 111774,
+      "scored_rows": 60876,
+      "frame_weighted_mean": 0.0528257893396761,
+      "day_weighted_mean": 0.0474974246087974
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "r1",
+      "bin_deg": 1,
+      "metric": "radial_mae",
+      "anchors": 111774,
+      "scored_rows": 7521,
+      "frame_weighted_mean": 1.6097191870768386,
+      "day_weighted_mean": 1.5595770594687062
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "r1",
+      "bin_deg": 1,
+      "metric": "radial_rmse",
+      "anchors": 111774,
+      "scored_rows": 7521,
+      "frame_weighted_mean": 1.8450340136001813,
+      "day_weighted_mean": 1.7921301680009083
+    },
+    {
+      "scope": "full",
+      "period": "all",
+      "method": "r1",
+      "bin_deg": 1,
+      "metric": "radial_bias",
+      "anchors": 111774,
+      "scored_rows": 7521,
+      "frame_weighted_mean": -0.7298486558047158,
+      "day_weighted_mean": -0.6262310837342939
+    }
+  ],
+  "input_sha256": {
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/global_anchors_001/annual_qc_summary.csv": "4a9910ccae7c01d8ec4e7bbc877ed29573a970c14be282165b1b839026bcfb27",
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/boundary_reconciled/identity_catalog.csv": "22d3daae3f0a3da4334de65200614462de29562bd1a81fba2213e72d7281b939",
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/boundary_reconciled/identity_evaluation_frames.csv": "9def4d345c293a089c306b3844b04d0661b8fbb52fd0b388f6b78d5c322d92f5",
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/boundary_reconciled/r1_catalog.csv": "11e1462b70eeea8ba8c752fc9e17077eec40bfdd1122ad8e98602fb9a3befb9a",
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/boundary_reconciled/r1_evaluation_frames.csv": "3894ae1e4b1cbb9a9e6d7cfa06aebc549c353a105f25676fa71d87f940378ee5",
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/global_scores_001/period_frame_summary.csv": "98df75218677c70de78c3e7bc45083a847b15e1de477155b65bbd0d90c438d40",
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/global_scores_001/annual_frame_summary.csv": "3cfd43533414c8725ce08fd9a1b8a6264ae2340c07ae8135a9a10fc023b12468",
+    "/home/dyoo12/cor2_evaluation/e12/full_catalog_002/global_profiles_001/profile_summary.csv": "3e71827d33a48a3baccfd2fea73d10bf9a1b9aa5ed8c7bcf014bd260d31006f9",
+    "/home/dyoo12/cor2_evaluation/e12/references/external_catalogs/agreement_recovery_001/agreement_summary.csv": "ccbc04f293377b6ee54bcf8da2234559414445f499aeb484cfb8231bb82f9035"
+  },
+  "policy": "Annual candidates grouped by first observed UTC year; evaluation pixel observations sum evaluation-frame event rows, not catalog history. Pair-specific scored denominators. 2026 partial."
+}
