@@ -2,19 +2,39 @@
 \label{chap:experiments}
 
 \section{Evaluation Protocol}
-Development observations included December 12, 2010 and May 3 and 10, 2024. The December 2010 benchmark therefore overlaps development, while September--November 2011 is a separate retrospective interval. The calendar-year 2011 benchmark includes the three-month interval rather than constituting a disjoint test set. The primary comparison is retrospective agreement, not a prospective operational trial.
-
-All benchmarks share the preprocessing, detection, tracking, filtering, segmentation and catalog settings in Chapter~\ref{chap:methods}. The full proposed pipeline includes patch recovery. The ablation configuration without recovery uses the identity operation (no patch expansion). Both are compared on identical saved filtering products for December 2010 and calendar-year 2011; the three-month benchmark reports the configuration without recovery only. Only recovery and subsequent stages are rerun; upstream observations, detection and tracking decisions remain fixed. The annual acquisition begins on December 30, 2010, providing two days of preceding context. Preceding context supplies threshold history; track identities can cross calendar boundaries. Evaluation frames lie inside the UTC interval, whereas event tables can retain preceding history. Onset-scoped matching uses common available onset dates. No post-interval upstream observations are added.
-
-SEEDS supplies frame measurements; CACTus supplies liftoff and angular parameters. MVCC distinguishes native total, non-CORSET, native CORSET, and morphology-derived CORSET records. Valid native timestamps need not have valid geometry; CPA 360 degrees maps to zero, and valid widths lie in $(0,360]$. Invalid zero-width or zero-height morphology is excluded. The G\"ottingen selected-event PA is treated as CPA; single- and multiple-PA records are assessed separately, without angular-width IoU.
-
-SEEDS and CACTus are available on all 365 annual evaluation dates; MVCC morphology is fully available on 363 dates and partially restricted on two. Conflicting morphology records on two dates are excluded from global spatial scoring, while native event records remain available. Missing height--time data are excluded from the corresponding profile comparisons. No missing geometry is synthesized.
-
-The principal settings used in the evaluated pipeline are summarized in Table~\ref{tab:pipeline-parameters}; recovery-specific settings apply only to the full configuration.
+The experiments address the three research questions introduced in Chapter~\ref{chap:introduction}. Table~\ref{tab:rq-evaluation} connects each question to its evaluation procedure. Because independent pixel-level ground truth is unavailable for the full archive, these experiments examine algorithm behavior and agreement with published measurements rather than estimating absolute detection accuracy.
 
 \begin{table}[htbp]
 \centering
-\caption{Principal settings of the evaluated pipeline. Recovery settings apply only to the full pipeline.}
+\caption{Relationship between research questions and evaluation procedures.}
+\label{tab:rq-evaluation}
+\begin{tabular}{p{.10\textwidth}p{.35\textwidth}p{.43\textwidth}}
+\hline
+\textbf{RQ} & \textbf{Objective} & \textbf{Evaluation}\\ \hline
+RQ1 & Generate temporally associated pixel masks & Stage-level examples, long-term processing, and candidate catalog generation.\\
+RQ2 & Assess external agreement & Event matching, frame geometry, leading-front comparisons, and reference-to-reference agreement.\\
+RQ3 & Assess patch recovery & Controlled comparison of identical upstream tracks with and without recovery.\\ \hline
+\end{tabular}
+\end{table}
+
+Development observations included December 12, 2010, and May 3 and 10, 2024. Earlier three-month and calendar-year 2011 benchmarks provided retrospective checks and the stage-level examples in Chapter~\ref{chap:methods}. The three-month period is contained within the annual benchmark. These periods and the development observations are also contained within the full-period evaluation; they are not independent held-out test sets.
+
+The primary evaluation spans January 1, 2007, through November 28, 2026. The observations and detector corrections follow Chapter~\ref{chap:data}, and detection, tracking, filtering, segmentation, and catalog generation follow Chapter~\ref{chap:methods}. Processing is divided into calendar-year runs with up to two preceding days of acquisition context. The causal detection history and tracking state can extend across midnight. Evaluation observations are assigned by their RD end time, and overlapping preceding context is not counted as additional evaluation observations. Event records at annual boundaries are reconciled using their recorded lineage and cross-boundary ownership evidence. This procedure reduces duplicate boundary records but does not guarantee equivalence to a single uninterrupted twenty-year run.
+
+We refer to the two configurations as \emph{Ours (without recovery)} and \emph{Ours (with recovery)}. Both use identical upstream observations, thresholds, tracking decisions, and admitted patch ownership. The former passes the admitted patches through unchanged, while the latter applies ownership-aware recovery. Only recovery and downstream segmentation and catalog stages differ. Consequently, changes in the output can be examined without changing the original track births or detection decisions.
+
+\section{Reference Catalogs and Coverage}
+CACTus provides event timing and angular measurements; SEEDS provides event records and time-resolved geometry; MVCC provides native event records and CORSET morphology for a subset, together with leading-edge measurements where available. The G\"ottingen selected-event collection provides an additional event-level comparison. Its reported PA is treated as CPA when used for matching, not as an angular-width measurement.
+
+Coverage differs by catalog and date. Evaluation therefore uses the available overlap for each comparison rather than treating the complete archive as equally observed by all references. Parsed monthly files provide a coverage proxy for CACTus and MVCC; SEEDS availability also requires a positive daily image count. Known incomplete or ambiguous reference observations are excluded where appropriate. The SEEDS event-level analysis includes a separate subset of days reporting 25--60 images to examine the effect of varying reference sampling. This range is a descriptive coverage restriction, not a validated quality threshold. The 2026 evaluation ends on November 28.
+
+Reference timestamps, position angles, widths, and heights are normalized before comparison. Position angles are circular, with 360 degrees equivalent to zero; invalid or missing geometry is not synthesized. Exact duplicate records are removed where applicable, and conflicting duplicate frame geometry is marked ambiguous. The reference catalogs differ in event definitions and measurement procedures, so agreement between them provides context for interpreting agreement with our method.
+
+The principal settings used in the evaluated pipeline are summarized in Table~\ref{tab:pipeline-parameters}; recovery-specific settings apply only to Ours (with recovery).
+
+\begin{table}[htbp]
+\centering
+\caption{Principal settings of the evaluated pipeline. Recovery settings apply only to Ours (with recovery).}
 \label{tab:pipeline-parameters}
 {
 \begin{tabular}{>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}}
@@ -42,35 +62,32 @@ Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
 \end{table}
 
 \section{Agreement Metrics}
-\textbf{Frame agreement.} Eligible RD pair-end times form the common timeline. SEEDS and MVCC reports are aligned within 60 s without reusing reference timestamps. On available dates the report-union policy treats absence of a nearby report as an empty report set, not a verified negative. Unavailable or ambiguous unaligned observations remain unknown. CACTus uses its liftoff interval padded by 60 s, not an observed visibility interval.
 
-Let $A_{c,k}$ denote the circular union of CPA-width sectors from catalog $c$. Angular IoU is
+\noindent\textbf{Event agreement.}\enspace The primary full-period comparison matches reported events one to one when their first reported times differ by at most 120 minutes and their circular CPA difference is at most 30 degrees. First reported time is not necessarily physical onset. Among eligible pairs, matching maximizes the number of matches and then minimizes the summed normalized time and angular discrepancy. Sensitivity comparisons vary the time tolerance to 60 or 240 minutes and the angular tolerance to 15 or 45 degrees, changing one tolerance at a time. Earlier benchmark results may additionally use time-only or angular-overlap matching; these are distinct from the primary full-period policy.
+
+For $m$ matched pairs among $n_a$ and $n_b$ evaluable events, event Dice is
 \[
-J_{\rm ang}=\frac{|A_{a,k}\cap A_{b,k}|}{|A_{a,k}\cup A_{b,k}|}.
+D=\frac{2m}{n_a+n_b}.
 \]
-Both-empty, unknown, and invalid-geometry observations are excluded; otherwise one-sided nonempty sets yield zero. Sector-envelope IoU uses polar area intersection over union, with each sector extending from $2.7R_\odot$ to its reported front clipped at $15R_\odot$ and maximum height on overlapping sectors. CACTus is excluded from region scoring.
+We also retain the matched fraction of each catalog separately. A match is evidence of correspondence under the chosen policy, not proof of a shared physical identity. Unmatched candidates are not automatically false positives or missed CMEs.
 
-\textbf{Event agreement.} First reported times are not necessarily physical onset. Independent one-to-one assignments use these policies:
-\begin{enumerate}
-\item Time-only: $\Delta t\le120$ min; maximize cardinality, then minimize time discrepancy.
-\item Time--PA: $\Delta t\le120$ min and circular CPA difference $\Delta\theta\le30^\circ$; maximize cardinality, then minimize $(\Delta t/120+\Delta\theta/30)/2$ summed across matches.
-\item Angular: $\Delta t\le120$ min and event angular IoU $\ge0.3$; maximize total eligible IoU, not cardinality.
-\end{enumerate}
-Event geometry uses reported sector unions or native event sectors. With $m$ matched pairs among $n_a,n_b$ evaluable events, Dice is $2m/(n_a+n_b)$ and matched fractions are $m/n_a,m/n_b$. Conditional matched IoUs and discrepancies do not characterize unmatched events.
+\noindent\textbf{Frame agreement.}\enspace QC-eligible RD pair-end times define the common observation timeline. SEEDS and MVCC frame reports are aligned within 60 seconds without reusing reference timestamps. On available dates, the report-union policy treats an unmatched report as absent from the reference record, not as a verified absence of a physical CME. Unknown and ambiguous observations remain unavailable. CACTus uses its reported liftoff interval padded by 60 seconds as an angular proxy, not a measured visibility interval.
 
-\textbf{Selected-event CPA.} Each G\"ottingen reference selects the minimum circular CPA discrepancy within 120 min, without angular cutoff. Ties use time discrepancy, candidate identity, and reference PA. Candidate reuse is allowed and audited. Reported errors include conditional MAE and RMSE, candidate coverage, and threshold fractions relative to matched and full reference denominators.
-
-\textbf{Leading-front profiles.} Proposed heights are maximum segmented radii in PA bins of 1, 2, 4, or 8 degrees on the usable finite RD domain within 2.7--15 solar radii. MVCC HT points are interpolated onto bin centers across gaps no larger than ten degrees, using assumed solar-radius and degree units and solar-center origin. The maximum across aligned reference events forms the reference profile; unavailable exact edge frames are unscored. For common usable supported bins $C$ and heights $a_j,b_j$, errors are
+At each observation, the angular sectors of all reported events are combined into a circular union. Angular intersection over union (IoU) measures the shared angular coverage divided by the combined angular coverage:
 \[
-{\rm MAE}=\frac{\sum_{j\in C}|b_j-a_j|}{|C|},\quad
-{\rm RMSE}=\sqrt{\frac{\sum_{j\in C}(b_j-a_j)^2}{|C|}},\quad
-{\rm Bias}=\frac{\sum_{j\in C}(b_j-a_j)}{|C|}.
+\mathrm{IoU}=\frac{|\mathrm{intersection}|}{|\mathrm{union}|}.
 \]
-Global filled-envelope IoU penalizes angular disagreement; common-PA IoU restricts both envelopes to shared bins. Front-band IoU uses a total width of $0.5R_\odot$ around each front. Undefined errors remain missing.
+The same principle is applied to polar sector envelopes for catalogs with radial measurements. Each envelope extends from 2.7 solar radii to its reported front, clipped at 15 solar radii; overlapping sectors use the maximum front. This region IoU measures agreement of geometric envelopes, not agreement of actual pixel masks. CACTus is excluded from radial-region comparisons. Observations with unknown or invalid geometry and observations in which both sets are empty are excluded; a valid one-sided nonempty set receives zero overlap.
+
+\noindent\textbf{Leading-front profiles.}\enspace Our front height is the outermost segmented radius in each PA bin, evaluated at angular resolutions of 1, 2, 4, and 8 degrees within 2.7--15 solar radii. MVCC height--time points are interpolated to bin centers across gaps no larger than ten degrees. Their coordinate units and solar-center origin are assumed according to the interpretation used in the evaluation; this interpretation has not been independently verified. The maximum height across aligned reference events defines the reference profile. Missing exact leading-edge observations are not filled.
+
+Global envelope IoU includes angular disagreement, whereas common-PA envelope IoU is restricted to bins supported by both profiles. Front-band IoU compares bands with a total radial width of 0.5 solar radii centered on each front. On commonly supported bins, mean absolute error (MAE), root mean squared error (RMSE), and mean signed error (bias) quantify radial disagreement. Bias is defined as reference height minus our height; a positive value means our front is lower on average. Undefined measurements remain missing.
+
+\noindent\textbf{Qualitative evaluation.}\enspace Intermediate masks and observation sequences support visual examination of candidate identity, angular extent, front position, and recovery behavior. Agreement cases, unmatched candidates, and failures are useful for understanding the limitations of the automated procedure. An unmatched example requires visual interpretation and cannot by itself establish that a reference catalog missed a real CME.
 
 \section{Aggregation and Reproducibility}
-Reference acquisition includes upstream context and one adjacent reference day for endpoint alignment. Frame-weighted means pool scored observations; day-weighted means average defined daily means. Denominators differ by comparison. External-to-external agreement provides context rather than a ground-truth accuracy ceiling.
+Frame-weighted means pool scored observations, whereas day-weighted means first average scores within each date and then average the defined daily means. Event comparisons use the available common onset-date coverage. Annual summaries show temporal variation across the evaluation period. Scored denominators differ across catalog pairs and may differ between recovery configurations; aggregate differences are therefore descriptive rather than paired statistical tests.
 
-To support continuous processing over extended observation periods, the implementation uses frame-sparse family-mask storage and indexed processing. Regression checks confirm equivalence of the tested scientific outputs; this does not establish equivalence for all possible inputs. Intermediate RD, detection, ownership, and pixel masks support qualitative diagnosis.
+The full-period annual runs use the frozen pipeline revision \texttt{a705fb8}. Frame-sparse family-mask storage and indexed processing support extended observation periods. Saved input manifests, stage products, observation geometry, and event lineage permit reproducible comparisons without rerunning upstream stages. Boundary-control checks and selected single-frame replays test consistency on the examined cases, not all possible inputs. Processing is retrospective and uses archived observations, so runtime measurements do not establish operational Beacon latency.
 
-The annual evaluation without recovery completed in 3 h 17 min with peak resident memory of 34.95 GiB. Reusing the upstream products, recovery through validation completed in approximately 30 min. These single-run measurements describe retrospective feasibility, not operational latency or directly comparable end-to-end resource use.
+The principal evaluation results are reported in the following chapter. Reference-to-reference agreement provides context for interpreting our comparisons, not a ground-truth accuracy ceiling.
