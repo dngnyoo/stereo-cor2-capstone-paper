@@ -145,6 +145,63 @@ The recovery configuration adds 54 nonempty catalog records (0.21 percent) and i
 
 Figure~\ref{fig:e12-recovery} shows that support expansion does not translate into a general improvement in catalog agreement. SEEDS angular IoU remains nearly unchanged, while CACTus and MVCC angular agreement decline by approximately 9 and 17 percent, respectively. SEEDS sector-envelope IoU decreases from 0.1132 to 0.0955, and MVCC sector-envelope IoU decreases from 0.0515 to 0.0343. Event Dice also decreases for both primary event comparisons. The leading-front results indicate additional radial disagreement. These results motivate selective recovery based on stronger evidence of coherent CME motion rather than expansion alone.
 
+\section{Qualitative Evaluation}
+The selected cases illustrate the behavior of the evaluated pipeline, rather than estimate the prevalence of particular successes or failures. Candidates were screened using existing event assignments, observed duration, radial progression, recovery expansion, and reference-only observations. The images were then inspected to select informative cases and observation times. Each comparison uses archived RD images and saved segmentation products. Green and orange contours indicate the full frame-level union masks without and with recovery, respectively; dashed cyan contours indicate the selected event's geometric envelope, not its individual pixel mask. Reference contours are reported geometric sectors, not manual segmentation masks. CACTus sectors represent angular liftoff-window proxies. Empty reference panels distinguish unavailable data from the absence of aligned reported geometry.
+
+\noindent\textbf{Detection and temporal association.}\enspace The March 7--8, 2023 candidate (lineage 2023:880) matches both CACTus and SEEDS under the primary event assignment policy. Figure~\ref{fig:e12-case-matched} shows bright material appearing and extending outward in the upper-right part of the image. The segmentation follows substantial portions of this structure, although later support becomes fragmented as the signal weakens. Other simultaneous structures appear in the union masks. This example illustrates successful association of portions of an evolving feature without implying complete front coverage.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/A_2023_880.pdf}
+\caption{March 7--8, 2023: matched candidate 2023:880. Three selected observations show the evolving bright structure and the corresponding segmentation and reported sectors.}
+\label{fig:e12-case-matched}
+\end{figure}
+
+\noindent\textbf{Event matching versus spatial correspondence.}\enspace The September 17, 2012 candidate (2012:2983) has no eligible CACTus or SEEDS counterpart under the primary time--PA matching policy. Nevertheless, Figure~\ref{fig:e12-case-correspondence} shows a bright outward-moving arc in the upper-left quadrant, with spatially corresponding SEEDS and MVCC geometry at selected times. The difference between event-level assignment and frame-level spatial correspondence illustrates the sensitivity of matching to event boundaries and representative parameters.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2012_2983.pdf}
+\caption{September 17, 2012: candidate 2012:2983 illustrates spatial correspondence despite the absence of an eligible primary event match.}
+\label{fig:e12-case-correspondence}
+\end{figure}
+
+\noindent\textbf{Candidate without a primary reference counterpart.}\enspace Figure~\ref{fig:e12-case-unmatched} shows a bright, evolving structure on December 5, 2013 (2013:4222). Neither CACTus nor SEEDS has an eligible event counterpart. Inspection of their normalized primary records between December 5, 14:00 UTC and December 6, 06:00 UTC finds that their latest reported event times in this interval are 17:54 UTC on December 5, whereas the candidate's first mask is at 20:54 UTC. MVCC contains a record at 20:54 UTC with unavailable geometry. Thus this is a candidate not matched to CACTus or SEEDS, not evidence that every external catalog omitted a physical CME. At the three displayed times, SEEDS and MVCC have no aligned geometry under the report-union policy, and no CACTus proxy sector is shown. Recovery also expands into areas with comparatively weak visible structure, illustrating the potential for overextension.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2013_4222.pdf}
+\caption{December 5, 2013: candidate 2013:4222, without an eligible CACTus or SEEDS event counterpart. MVCC has a nearby event record with unavailable geometry. The recovery union expands substantially beyond the bright structures.}
+\label{fig:e12-case-unmatched}
+\end{figure}
+
+\noindent\textbf{Local benefit of recovery.}\enspace The April 26--27, 2024 candidate (2024:1543) exhibits a distinct expanding bright arc in the lower-left quadrant (Figure~\ref{fig:e12-case-recovery}). Recovery outlines more of the visibly bright arc than the configuration without recovery, despite the overall decline in aggregate reference agreement. The SEEDS frame sectors overlap parts of the structure, even though the candidate has no eligible primary event counterpart. This visual example suggests that selective recovery can be useful; it does not provide an independently measured pixel-accuracy improvement.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2024_1543.pdf}
+\caption{April 26--27, 2024: candidate 2024:1543 illustrates additional segmented support along a visible expanding arc after recovery.}
+\label{fig:e12-case-recovery}
+\end{figure}
+
+\noindent\textbf{Missed structures.}\enspace On March 14, 2011, fifteen consecutive QC-eligible observations contain aligned SEEDS geometry but no nonempty candidate mask without recovery. Figure~\ref{fig:e12-case-missed} shows three observations with visible bright structures and empty segmentation unions in both configurations. The reference geometry and visible evolution provide evidence of a missed structure in the final output. Recovery cannot introduce a new track when no admitted seed is available. The precise stage responsible for the omission has not been isolated in this example.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/C_64856.pdf}
+\caption{March 14, 2011: reference-only observations with visible bright structures but no final segmented support in either configuration at the displayed times.}
+\label{fig:e12-case-missed}
+\end{figure}
+
+\noindent\textbf{Excessive temporal persistence.}\enspace The October 2022 candidate (2022:3800) contains 362 nonempty evaluation-frame records without recovery and 370 with recovery. Figure~\ref{fig:e12-case-persistent} shows a small, nearly stationary feature repeatedly enclosed by the target envelope over several days. Its appearance is consistent with an artifact-like structure, although its instrumental origin has not been independently verified. Recovery substantially extends the surrounding support. This example demonstrates that temporal persistence and a positive fitted front speed alone are insufficient to establish coherent outward propagation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/E_2022_3800.pdf}
+\caption{October 4, 6, and 10, 2022: selected observations from the unusually persistent candidate 2022:3800. The target envelope repeatedly includes a similar nearly stationary feature.}
+\label{fig:e12-case-persistent}
+\end{figure}
+
 \section{Illustrative Benchmark Cases}
 The following examples come from the earlier December 2010 development benchmark, rather than the full-period E12 outputs. They illustrate the interpretation of the evaluation metrics and known tracking limitations.
 
