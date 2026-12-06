@@ -59,6 +59,15 @@ Images are then standardized to $256\times256$ pixels. Native $256\times256$ ima
 
 The implementation follows the relevant operations in \texttt{scc\_img\_trim.pro} (v2.4), \texttt{scc\_sebip.pro} (v1.16), \texttt{get\_biasmean.pro} (v1.8), and \texttt{get\_exptime.pro} (v1.3). The full-period implementation is preserved in the pipeline repository at revision \texttt{a705fb8}.
 
+Figure~\ref{fig:e12-preprocessing} illustrates the detector corrections and alignment using the current image of a Beacon observation pair acquired on December 12, 2010. The example uses a native $256\times256$ product, so trimming and resolution standardization do not change its dimensions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/e12_preprocessing_steps.pdf}
+\caption{Preprocessing of the COR2-A Beacon observation acquired at 22:54:24 UTC on December 12, 2010: original detector image, trimming, onboard processing correction, bias and exposure correction, resolution standardization, and north-up alignment. Each panel uses its own intensity display range, defined by the second and 98th percentiles, to reveal spatial structure. The colorbars indicate the corresponding intensity scales and units. This native $256\times256$ example does not require a change in image dimensions.}
+\label{fig:e12-preprocessing}
+\end{figure}
+
 \section{Image Alignment and Validity Masks}
 The corrected images are reprojected onto a common north-up grid using their world coordinate system (WCS) metadata. The target grid is defined by median solar-origin pixel coordinates and median absolute source scales, with zero world origin and identity rotation. Bilinear interpolation is used for intensity images.
 
@@ -75,6 +84,11 @@ Here, $J_i$ and $J_{i-1}$ are the current and previous aligned images, and $k$ i
 
 The difference retains units of DN/s without further time normalization. Moving bright structures can produce positive advancing fronts and negative trailing regions, although evolving streamers and artifacts can produce similar changes. The signed differences, validity masks, target WCS, and observation manifests are retained for downstream analysis.
 
-% Publication figure pending generation from an actual E12 observation pair.
-% Intended panels: original, trimmed, corrected, reduced, north-up, validity,
-% previous/current aligned images, common validity and signed difference.
+Figure~\ref{fig:e12-rd-validity} illustrates the subtraction and the construction of the common validity mask. The pair was selected from December 12, 2010, by the highest 99th percentile of absolute running-difference intensity over valid pixels, to illustrate a high-contrast difference. Reconstructing these two observations using the saved annual target WCS reproduced the archived running-difference array exactly, with a maximum absolute difference of zero, and reproduced the archived validity mask exactly. This is a preprocessing consistency check for this pair, not an assessment of CME detection accuracy.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/e12_running_difference.pdf}
+\caption{Running-difference construction for the COR2-A Beacon observations at 22:24:24 and 22:54:24 UTC on December 12, 2010. The upper panels show the two aligned images over their common valid region and the signed difference. The aligned images share an intensity display range; the difference uses symmetric limits determined by the 99th percentile of absolute valid differences. The lower panels show the previous, current, and common validity masks, with white indicating valid pixels and black indicating excluded pixels.}
+\label{fig:e12-rd-validity}
+\end{figure}
