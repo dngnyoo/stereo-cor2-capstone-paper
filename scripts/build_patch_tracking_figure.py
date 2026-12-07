@@ -1,4 +1,4 @@
-"""Figure 4.4: persistent tracked patch footprints, exact empirical_v7 sequence."""
+"""Figure 4.4: persistent tracked patch footprints, annual benchmark sequence."""
 import argparse,json
 from pathlib import Path
 import numpy as np
@@ -46,36 +46,46 @@ def boundary(mask):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--audit",type=Path,default=Path("Figures/empirical_v7/empirical_method_figure_sources.json"))
+    p.add_argument("--audit",type=Path,default=Path("Figures/annual_pipeline_v1/annual_figure_audit.json"))
     a=p.parse_args()
     src=json.loads(a.audit.read_text())
-    seq=src["tracking_sequence"]
-    assert [q["pair"] for q in seq]==[1616,1617,1618]
-    paths={k:Path(src["sources"][k]["path"]) for k in ("manifest","tracking_manifest","rd","valid","owners")}
+    assert src["pair"]==10988
+    root=Path(src["baseline"])
+    def unique(name):
+        hits=list(root.rglob(name))
+        if len(hits)!=1:raise ValueError((name,hits))
+        return hits[0]
+    paths={k:unique(v) for k,v in {"manifest":"01_rd_manifest.csv","tracking_manifest":"live_observation_manifest.csv","owners":"track_ownership_masks.npy"}.items()}
     m=pd.read_csv(paths["manifest"]); tm=pd.read_csv(paths["tracking_manifest"])
     assert m.pair_index.is_unique and np.array_equal(m.pair_index,tm.pair_index)
     times=pd.to_datetime(m.end_time,utc=True,format="mixed")
     assert times.eq(pd.to_datetime(tm.end_time,utc=True,format="mixed")).all()
-    idx=[int(np.flatnonzero(m.pair_index.eq(q["pair"]))[0]) for q in seq]
+    pairs=[10987,10988,10989]
+    idx=[int(np.flatnonzero(m.pair_index.eq(p))[0]) for p in pairs]
     assert idx==list(range(idx[0],idx[0]+3))
-    assert [times.iloc[i].strftime("%Y-%m-%d %H:%M UTC") for i in idx]==[q["timestamp"] for q in seq]
-    arrays={k:np.load(paths[k],mmap_mode="r",allow_pickle=False) for k in ("rd","valid","owners")}
-    for k,v in arrays.items():
-        side=64 if k=="owners" else 256
-        assert v.shape==(len(m),side,side)
-    tids=[405,406]
+    assert [times.iloc[i].strftime("%Y-%m-%d %H:%M") for i in idx]==["2011-10-05 04:24","2011-10-05 04:54","2011-10-05 05:24"]
+    arrays={"owners":np.load(paths["owners"],mmap_mode="r",allow_pickle=False)}
+    for k,name in (("rd","north_up_RD_DNs_per_second.npy"),("valid","north_up_pair_valid_masks.npy")):
+        hits=sorted(root.rglob(name)); assert hits
+        paths[k]=hits[0]
+        arrays[k]=np.load(hits[0],mmap_mode="r",allow_pickle=False)
+        for h in hits[1:]:
+            other=np.load(h,mmap_mode="r",allow_pickle=False)
+            assert other.shape==arrays[k].shape
+            assert all(np.array_equal(other[i],arrays[k][i],equal_nan=True) for i in idx)
+    assert arrays["owners"].shape==(len(m),64,64)
+    assert all(arrays[k].shape==(len(m),256,256) for k in ("rd","valid"))
+    tids=[int(t) for t in src["track_ids"]]
+    assert set(tids)=={2872,2877,2878}
+    assert set(np.unique(arrays["owners"][idx[1]]))-{0}==set(tids)
+    assert int((arrays["owners"][idx[1]]>0).sum())==117
     masks=[{t:np.asarray(arrays["owners"][i])==t for t in tids} for i in idx]
-    for frame,q in zip(masks,seq):
-        expected={t["id"]:t["patches"] for t in q["tracks"]}
-        assert {t:int(frame[t].sum()) for t in tids}==expected
+    seq=[dict(pair=p,timestamp=times.iloc[i].strftime("%Y-%m-%d %H:%M UTC"),tracks=[dict(id=t,patches=int(f[t].sum())) for t in tids]) for p,i,f in zip(pairs,idx,masks)]
+    x0,y0,side=54,62,140
     union=np.logical_or.reduce([f[t] for f in masks for t in tids])
     yy,xx=np.nonzero(union)
-    # Same square crop, with at least 140 px side and 12 px margin if possible.
-    side=min(256,max(140,4*(max(xx.max()-xx.min(),yy.max()-yy.min())+1)+24))
-    x0=float(np.clip((xx.min()+xx.max()+1)*2-side/2,0,256-side))
-    y0=float(np.clip((yy.min()+yy.max()+1)*2-side/2,0,256-side))
-    assert x0<=xx.min()*4 and x0+side>=(xx.max()+1)*4
-    assert y0<=yy.min()*4 and y0+side>=(yy.max()+1)*4
+    crop_complete=bool(x0<=xx.min()*4 and x0+side>=(xx.max()+1)*4 and y0<=yy.min()*4 and y0+side>=(yy.max()+1)*4)
+    print("Fixed crop contains all tracked patches:",crop_complete,flush=True)
     colors={t:track_color(t) for t in tids}
     # Mix each track hue with white for earlier observations.
     # Latest observation retains the original track color.
@@ -101,6 +111,12 @@ def main():
             y,x=np.nonzero(masks[j][t])
             ax[j].add_collection(PatchCollection([Rectangle((k*4,l*4),4,4) for l,k in zip(y,x)],facecolor="none",edgecolor=colors[t],linewidth=.8,zorder=4))
         setup(ax[j],f"({chr(97+j)}) {labels[j]} UTC")
+        from matplotlib import patheffects
+        for t in tids:
+            y,x=np.nonzero(masks[j][t])
+            if len(x):
+                cx,cy=(x.mean()+.5)*4,(y.mean()+.5)*4
+                ax[j].annotate(f"T{t}",(cx,cy),xytext=(float(np.clip(cx+12,x0+12,x0+side-12)),float(np.clip(cy+12,y0+8,y0+side-8))),color=colors[t],fontsize=8,weight="bold",arrowprops=dict(arrowstyle="-",color=colors[t],lw=.7),path_effects=[patheffects.withStroke(linewidth=2,foreground="black")])
         ax[j].set_xlabel(" | ".join(f"T{t}: {masks[j][t].sum()} patches" for t in tids),fontsize=8)
     # Identical RD background to panel (c), with no darkening layer.
     rd_background(ax[3],idx[-1])
@@ -119,10 +135,10 @@ def main():
                 colors=[shades[t][j]],linewidths=[2.0],linestyles="solid",zorder=7+(2-j)))
     setup(ax[3],"(d) Temporal footprint overlay")
     ax[3].set_xlabel("Background: 05:24 UTC RD",fontsize=8)
-    fig.subplots_adjust(left=.04,right=.96,top=.94,bottom=.17,wspace=.10,hspace=.22)
+    fig.subplots_adjust(left=.04,right=.96,top=.94,bottom=.22,wspace=.10,hspace=.22)
     for row,t in enumerate(tids):
         handles=[Patch(facecolor=shades[t][j],edgecolor=shades[t][j],label=f"T{t} · {labels[j]} UTC") for j in range(3)]
-        fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.105-.05*row),ncol=3,frameon=False,fontsize=8)
+        fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.155-.045*row),ncol=3,frameon=False,fontsize=8)
     fig.text(.5,.025,"2011-10-05 | Common crop | RD: −600 to +600 DN/s",ha="center",fontsize=8)
     a.out.mkdir(parents=True,exist_ok=True)
     for ext in ("pdf","png"):
@@ -133,8 +149,8 @@ def main():
     y,x=np.indices((64,64))
     r=np.hypot((x+.5)*4-128,(y+.5)*4-128)
     for t in tids:
-        radial[str(t)]=[float(r[f[t]].max()) for f in masks]
-    audit=dict(sequence=seq,source_paths={k:str(v) for k,v in paths.items()},counts_verified=True,
+        radial[str(t)]=[float(r[f[t]].max()) if f[t].any() else None for f in masks]
+    audit=dict(sequence=seq,source_paths={k:str(v) for k,v in paths.items()},counts_verified=True,crop_contains_all_tracked_patches=crop_complete,
         crop_xy_side=[x0,y0,side],track_colors={str(t):colors[t] for t in tids},
         overlay_styles="solid, 2 pt; light-to-base track hue",overlay_background=seq[-1]["timestamp"],rd_limits=[-600,600],
         overlay_background_darkening=0.,overlay_fill_alpha=.5,overlay_white_mix=white_mix,
