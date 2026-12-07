@@ -13,8 +13,34 @@ from scipy.ndimage import gaussian_filter
 from astropy.io import fits
 from astropy.wcs import WCS
 from cme_pipeline.utils.geometry import compute_wcs_rasters,circular_diff_deg,minimal_circular_enclosing_arc
-from cme_pipeline.family_colors import track_color
 from cme_pipeline.stages.segmentation.visualization import get_rd_cmap,VMIN_RD,VMAX_RD
+
+def label_track(axis,t,mask,colors,occupied):
+    """Locate an external label near an actual owned patch."""
+    yy,xx=np.nonzero(mask)
+    if not len(xx):return
+    pts=np.column_stack(((xx+.5)*4,(yy+.5)*4))
+    cy,cx=yy.mean(),xx.mean()
+    centroid=np.array([(cx+.5)*4,(cy+.5)*4])
+    # Candidate label centers clear all displayed structures and prior labels.
+    oy,ox=np.nonzero(occupied)
+    support=np.column_stack(((ox+.5)*4,(oy+.5)*4))
+    candidates=np.array([(x,y) for y in range(14,243,4) for x in range(24,233,4)])
+    delta=np.abs(candidates[:,None,:]-support[None,:,:])
+    clear=~np.any((delta[:,:,0]<23)&(delta[:,:,1]<10),axis=1)
+    placed=getattr(axis,"_track_label_positions",[])
+    for p in placed:
+        clear &= ~((np.abs(candidates[:,0]-p[0])<46)&(np.abs(candidates[:,1]-p[1])<18))
+    if not clear.any():raise ValueError("No clear external track label position")
+    candidates=candidates[clear]
+    distances=np.linalg.norm(candidates[:,None,:]-pts[None,:,:],axis=2)
+    cost=distances.min(axis=1)+.10*np.linalg.norm(candidates-centroid,axis=1)
+    j=int(np.argmin(cost)); pos=candidates[j]; anchor=pts[int(np.argmin(distances[j]))]
+    axis._track_label_positions=placed+[pos]
+    axis.annotate(f"T{t}",xy=anchor,xytext=pos,ha="center",va="center",
+                  fontsize=8.5,color=colors[t],weight="bold",
+                  arrowprops=dict(arrowstyle="-",color=colors[t],lw=.9,shrinkA=3,shrinkB=0),
+                  path_effects=[patheffects.withStroke(linewidth=2,foreground="black")],zorder=20)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -159,13 +185,13 @@ def main():
     assert sum(q["original_pixels"] for q in info.values())==1254
     assert sum(q["recovered_pixels"] for q in info.values())==2782
     # Exact common crop; totals are full-frame counts, report any clipping.
-    x0,y0,side=54,62,140
+    x0,y0,side=0,0,256
     crop=np.zeros((256,256),bool);crop[y0:y0+side,x0:x0+side]=True
     outside=dict(original_patches=int((old&~crop.reshape(64,4,64,4).transpose(0,2,1,3).all(axis=(2,3))).sum()),
                  recovered_patches=int((new&~crop.reshape(64,4,64,4).transpose(0,2,1,3).all(axis=(2,3))).sum()),
                  original_pixels=int((bp&~crop).sum()),recovered_pixels=int((fp&~crop).sum()))
-    print("Support not fully inside fixed crop:",outside,flush=True)
-    colors={t:track_color(t) for t in tids}
+    print("Support outside full frame:",outside,flush=True)
+    colors={2872:"#e08a00",2877:"#33b816",2878:"#b81662"}
     assert (VMIN_RD,VMAX_RD)==(-600,600)
     img=np.ma.masked_where(~np.asarray(val_all[i],bool)|~np.isfinite(rd_all[i]),rd_all[i])
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"pdf.fonttype":42})
@@ -175,14 +201,6 @@ def main():
         if len(xx):axis.add_collection(PatchCollection([Rectangle((x*4,y*4),4,4) for y,x in zip(yy,xx)],
             facecolor=color if fill else "none",edgecolor=color,linewidth=.55 if fill else 1.,
             alpha=.5 if fill else 1.,zorder=3 if fill else 5))
-    def label_track(axis,t,mask):
-        yy,xx=np.nonzero(mask)
-        if not len(xx):return
-        cx,cy=(xx.mean()+.5)*4,(yy.mean()+.5)*4
-        dx,dy=cx-(sx+.5),cy-(sy+.5); norm=max(np.hypot(dx,dy),1.)
-        tx,ty=np.clip([cx+19*dx/norm,cy+19*dy/norm],[x0+12,y0+8],[x0+side-12,y0+side-8])
-        axis.annotate(f"T{t}",xy=(cx,cy),xytext=(tx,ty),ha="center",va="center",fontsize=8,color=colors[t],weight="bold",
-            arrowprops=dict(arrowstyle="-",color=colors[t],lw=.7),path_effects=[patheffects.withStroke(linewidth=2,foreground="black")],zorder=12)
     def note(key,total):
         return " · ".join(f"T{t}: {info[t][key]}" for t in tids)+"\n"+total
     titles=["(a) RD","(b) Patches without recovery","(c) Recovery search region","(d) Patches with recovery",
@@ -193,9 +211,9 @@ def main():
         for sp in axis.spines.values():sp.set_visible(False)
     for t in tids:
         q=info[t]; orig=own==t; final=rec==t; added=final&~orig; c=colors[t]
-        boxes(ax[1],orig,c);label_track(ax[1],t,orig)
+        boxes(ax[1],orig,c);label_track(ax[1],t,orig,colors,old)
         boxes(ax[2],added,c,True)
-        boxes(ax[3],added,c,True);boxes(ax[3],orig,c);label_track(ax[3],t,final)
+        boxes(ax[3],added,c,True);boxes(ax[3],orig,c);label_track(ax[3],t,final,colors,new)
         for axis,mask in ((ax[4],bp&expand(orig)),(ax[5],fp&expand(final))):
             if mask.any():axis.contour(mask.astype(float),levels=[.5],origin="lower",extent=(0,256,0,256),colors=[c],linewidths=1.1,zorder=5)
         # Draw boundaries from the actual WCS PA/radius fields (not approximate Euclidean angles).
@@ -215,7 +233,7 @@ def main():
                 if abs(float(circular_diff_deg(g["pa_raster"][y,x],angle)))<2:
                     ax[2].text(x+.5,y+.5,f"{angle:.0f}°",color=c,fontsize=7,weight="bold",
                                ha="center",va="center",zorder=11,path_effects=[patheffects.withStroke(linewidth=2,foreground="black")])
-        label_track(ax[2],t,final)
+        label_track(ax[2],t,final,colors,new)
     if gray.any():boxes(ax[2],gray,"#888888")
     ax[0].set_xlabel(f"{stamp:%Y-%m-%d %H:%M} UTC",fontsize=8)
     ax[1].set_xlabel(note("original_patches","117 patches"),fontsize=8)
@@ -227,7 +245,7 @@ def main():
     fig.legend(handles=[Patch(facecolor=colors[t],label=f"T{t}") for t in tids],loc="lower center",bbox_to_anchor=(.5,.105),ncol=3,frameon=False)
     fig.text(.5,.08,"Solid: original patches | Light fill: added by recovery | Dashed: recovery search region (PA ±5°)",ha="center",fontsize=8)
     fig.text(.5,.05,("Gray: signal-qualified patches owned by other tracks | " if gray.any() else "")+"RD: −600 to +600 DN/s | Full-frame counts",ha="center",fontsize=8)
-    fig.text(.5,.023,"PA: counterclockwise from solar north | Annual pair 10988 | Common crop",ha="center",fontsize=8)
+    fig.text(.5,.023,"PA: counterclockwise from solar north | Annual pair 10988 | Full frame",ha="center",fontsize=8)
     a.out.mkdir(parents=True,exist_ok=True)
     for ext in ("pdf","png"):fig.savefig(a.out/f"observed_recovery.{ext}",dpi=240,bbox_inches="tight",pad_inches=.05)
     plt.close(fig)
