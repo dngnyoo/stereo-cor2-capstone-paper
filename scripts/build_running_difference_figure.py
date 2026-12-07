@@ -81,6 +81,8 @@ def main():
     fig,axs=plt.subplots(2,2,figsize=(7.4,7.2),layout="constrained")
     ax=axs.ravel()
     def show(axis,data,title,cmap,low,high,unit=None):
+        cmap=plt.get_cmap(cmap).copy()
+        cmap.set_bad("black")
         im=axis.imshow(data,origin="lower",extent=(0,256,0,256),interpolation="nearest",cmap=cmap,vmin=low,vmax=high)
         axis.set(title=title,xticks=[],yticks=[],aspect="equal")
         if unit:
@@ -97,25 +99,25 @@ def main():
                    xycoords="axes fraction",color="#ffd54f",ha="center",weight="bold",
                    arrowprops=dict(arrowstyle="->",color="#ffd54f",lw=1.6))
     show(ax[1],valid,"(b) Common validity mask","gray",0,1)
-    def label_region(mask,text,xytext):
+    def label_region(mask,text,xytext,target):
         yy,xx=np.nonzero(mask)
         if not len(xx):raise ValueError("No region for "+text)
         # Pick a real invalid pixel close to the requested label.
-        tx,ty=xytext
+        tx,ty=target
         j=np.argmin((xx-tx)**2+(yy-ty)**2)
         ax[1].annotate(text,xy=(xx[j]+.5,yy[j]+.5),xytext=xytext,
                       ha="center",va="center",color="#ffd54f",fontsize=9,
                       bbox=dict(facecolor="#222222",alpha=.9,edgecolor="none",pad=3),
-                      arrowprops=dict(arrowstyle="->",color="#ffd54f",lw=1.2))
+                      arrowprops=dict(arrowstyle="-|>",color="#ffd54f",lw=2.0,mutation_scale=15,shrinkA=4,shrinkB=0))
     occ=(ob|oa)&~valid
-    label_region(occ,"Occulter",(181,135))
+    label_region(occ,"Occulter",(190,125),(128,128))
     yy,xx=np.indices(valid.shape)
     outer=(~valid)&~occ&((xx<32)|(xx>223)|(yy<32)|(yy>223))
-    label_region(outer,"Detector edge /\nunsupported field",(174,218))
+    label_region(outer,"Detector edge /\nunsupported field",(105,195),(15,240))
     ax[1].set_xlabel("White: valid   |   Black: excluded",fontsize=9)
     masked=np.ma.masked_where(~valid|~np.isfinite(rd),rd)
     show(ax[2],masked,"(c) Signed RD (full range)","gray",-span,span,"DN/s")
-    show(ax[3],masked,"(d) Pipeline RD display",get_rd_cmap(),VMIN_RD,VMAX_RD,"DN/s")
+    show(ax[3],masked,"(d) RD display (±600 DN/s)",get_rd_cmap(),VMIN_RD,VMAX_RD,"DN/s")
     fig.suptitle(f"{pd.Timestamp(row.end_time):%Y-%m-%d %H:%M} UTC | Annual pair {audit['pair']}",fontsize=11)
     a.out.mkdir(parents=True,exist_ok=True)
     for ext in ("pdf","png"):
@@ -125,7 +127,7 @@ def main():
         source_run=str(a.baseline),manifest=str(manifest),array_index=i,mask_path=str(mask_path),mask_sha256=mask_sha,
         rd_sha256=hashlib.sha256(rd.tobytes()).hexdigest(),valid_sha256=hashlib.sha256(valid.tobytes()).hexdigest(),
         replay_max_absolute_error=err,validity_exact=True,rd_allclose=True,north_vector=north.tolist(),
-        current_display_limits=lim.tolist(),scientific_rd_limits=[-span,span],pipeline_rd_limits=[-600,600])
+        current_display_limits=lim.tolist(),scientific_rd_limits=[-span,span],pipeline_rd_limits=[-600,600],figure_style="simplified_v3",invalid_display="black")
     (a.out/"running_difference_figure_audit.json").write_text(json.dumps(provenance,indent=2)+"\n")
     print(json.dumps(provenance,indent=2))
     print("FIGURE 3.2: PASS")
