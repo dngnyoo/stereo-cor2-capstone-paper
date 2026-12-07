@@ -104,18 +104,19 @@ def main():
         ax[j].set_xlabel(" | ".join(f"T{t}: {masks[j][t].sum()} patches" for t in tids),fontsize=8)
     # Identical RD background to panel (c), with no darkening layer.
     rd_background(ax[3],idx[-1])
-    # Fill in chronological order so overlapping interiors show the latest
-    # observed footprint. Keep every time boundary visible above the fills.
-    for j,frame in enumerate(masks):
+    # Draw latest first, earliest last, so older footprints remain visible.
+    # The footprints need not be nested; this is a display ordering only.
+    for j in reversed(range(len(masks))):
+        frame=masks[j]
         for t in tids:
             y,x=np.nonzero(frame[t])
             ax[3].add_collection(PatchCollection(
                 [Rectangle((k*4,l*4),4,4) for l,k in zip(y,x)],
-                facecolor=[shades[t][j]],edgecolor="none",alpha=.72,zorder=3+j))
-    for j,frame in enumerate(masks):
+                facecolor=[shades[t][j]],edgecolor="none",alpha=.5,zorder=3+(2-j)))
+    for j in reversed(range(len(masks))):
         for t in tids:
-            ax[3].add_collection(LineCollection(boundary(frame[t]),
-                colors=[shades[t][j]],linewidths=[2.0],linestyles="solid",zorder=7+j))
+            ax[3].add_collection(LineCollection(boundary(masks[j][t]),
+                colors=[shades[t][j]],linewidths=[2.0],linestyles="solid",zorder=7+(2-j)))
     setup(ax[3],"(d) Temporal footprint overlay")
     ax[3].set_xlabel("Background: 05:24 UTC RD",fontsize=8)
     fig.subplots_adjust(left=.04,right=.96,top=.94,bottom=.17,wspace=.10,hspace=.22)
@@ -136,8 +137,8 @@ def main():
     audit=dict(sequence=seq,source_paths={k:str(v) for k,v in paths.items()},counts_verified=True,
         crop_xy_side=[x0,y0,side],track_colors={str(t):colors[t] for t in tids},
         overlay_styles="solid, 2 pt; light-to-base track hue",overlay_background=seq[-1]["timestamp"],rd_limits=[-600,600],
-        overlay_background_darkening=0.,overlay_fill_alpha=.72,overlay_white_mix=white_mix,
-        overlay_shades={str(t):shades[t] for t in tids},overlay_overlap_policy="latest fill on top; all time boundaries drawn above fills",
+        overlay_background_darkening=0.,overlay_fill_alpha=.5,overlay_white_mix=white_mix,
+        overlay_shades={str(t):shades[t] for t in tids},overlay_overlap_policy="earliest fill on top; all time boundaries drawn above fills in reverse chronological order",
         max_patch_center_radius_px=radial,radial_note="Nominal image center (128,128); descriptive proxy, not WCS-derived kinematics.")
     (a.out/"patch_tracking_figure_audit.json").write_text(json.dumps(audit,indent=2)+"\n")
     print(json.dumps(audit,indent=2))
