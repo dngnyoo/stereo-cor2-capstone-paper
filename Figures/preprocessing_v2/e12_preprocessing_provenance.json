@@ -1,0 +1,60 @@
+{
+  "revision": "a705fb81c9d9fc73cd912a41e2986162417bdfa1",
+  "run": "/home/dyoo12/stereo_cor2_e12/runs/e12_2007_identity_002",
+  "row": {
+    "pair_index": "1",
+    "date_str": "20070302",
+    "rd_pair_id": "20071231_00001",
+    "start_time": "2007-03-02T00:12:00.006000",
+    "end_time": "2007-03-02T00:42:00.006000",
+    "delta_t_min": "30.0",
+    "start_file": "/data/STEREO_COR/STEREO-A/science/20070302/20070302_001200_d7c2A.fts",
+    "end_file": "/data/STEREO_COR/STEREO-A/science/20070302/20070302_004200_d7c2A.fts",
+    "unit": "DN/s"
+  },
+  "array_index": 0,
+  "mask": "/home/dyoo12/stereo_cor2_e12/Calibration/cor2A_mask.fts",
+  "mask_sha256": "7cde9474fa9d1fe93d9a6ff08464598d5d2250b423b00be449ca24b2ec7ca606",
+  "max_absolute_rd_error": 0.0,
+  "validity_exact": true,
+  "rd_allclose": true,
+  "raw_shape": [
+    512,
+    512
+  ],
+  "trimmed_shape": [
+    512,
+    512
+  ],
+  "trim_bounds_zero_based_exclusive": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "removed_pixels": 0,
+  "bias_dn": 10977.759765632,
+  "exposure_sec": 6.00024398485,
+  "sebip_median_ratio": 32.0,
+  "block_factor": 2,
+  "reduced_shape": [
+    256,
+    256
+  ],
+  "inset_roi_reduced_xywh": [
+    122,
+    150,
+    8,
+    8
+  ],
+  "input_north_vector": [
+    -0.09828137127880035,
+    0.9951586667760868
+  ],
+  "target_north_vector": [
+    0.0,
+    1.0
+  ],
+  "input_north_angle_from_up_deg": -5.640212769986394,
+  "display": "Raw/trim shared DN stretch; SEBIP mapping in actual DN; resolution insets share native-equivalent DN/s; reduced main panel retains block sums; reduced/aligned shared stretch."
+}
