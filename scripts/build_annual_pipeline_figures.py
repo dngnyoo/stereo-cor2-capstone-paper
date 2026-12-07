@@ -12,7 +12,7 @@ from scipy.ndimage import gaussian_filter,label,binary_fill_holes
 from astropy.io import fits
 from astropy.wcs import WCS
 from cme_pipeline.utils.geometry import compute_wcs_rasters
-from cme_pipeline.family_colors import track_color
+TRACK_COLORS={2877:'#33b816',2878:'#b81662',2872:'#e08a00'}
 from cme_pipeline.stages.segmentation.visualization import get_rd_cmap,VMIN_RD,VMAX_RD
 
 def main():
@@ -94,18 +94,23 @@ def main():
         if q.sum()<=int(settings.get("max_hole_fill_px",16)):filled|=q
     replay=filled&roi
     if not np.array_equal(replay,final):raise ValueError("Segmentation replay differs from archived mask")
+    assert pair==10988 and set(np.unique(recowners))-{0}==set(TRACK_COLORS)
+    assert [int(x.sum()) for x in (detected,owners>0,old,recovered,roi,raw,retained,final,final&~retained)]==[124,117,117,228,3607,2779,2770,2782,12]
+    assert (VMIN_RD,VMAX_RD)==(-600,600)
     # Render only after exact replay verification.
     a.out.mkdir(parents=True,exist_ok=True)
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"pdf.fonttype":42})
     img=np.ma.masked_where(~valid|~np.isfinite(rd),rd)
+    rd_cmap=plt.get_cmap(get_rd_cmap()).copy()
+    rd_cmap.set_bad("black")
     def panel(ax,title,patches=(),pixels=(),note="",ownership=None):
-        ax.imshow(img,origin="lower",extent=(0,256,0,256),cmap=get_rd_cmap(),vmin=VMIN_RD,vmax=VMAX_RD,interpolation="nearest")
+        ax.imshow(img,origin="lower",extent=(0,256,0,256),cmap=rd_cmap,vmin=VMIN_RD,vmax=VMAX_RD,interpolation="nearest")
         if patches:
             for edge in range(0,257,4):
                 ax.axhline(edge,color="black",lw=.12,alpha=.12);ax.axvline(edge,color="black",lw=.12,alpha=.12)
         for mask,color in patches:
             yy,xx=np.nonzero(mask)
-            if len(xx):ax.add_collection(PatchCollection([Rectangle((x*4,y*4),4,4) for y,x in zip(yy,xx)],facecolor="none",edgecolor=color,linewidth=.55))
+            if len(xx):ax.add_collection(PatchCollection([Rectangle((x*4,y*4),4,4) for y,x in zip(yy,xx)],facecolor="none",edgecolor=color,linewidth=.9))
         for mask,color in pixels:
             if mask.any():ax.contour(mask.astype(float),levels=[.5],origin="lower",extent=(0,256,0,256),colors=[color],linewidths=.85)
         if ownership is not None:
@@ -117,35 +122,37 @@ def main():
                 dx,dy=cx-128,cy-128
                 norm=max(np.hypot(dx,dy),1.)
                 tx,ty=np.clip([cx+48*dx/norm,cy+48*dy/norm],40,216)
-                color=track_color(int(tid))
+                color=TRACK_COLORS[int(tid)]
                 ax.annotate(f"T{tid}",xy=(cx,cy),xytext=(tx,ty),ha="center",va="center",color=color,weight="bold",fontsize=8,arrowprops=dict(arrowstyle="-",color=color,lw=.8),path_effects=[patheffects.withStroke(linewidth=1.5,foreground="black")])
         ax.set(xlim=(0,256),ylim=(0,256),aspect="equal",xticks=[],yticks=[])
         ax.set_title(title,pad=5);ax.set_xlabel(note,fontsize=8)
         for spine in ax.spines.values():spine.set_visible(False)
-    def layers(o):return [(o==t,track_color(int(t))) for t in np.unique(o) if t>0]
+    def layers(o):return [(o==t,TRACK_COLORS[int(t)]) for t in np.unique(o) if t>0]
     def save(fig,name):
         fig.subplots_adjust(left=.02,right=.98,top=.93,bottom=.13,wspace=.08,hspace=.30)
         fig.text(.5,.035,f"{dates.iloc[i]:%Y-%m-%d %H:%M} UTC | RD: ±600 DN/s | Annual pair {pair}",ha="center",fontsize=8)
         for ext in ("pdf","png"):fig.savefig(a.out/f"{name}.{ext}",bbox_inches="tight",dpi=240,pad_inches=.05)
         plt.close(fig)
-    red="#ff0000";green="#18bb27"
+    red="#ff0000";yellow="#ffd400"
     fig,ax=plt.subplots(2,3,figsize=(7.5,5.5))
     panel(ax[0,0],"(a) Running difference")
     panel(ax[0,1],"(b) Patch detection",[(detected,red)],note=f"{detected.sum()} patches")
     panel(ax[0,2],"(c) Patch tracking",layers(owners),ownership=owners,note=f"{(owners>0).sum()} patches")
     panel(ax[1,0],"(d) Track filtering",layers(np.where(old,owners,0)),note=f"{old.sum()} patches")
     panel(ax[1,1],"(e) Patch recovery",layers(recowners),note=f"{recovered.sum()} patches")
-    panel(ax[1,2],"(f) Pixel segmentation",pixels=[(final&expand(recowners==t),track_color(int(t))) for t in np.unique(recowners) if t>0],note=f"{final.sum()} pixels")
+    panel(ax[1,2],"(f) Pixel segmentation",pixels=[(final&expand(recowners==t),TRACK_COLORS[int(t)]) for t in np.unique(recowners) if t>0],note=f"{final.sum()} pixels")
     save(fig,"processing_pipeline")
     fig,ax=plt.subplots(2,3,figsize=(7.5,5.5))
     panel(ax[0,0],"(a) Running difference")
-    panel(ax[0,1],"(b) Recovered patches",[(recovered,red)],note=f"{recovered.sum()} patches")
-    panel(ax[0,2],"(c) Eligible pixel ROI",pixels=[(roi,red)],note=f"{roi.sum()} pixels")
-    panel(ax[1,0],"(d) Positive Z-score core",pixels=[(raw,red)],note=f"{raw.sum()} pixels")
-    panel(ax[1,1],"(e) Retained islands",pixels=[(retained,red)],note=f"{retained.sum()} pixels")
-    panel(ax[1,2],"(f) Final pixels",pixels=[(retained&roi,red),(final&~retained,green)],note=f"{final.sum()} pixels; +{(final&~retained).sum()} filled")
+    panel(ax[0,1],"(b) Recovered patches",layers(recowners),note=f"{recovered.sum()} patches")
+    panel(ax[0,2],"(c) Eligible pixel ROI",pixels=[(roi,"black")],note=f"{roi.sum()} pixels")
+    panel(ax[1,0],"(d) Positive Z-score core",pixels=[(raw,"black")],note=f"{raw.sum()} pixels")
+    panel(ax[1,1],"(e) Retained islands",pixels=[(retained,"black")],note=f"{retained.sum()} pixels")
+    panel(ax[1,2],"(f) Final pixels",pixels=[(final&expand(recowners==t),TRACK_COLORS[int(t)]) for t in np.unique(recowners) if t>0]+[(final&~retained,yellow)],note=f"{final.sum()} pixels; +{(final&~retained).sum()} filled")
+    from matplotlib.lines import Line2D
+    fig.legend(handles=[Line2D([0],[0],color=TRACK_COLORS[t],lw=1.5,label=f"T{t}") for t in sorted(TRACK_COLORS)]+[Line2D([0],[0],color="black",lw=1.5,label="Union / positive core"),Line2D([0],[0],color=yellow,lw=1.5,label="Filled pixels (+12)")],loc="lower center",bbox_to_anchor=(.5,.065),ncol=5,fontsize=7,frameon=False)
     save(fig,"observed_pixel_segmentation")
-    audit=dict(pair=pair,timestamp=str(dates.iloc[i]),baseline=str(a.baseline),r1=str(a.r1),detected=int(detected.sum()),tracked=int((owners>0).sum()),filtered=int(old.sum()),recovered=int(recovered.sum()),roi=int(roi.sum()),raw_core=int(raw.sum()),retained_islands=int(retained.sum()),final_pixels=int(final.sum()),filled_pixels=int((final&~retained).sum()),segmentation_replay_exact=True,track_ids=[int(t) for t in np.unique(recowners) if t>0],settings=settings)
+    audit=dict(pair=pair,timestamp=str(dates.iloc[i]),baseline=str(a.baseline),r1=str(a.r1),detected=int(detected.sum()),tracked=int((owners>0).sum()),filtered=int(old.sum()),recovered=int(recovered.sum()),roi=int(roi.sum()),raw_core=int(raw.sum()),retained_islands=int(retained.sum()),final_pixels=int(final.sum()),filled_pixels=int((final&~retained).sum()),segmentation_replay_exact=True,track_colors=TRACK_COLORS,rd_limits=[-600,600],invalid_color="black",filled_pixel_color=yellow,figure_style="unified_colors_v2",track_ids=[int(t) for t in np.unique(recowners) if t>0],settings=settings)
     (a.out/"annual_figure_audit.json").write_text(json.dumps(audit,indent=2)+"\n")
     print(json.dumps(audit,indent=2))
 if __name__=="__main__":main()
