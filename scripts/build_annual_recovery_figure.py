@@ -203,6 +203,18 @@ def main():
         # Boundary of the continuous sector sampled at pixel centers.
         field=np.minimum.reduce([g["radius_raster"]-q["r_min"],q["r_max"]-g["radius_raster"],q["pa_span"]/2-np.abs(diff)])
         ax[2].contour(field,levels=[0],origin="lower",extent=(0,256,0,256),colors=[c],linestyles="--",linewidths=1.4,zorder=6)
+        # Place endpoint PA labels beside the visible portion of each radial edge.
+        for angle in (q["pa_start"],q["pa_end"]):
+            target_r=min(q["r_max"],max(q["r_min"],.75*q["r_max"]))
+            yy,xx=np.indices((256,256))
+            visible=(xx+.5>=x0+6)&(xx+.5<=x0+side-6)&(yy+.5>=y0+6)&(yy+.5<=y0+side-6)
+            radial_ok=(g["radius_raster"]>=q["r_min"])&(g["radius_raster"]<=q["r_max"])
+            loss=np.abs(circular_diff_deg(g["pa_raster"],angle))*2+np.abs(g["radius_raster"]-target_r)*.05
+            if np.any(visible&radial_ok):
+                y,x=np.unravel_index(np.argmin(np.where(visible&radial_ok,loss,np.inf)),loss.shape)
+                if abs(float(circular_diff_deg(g["pa_raster"][y,x],angle)))<2:
+                    ax[2].text(x+.5,y+.5,f"{angle:.0f}°",color=c,fontsize=7,weight="bold",
+                               ha="center",va="center",zorder=11,path_effects=[patheffects.withStroke(linewidth=2,foreground="black")])
         label_track(ax[2],t,final)
     if gray.any():boxes(ax[2],gray,"#888888")
     ax[0].set_xlabel(f"{stamp:%Y-%m-%d %H:%M} UTC",fontsize=8)
