@@ -8,6 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
+from matplotlib.colors import to_rgb
+from matplotlib.patches import Patch
 from cme_pipeline.family_colors import track_color
 from cme_pipeline.stages.segmentation.visualization import get_rd_cmap,VMIN_RD,VMAX_RD
 
@@ -75,7 +77,10 @@ def main():
     assert x0<=xx.min()*4 and x0+side>=(xx.max()+1)*4
     assert y0<=yy.min()*4 and y0+side>=(yy.max()+1)*4
     colors={t:track_color(t) for t in tids}
-    styles=[":","--","-"]
+    # Mix each track hue with white for earlier observations.
+    # Latest observation retains the original track color.
+    white_mix=[.72,.36,0.]
+    shades={t:[tuple((1-w)*np.asarray(to_rgb(colors[t]))+w) for w in white_mix] for t in tids}
     labels=["04:24","04:54","05:24"]
     assert (VMIN_RD,VMAX_RD)==(-600,600)
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"pdf.fonttype":42})
@@ -97,19 +102,26 @@ def main():
             ax[j].add_collection(PatchCollection([Rectangle((k*4,l*4),4,4) for l,k in zip(y,x)],facecolor="none",edgecolor=colors[t],linewidth=.8,zorder=4))
         setup(ax[j],f"({chr(97+j)}) {labels[j]} UTC")
         ax[j].set_xlabel(" | ".join(f"T{t}: {masks[j][t].sum()} patches" for t in tids),fontsize=8)
-    # Use latest RD as a subdued spatial reference, not an intensity composite.
+    # Identical RD background to panel (c), with no darkening layer.
     rd_background(ax[3],idx[-1])
-    ax[3].add_patch(Rectangle((x0,y0),side,side,facecolor="black",alpha=.35,edgecolor="none",zorder=2))
+    # Fill in chronological order so overlapping interiors show the latest
+    # observed footprint. Keep every time boundary visible above the fills.
     for j,frame in enumerate(masks):
         for t in tids:
-            ax[3].add_collection(LineCollection(boundary(frame[t]),colors=[colors[t]],linewidths=[1.5],linestyles=[styles[j]],zorder=3+j,alpha=1.))
+            y,x=np.nonzero(frame[t])
+            ax[3].add_collection(PatchCollection(
+                [Rectangle((k*4,l*4),4,4) for l,k in zip(y,x)],
+                facecolor=[shades[t][j]],edgecolor="none",alpha=.72,zorder=3+j))
+    for j,frame in enumerate(masks):
+        for t in tids:
+            ax[3].add_collection(LineCollection(boundary(frame[t]),
+                colors=[shades[t][j]],linewidths=[2.0],linestyles="solid",zorder=7+j))
     setup(ax[3],"(d) Temporal footprint overlay")
     ax[3].set_xlabel("Background: 05:24 UTC RD",fontsize=8)
     fig.subplots_adjust(left=.04,right=.96,top=.94,bottom=.17,wspace=.10,hspace=.22)
-    handles=[Line2D([0],[0],color=colors[t],lw=2,label=f"T{t}") for t in tids]
-    fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.105),ncol=2,frameon=False)
-    handles=[Line2D([0],[0],color="0.25",lw=1.7,linestyle=s,label=l+" UTC") for s,l in zip(styles,labels)]
-    fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.055),ncol=3,frameon=False)
+    for row,t in enumerate(tids):
+        handles=[Patch(facecolor=shades[t][j],edgecolor=shades[t][j],label=f"T{t} · {labels[j]} UTC") for j in range(3)]
+        fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.105-.05*row),ncol=3,frameon=False,fontsize=8)
     fig.text(.5,.025,"2011-10-05 | Common crop | RD: −600 to +600 DN/s",ha="center",fontsize=8)
     a.out.mkdir(parents=True,exist_ok=True)
     for ext in ("pdf","png"):
@@ -123,7 +135,9 @@ def main():
         radial[str(t)]=[float(r[f[t]].max()) for f in masks]
     audit=dict(sequence=seq,source_paths={k:str(v) for k,v in paths.items()},counts_verified=True,
         crop_xy_side=[x0,y0,side],track_colors={str(t):colors[t] for t in tids},
-        overlay_styles=styles,overlay_background=seq[-1]["timestamp"],rd_limits=[-600,600],
+        overlay_styles="solid, 2 pt; light-to-base track hue",overlay_background=seq[-1]["timestamp"],rd_limits=[-600,600],
+        overlay_background_darkening=0.,overlay_fill_alpha=.72,overlay_white_mix=white_mix,
+        overlay_shades={str(t):shades[t] for t in tids},overlay_overlap_policy="latest fill on top; all time boundaries drawn above fills",
         max_patch_center_radius_px=radial,radial_note="Nominal image center (128,128); descriptive proxy, not WCS-derived kinematics.")
     (a.out/"patch_tracking_figure_audit.json").write_text(json.dumps(audit,indent=2)+"\n")
     print(json.dumps(audit,indent=2))
