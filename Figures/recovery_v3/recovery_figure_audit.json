@@ -83,13 +83,13 @@
   "additions_inside_wedge": true,
   "foreign_owned_signal_qualified_unique": 7,
   "crop_xy_side": [
-    54,
-    62,
-    140
+    0,
+    0,
+    256
   ],
   "support_not_fully_inside_crop": {
-    "original_patches": 8,
-    "recovered_patches": 8,
+    "original_patches": 0,
+    "recovered_patches": 0,
     "original_pixels": 0,
     "recovered_pixels": 0
   },
@@ -102,9 +102,9 @@
     128.0075651329699
   ],
   "track_colors": {
-    "2872": "#b8161c",
-    "2877": "#b86716",
-    "2878": "#3816b8"
+    "2872": "#e08a00",
+    "2877": "#33b816",
+    "2878": "#b81662"
   },
   "gate_source": "saved r1_track_frames.csv; verified prior recovered support, radial prediction and patch gate counts",
   "exclusion_note": "Signal-qualified foreign original ownership before propagation; not a counterfactual count of connected recovery additions."
