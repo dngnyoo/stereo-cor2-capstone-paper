@@ -13,6 +13,18 @@
   "final_pixels": 2782,
   "filled_pixels": 12,
   "segmentation_replay_exact": true,
+  "track_colors": {
+    "2877": "#33b816",
+    "2878": "#b81662",
+    "2872": "#e08a00"
+  },
+  "rd_limits": [
+    -600,
+    600
+  ],
+  "invalid_color": "black",
+  "filled_pixel_color": "#ffd400",
+  "figure_style": "unified_colors_v2",
   "track_ids": [
     2872,
     2877,
