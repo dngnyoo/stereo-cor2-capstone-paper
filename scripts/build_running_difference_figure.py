@@ -32,7 +32,11 @@ def main():
     hits=np.flatnonzero(m.pair_index.eq(audit["pair"]))
     assert len(hits)==1
     i=int(hits[0]); row=m.iloc[i]
-    assert pd.Timestamp(row.end_time)==pd.Timestamp(audit["timestamp"])
+    actual_time=pd.to_datetime(row.end_time,utc=True)
+    expected_time=pd.to_datetime(audit["timestamp"],utc=True)
+    print(f"Pair {audit['pair']}: manifest={actual_time}, audit={expected_time}",flush=True)
+    if actual_time != expected_time:
+        raise ValueError(f"Observation timestamp mismatch: {actual_time} != {expected_time}")
     assert row.unit=="DN/s"
     def frame(name):
         hits=list(a.baseline.rglob(name))
