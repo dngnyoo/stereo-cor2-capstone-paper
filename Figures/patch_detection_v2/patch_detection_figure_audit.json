@@ -1,0 +1,40 @@
+{
+  "pair": 1617,
+  "timestamp": "2011-10-05 04:54 UTC",
+  "source_audit": "Figures/empirical_v7/empirical_method_figure_sources.json",
+  "paths": {
+    "rd": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_RD_DNs_per_second.npy",
+    "valid": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_pair_valid_masks.npy",
+    "manifest": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
+    "tracking_manifest": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/live_observation_manifest.csv",
+    "raw": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/raw/patch_state_p04.npy",
+    "raw_summary": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/raw/frame_detection_summary.csv",
+    "qc": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/02_detection/data/qc/patch_state_p04.npy",
+    "input": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/tracking_input_activation_p04.npy"
+  },
+  "activation_counts": [
+    14,
+    40,
+    124
+  ],
+  "final_p04": 124,
+  "tracking_input": 117,
+  "floor_removed": 0,
+  "small_removed": 7,
+  "removed_component_sizes": [
+    3,
+    4
+  ],
+  "t24": 1.8482103070925893,
+  "ring_p95": 0.7052446759526444,
+  "ring_eligible": 1116,
+  "absolute_min": 0.5,
+  "effective_threshold": 1.8482103070925893,
+  "ring_bounds_inclusive": [
+    88,
+    116
+  ],
+  "threshold_verified": true,
+  "raw_mask_exact": true,
+  "qc_mask_exact": true
+}
