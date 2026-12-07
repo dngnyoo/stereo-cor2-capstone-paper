@@ -198,9 +198,11 @@ def main():
                       ha="center",va="bottom",fontsize=9)
         fig,axes=plt.subplots(2,3,figsize=(10,7.4),layout="constrained")
         ax=axes.ravel()
+        gray=plt.get_cmap("gray").copy()
+        gray.set_bad("black")
         def image(axis,arr,title,unit,lim=None):
             lo,hi=limits(arr) if lim is None else lim
-            im=axis.imshow(arr,origin="lower",cmap="gray",interpolation="nearest",vmin=lo,vmax=hi)
+            im=axis.imshow(arr,origin="lower",cmap=gray,interpolation="nearest",vmin=lo,vmax=hi)
             axis.set(title=title,xticks=[],yticks=[])
             cb=fig.colorbar(im,ax=axis,shrink=.77,pad=.025)
             cb.set_label(unit,fontsize=8); cb.ax.tick_params(labelsize=7)
@@ -213,47 +215,14 @@ def main():
         removed=raw.size-trim.size
         ax[1].set_xlabel(f"{trim.shape[1]} × {trim.shape[0]} px | {removed:,} pixels removed",fontsize=8)
         image(ax[2],corr,"(c) SEBIP correction","DN")
-        # Compare input/output DN at the same finite native pixels; a numerical
-        # mapping is more informative than subtracting independently stretched images.
         good=np.isfinite(trim)&np.isfinite(corr)
-        xx,yy=trim[good].ravel(),corr[good].ravel()
-        order=np.argsort(xx)
-        idx=order[np.linspace(0,len(order)-1,min(2000,len(order))).astype(int)]
-        inset=ax[2].inset_axes([.48,.05,.47,.34])
-        inset.plot(xx[idx],yy[idx],".",ms=1.3,color="#306e9e")
-        mn,mx=float(xx[idx].min()),float(xx[idx].max())
-        inset.plot([mn,mx],[mn,mx],"--",color=".5",lw=.6)
-        inset.set(xlabel="Before (DN)",ylabel="After (DN)")
-        inset.tick_params(labelsize=5);inset.xaxis.label.set_size(6);inset.yaxis.label.set_size(6)
         positive=good&(trim>0)
         ratio=float(np.median(corr[positive]/trim[positive])) if positive.any() else None
         ax[2].set_xlabel("Median after/before: "+(f"{ratio:.3g}×" if ratio is not None else "undefined"),fontsize=8)
         image(ax[3],cal,"(d) Bias and exposure correction","DN/s")
-        ax[3].set_xlabel(f"Bias = {cur['bias']:.4g} DN; exposure = {cur['exposure']:.4g} s\n"
-                         r"$I_{\rm cal}=(I_{\rm SEBIP}-b)/t_{\rm exp}$",fontsize=8)
-        # Select a finite 8x8 reduced-pixel ROI with high local variation.
-        from scipy.ndimage import uniform_filter
-        n=8
-        finite=np.asarray(cur["valid_native"],bool)&np.isfinite(red)
-        safe=np.where(finite,red,0.).astype(float)
-        score=uniform_filter(safe**2,size=n)-uniform_filter(safe,size=n)**2
-        eligible=uniform_filter(finite.astype(float),size=n)>1-1e-10
-        eligible[:n,:]=False;eligible[-n:,:]=False;eligible[:,:n]=False;eligible[:,-n:]=False
-        if not eligible.any():raise ValueError("No valid resolution inset ROI")
-        cy,cx=np.unravel_index(np.argmax(np.where(eligible,score,-np.inf)),score.shape)
-        yy,xx=int(cy)-n//2,int(cx)-n//2
-        # Both insets use per-native-pixel DN/s, dividing block sums by k²
-        # solely for a comparable intensity display; the saved reduced data are sums.
-        native_roi=cal[yy*k:(yy+n)*k,xx*k:(xx+n)*k]
-        reduced_roi=red[yy:yy+n,xx:xx+n]/k**2
-        roi_lim=limits(np.concatenate([native_roi.ravel(),reduced_roi.ravel()]))
+        ax[3].set_xlabel(f"Bias = {cur['bias']:,.0f} DN; exposure = {cur['exposure']:.4g} s\n"
+                         r"$I_i=(S_i[D_i]-b_i)/t_i$",fontsize=8)
         image(ax[4],red,"(e) Resolution reduction","DN/s")
-        ax[4].add_patch(Rectangle((xx-.5,yy-.5),n,n,fill=False,edgecolor="#ffd54f",lw=1.5))
-        for j,(data,title) in enumerate(((native_roi,"Native"),(reduced_roi,"Reduced / "+str(k*k)))):
-            q=ax[4].inset_axes([.03+j*.35,.03,.32,.32])
-            q.imshow(data,origin="lower",cmap="gray",interpolation="nearest",vmin=roi_lim[0],vmax=roi_lim[1])
-            q.set(xticks=[],yticks=[]);q.set_title(title,fontsize=6,pad=2)
-            for sp in q.spines.values():sp.set_color("#ffd54f")
         source_n=north(cur["source_wcs"]); target_n=north(target)
         arrow(ax[4],source_n)
         ax[4].set_xlabel(f"{cal.shape[0]}² → 256² px | {k}×{k} block sum",fontsize=8)
@@ -271,9 +240,10 @@ def main():
             trimmed_shape=list(trim.shape),trim_bounds_zero_based_exclusive=cur["bbox"],
             removed_pixels=int(removed),bias_dn=cur["bias"],exposure_sec=cur["exposure"],
             sebip_median_ratio=ratio,block_factor=k,reduced_shape=list(red.shape),
-            inset_roi_reduced_xywh=[xx,yy,n,n],input_north_vector=source_n.tolist(),
+            input_north_vector=source_n.tolist(),
             target_north_vector=target_n.tolist(),input_north_angle_from_up_deg=angle,
-            display="Raw/trim shared DN stretch; SEBIP mapping in actual DN; resolution insets share native-equivalent DN/s; reduced main panel retains block sums; reduced/aligned shared stretch.")
+            display="Raw/trim shared DN stretch; SEBIP median scale ratio; native and reduced images use actual units; reduced/aligned shared stretch; invalid pixels black; no insets.",
+            figure_style="simplified_v3")
         (a.out/"e12_preprocessing_provenance.json").write_text(json.dumps(provenance,indent=2)+"\n")
         print(json.dumps(provenance,indent=2))
         print("FIGURE 3.1: PASS")
