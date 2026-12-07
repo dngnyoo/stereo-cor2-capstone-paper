@@ -1,0 +1,98 @@
+{
+  "sequence": [
+    {
+      "pair": 1616,
+      "timestamp": "2011-10-05 04:24 UTC",
+      "tracks": [
+        {
+          "id": 405,
+          "patches": 75,
+          "retained": 75,
+          "pixels": 912
+        },
+        {
+          "id": 406,
+          "patches": 11,
+          "retained": 11,
+          "pixels": 152
+        }
+      ]
+    },
+    {
+      "pair": 1617,
+      "timestamp": "2011-10-05 04:54 UTC",
+      "tracks": [
+        {
+          "id": 405,
+          "patches": 90,
+          "retained": 90,
+          "pixels": 979
+        },
+        {
+          "id": 406,
+          "patches": 19,
+          "retained": 19,
+          "pixels": 273
+        }
+      ]
+    },
+    {
+      "pair": 1618,
+      "timestamp": "2011-10-05 05:24 UTC",
+      "tracks": [
+        {
+          "id": 405,
+          "patches": 106,
+          "retained": 106,
+          "pixels": 900
+        },
+        {
+          "id": 406,
+          "patches": 26,
+          "retained": 26,
+          "pixels": 337
+        }
+      ]
+    }
+  ],
+  "source_paths": {
+    "manifest": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
+    "tracking_manifest": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/live_observation_manifest.csv",
+    "rd": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_RD_DNs_per_second.npy",
+    "valid": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_pair_valid_masks.npy",
+    "owners": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/track_ownership_masks.npy"
+  },
+  "counts_verified": true,
+  "crop_xy_side": [
+    54.0,
+    62.0,
+    140
+  ],
+  "track_colors": {
+    "405": "#33b816",
+    "406": "#b81662"
+  },
+  "overlay_styles": [
+    ":",
+    "--",
+    "-"
+  ],
+  "overlay_background": "2011-10-05 05:24 UTC",
+  "rd_limits": [
+    -600,
+    600
+  ],
+  "max_patch_center_radius_px": {
+    "405": [
+      54.91812087098393,
+      62.289646009589745,
+      61.773780845922005
+    ],
+    "406": [
+      39.698866482558415,
+      48.41487374764082,
+      59.665735560705194
+    ]
+  },
+  "radial_note": "Nominal image center (128,128); descriptive proxy, not WCS-derived kinematics."
+}
