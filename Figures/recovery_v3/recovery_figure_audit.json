@@ -1,0 +1,111 @@
+{
+  "pair": 10988,
+  "timestamp": "2011-10-05 04:54:24.007000+00:00",
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001",
+  "r1": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e11_r1_2011_full_001",
+  "counts_verified": true,
+  "original_patches": 117,
+  "added_patches": 111,
+  "recovered_patches": 228,
+  "original_pixels": 1254,
+  "recovered_pixels": 2782,
+  "added_pixels": 1528,
+  "tracks": {
+    "2872": {
+      "original_patches": 8,
+      "added_patches": 0,
+      "recovered_patches": 8,
+      "original_pixels": 0,
+      "recovered_pixels": 0,
+      "pa_start": 72.09871717259632,
+      "pa_end": 101.72884242392404,
+      "pa_span": 29.630125251327726,
+      "pa_center": 86.91377979826018,
+      "r_min": 16.326,
+      "r_max": 130.893572766796,
+      "predicted_front": 117.54357276679602,
+      "previous_recovered_pair": 10987,
+      "previous_tracked_pairs": [
+        10986,
+        10987
+      ],
+      "roi_patches": 264,
+      "foreign_owned_in_gate": 11,
+      "foreign_owned_signal_qualified": 7,
+      "additions_inside_wedge": true
+    },
+    "2877": {
+      "original_patches": 90,
+      "added_patches": 95,
+      "recovered_patches": 185,
+      "original_pixels": 980,
+      "recovered_pixels": 2306,
+      "pa_start": 339.44519670332755,
+      "pa_end": 119.0928249386609,
+      "pa_span": 139.64762823533334,
+      "pa_center": 49.269010820994254,
+      "r_min": 16.326,
+      "r_max": 79.60468420087561,
+      "predicted_front": 66.25468420087562,
+      "previous_recovered_pair": 10987,
+      "previous_tracked_pairs": [
+        10986,
+        10987
+      ],
+      "roi_patches": 466,
+      "foreign_owned_in_gate": 0,
+      "foreign_owned_signal_qualified": 0,
+      "additions_inside_wedge": true
+    },
+    "2878": {
+      "original_patches": 19,
+      "added_patches": 16,
+      "recovered_patches": 35,
+      "original_pixels": 274,
+      "recovered_pixels": 476,
+      "pa_start": 209.4509614527356,
+      "pa_end": 251.21878597347285,
+      "pa_span": 41.767824520737264,
+      "pa_center": 230.33487371310423,
+      "r_min": 16.326,
+      "r_max": 53.72433507752301,
+      "predicted_front": 40.37433507752301,
+      "previous_recovered_pair": 10987,
+      "previous_tracked_pairs": [
+        10987
+      ],
+      "roi_patches": 59,
+      "foreign_owned_in_gate": 0,
+      "foreign_owned_signal_qualified": 0,
+      "additions_inside_wedge": true
+    }
+  },
+  "additions_inside_wedge": true,
+  "foreign_owned_signal_qualified_unique": 7,
+  "crop_xy_side": [
+    54,
+    62,
+    140
+  ],
+  "support_not_fully_inside_crop": {
+    "original_patches": 8,
+    "recovered_patches": 8,
+    "original_pixels": 0,
+    "recovered_pixels": 0
+  },
+  "solar_center_wcs_pixel_xy": [
+    126.6180718088,
+    127.50756513296989
+  ],
+  "solar_center_display_xy": [
+    127.1180718088,
+    128.0075651329699
+  ],
+  "track_colors": {
+    "2872": "#b8161c",
+    "2877": "#b86716",
+    "2878": "#3816b8"
+  },
+  "gate_source": "saved r1_track_frames.csv; verified prior recovered support, radial prediction and patch gate counts",
+  "exclusion_note": "Signal-qualified foreign original ownership before propagation; not a counterfactual count of connected recovery additions."
+}

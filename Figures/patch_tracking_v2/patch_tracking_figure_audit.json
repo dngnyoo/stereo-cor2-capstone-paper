@@ -1,76 +1,78 @@
 {
   "sequence": [
     {
-      "pair": 1616,
+      "pair": 10987,
       "timestamp": "2011-10-05 04:24 UTC",
       "tracks": [
         {
-          "id": 405,
-          "patches": 75,
-          "retained": 75,
-          "pixels": 912
+          "id": 2872,
+          "patches": 16
         },
         {
-          "id": 406,
-          "patches": 11,
-          "retained": 11,
-          "pixels": 152
+          "id": 2877,
+          "patches": 75
+        },
+        {
+          "id": 2878,
+          "patches": 11
         }
       ]
     },
     {
-      "pair": 1617,
+      "pair": 10988,
       "timestamp": "2011-10-05 04:54 UTC",
       "tracks": [
         {
-          "id": 405,
-          "patches": 90,
-          "retained": 90,
-          "pixels": 979
+          "id": 2872,
+          "patches": 8
         },
         {
-          "id": 406,
-          "patches": 19,
-          "retained": 19,
-          "pixels": 273
+          "id": 2877,
+          "patches": 90
+        },
+        {
+          "id": 2878,
+          "patches": 19
         }
       ]
     },
     {
-      "pair": 1618,
+      "pair": 10989,
       "timestamp": "2011-10-05 05:24 UTC",
       "tracks": [
         {
-          "id": 405,
-          "patches": 106,
-          "retained": 106,
-          "pixels": 900
+          "id": 2872,
+          "patches": 0
         },
         {
-          "id": 406,
-          "patches": 26,
-          "retained": 26,
-          "pixels": 337
+          "id": 2877,
+          "patches": 106
+        },
+        {
+          "id": 2878,
+          "patches": 26
         }
       ]
     }
   ],
   "source_paths": {
-    "manifest": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
-    "tracking_manifest": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/live_observation_manifest.csv",
-    "rd": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_RD_DNs_per_second.npy",
-    "valid": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_pair_valid_masks.npy",
-    "owners": "/home/dyoo12/stereo_cor2_subset_validation/runs/cpe_e05_full_002/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/track_ownership_masks.npy"
+    "manifest": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
+    "tracking_manifest": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/tables/live_observation_manifest.csv",
+    "owners": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/03_05_tracking_association_gates/03_tracking/data/arrays/track_ownership_masks.npy",
+    "rd": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_RD_DNs_per_second.npy",
+    "valid": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/north_up_pair_valid_masks.npy"
   },
   "counts_verified": true,
+  "crop_contains_all_tracked_patches": false,
   "crop_xy_side": [
-    54.0,
-    62.0,
+    54,
+    62,
     140
   ],
   "track_colors": {
-    "405": "#33b816",
-    "406": "#b81662"
+    "2872": "#b8161c",
+    "2877": "#b86716",
+    "2878": "#3816b8"
   },
   "overlay_styles": "solid, 2 pt; light-to-base track hue",
   "overlay_background": "2011-10-05 05:24 UTC",
@@ -86,49 +88,71 @@
     0.0
   ],
   "overlay_shades": {
-    "405": [
-      [
-        0.776,
-        0.9220392156862744,
-        0.7441568627450981
-      ],
-      [
-        0.488,
-        0.8218039215686275,
-        0.4152156862745098
-      ],
-      [
-        0.2,
-        0.7215686274509804,
-        0.08627450980392157
-      ]
-    ],
-    "406": [
+    "2872": [
       [
         0.9220392156862744,
         0.7441568627450981,
-        0.8276078431372549
+        0.7507450980392156
       ],
       [
         0.8218039215686275,
         0.4152156862745098,
-        0.6059607843137255
+        0.43027450980392157
       ],
       [
         0.7215686274509804,
         0.08627450980392157,
-        0.3843137254901961
+        0.10980392156862745
+      ]
+    ],
+    "2877": [
+      [
+        0.9220392156862744,
+        0.8330980392156863,
+        0.7441568627450981
+      ],
+      [
+        0.8218039215686275,
+        0.6185098039215686,
+        0.4152156862745098
+      ],
+      [
+        0.7215686274509804,
+        0.403921568627451,
+        0.08627450980392157
+      ]
+    ],
+    "2878": [
+      [
+        0.7814901960784314,
+        0.7441568627450981,
+        0.9220392156862744
+      ],
+      [
+        0.5005490196078431,
+        0.4152156862745098,
+        0.8218039215686275
+      ],
+      [
+        0.2196078431372549,
+        0.08627450980392157,
+        0.7215686274509804
       ]
     ]
   },
   "overlay_overlap_policy": "earliest fill on top; all time boundaries drawn above fills in reverse chronological order",
   "max_patch_center_radius_px": {
-    "405": [
+    "2872": [
+      79.2464510246358,
+      87.13208364316786,
+      null
+    ],
+    "2877": [
       54.91812087098393,
       62.289646009589745,
       61.773780845922005
     ],
-    "406": [
+    "2878": [
       39.698866482558415,
       48.41487374764082,
       59.665735560705194
