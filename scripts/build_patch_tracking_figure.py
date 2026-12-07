@@ -10,7 +10,7 @@ from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 from matplotlib.colors import to_rgb
 from matplotlib.patches import Patch
-from cme_pipeline.family_colors import track_color
+from matplotlib import patheffects
 from cme_pipeline.stages.segmentation.visualization import get_rd_cmap,VMIN_RD,VMAX_RD
 
 def boundary(mask):
@@ -42,6 +42,33 @@ def boundary(mask):
             for lo,hi in runs:
                 merged.append(((lo,fixed),(hi,fixed)) if horizontal else ((fixed,lo),(fixed,hi)))
     return merged
+
+def label_track(axis,t,mask,colors,occupied):
+    """Locate an external label near an actual owned patch."""
+    yy,xx=np.nonzero(mask)
+    if not len(xx):return
+    pts=np.column_stack(((xx+.5)*4,(yy+.5)*4))
+    cy,cx=yy.mean(),xx.mean()
+    centroid=np.array([(cx+.5)*4,(cy+.5)*4])
+    # Candidate label centers clear all displayed structures and prior labels.
+    oy,ox=np.nonzero(occupied)
+    support=np.column_stack(((ox+.5)*4,(oy+.5)*4))
+    candidates=np.array([(x,y) for y in range(14,243,4) for x in range(24,233,4)])
+    delta=np.abs(candidates[:,None,:]-support[None,:,:])
+    clear=~np.any((delta[:,:,0]<23)&(delta[:,:,1]<10),axis=1)
+    placed=getattr(axis,"_track_label_positions",[])
+    for p in placed:
+        clear &= ~((np.abs(candidates[:,0]-p[0])<46)&(np.abs(candidates[:,1]-p[1])<18))
+    if not clear.any():raise ValueError("No clear external track label position")
+    candidates=candidates[clear]
+    distances=np.linalg.norm(candidates[:,None,:]-pts[None,:,:],axis=2)
+    cost=distances.min(axis=1)+.10*np.linalg.norm(candidates-centroid,axis=1)
+    j=int(np.argmin(cost)); pos=candidates[j]; anchor=pts[int(np.argmin(distances[j]))]
+    axis._track_label_positions=placed+[pos]
+    axis.annotate(f"T{t}",xy=anchor,xytext=pos,ha="center",va="center",
+                  fontsize=8.5,color=colors[t],weight="bold",
+                  arrowprops=dict(arrowstyle="-",color=colors[t],lw=.9,shrinkA=3,shrinkB=0),
+                  path_effects=[patheffects.withStroke(linewidth=2,foreground="black")],zorder=20)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -81,12 +108,12 @@ def main():
     assert int((arrays["owners"][idx[1]]>0).sum())==117
     masks=[{t:np.asarray(arrays["owners"][i])==t for t in tids} for i in idx]
     seq=[dict(pair=p,timestamp=times.iloc[i].strftime("%Y-%m-%d %H:%M UTC"),tracks=[dict(id=t,patches=int(f[t].sum())) for t in tids]) for p,i,f in zip(pairs,idx,masks)]
-    x0,y0,side=54,62,140
+    x0,y0,side=0,0,256
     union=np.logical_or.reduce([f[t] for f in masks for t in tids])
     yy,xx=np.nonzero(union)
     crop_complete=bool(x0<=xx.min()*4 and x0+side>=(xx.max()+1)*4 and y0<=yy.min()*4 and y0+side>=(yy.max()+1)*4)
-    print("Fixed crop contains all tracked patches:",crop_complete,flush=True)
-    colors={t:track_color(t) for t in tids}
+    print("Full frame contains all tracked patches:",crop_complete,flush=True)
+    colors={2872:"#e08a00",2877:"#33b816",2878:"#b81662"}
     # Mix each track hue with white for earlier observations.
     # Latest observation retains the original track color.
     white_mix=[.72,.36,0.]
@@ -111,13 +138,11 @@ def main():
             y,x=np.nonzero(masks[j][t])
             ax[j].add_collection(PatchCollection([Rectangle((k*4,l*4),4,4) for l,k in zip(y,x)],facecolor="none",edgecolor=colors[t],linewidth=.8,zorder=4))
         setup(ax[j],f"({chr(97+j)}) {labels[j]} UTC")
-        from matplotlib import patheffects
+        occupied=np.logical_or.reduce(list(masks[j].values()))
         for t in tids:
-            y,x=np.nonzero(masks[j][t])
-            if len(x):
-                cx,cy=(x.mean()+.5)*4,(y.mean()+.5)*4
-                ax[j].annotate(f"T{t}",(cx,cy),xytext=(float(np.clip(cx+12,x0+12,x0+side-12)),float(np.clip(cy+12,y0+8,y0+side-8))),color=colors[t],fontsize=8,weight="bold",arrowprops=dict(arrowstyle="-",color=colors[t],lw=.7),path_effects=[patheffects.withStroke(linewidth=2,foreground="black")])
-        ax[j].set_xlabel(" | ".join(f"T{t}: {masks[j][t].sum()} patches" for t in tids),fontsize=8)
+            label_track(ax[j],t,masks[j][t],colors,occupied)
+        n={t:int(masks[j][t].sum()) for t in tids}
+        ax[j].set_xlabel(f"T2872: {n[2872]} · T2877: {n[2877]}\nT2878: {n[2878]} patches",fontsize=8)
     # Identical RD background to panel (c), with no darkening layer.
     rd_background(ax[3],idx[-1])
     # Draw latest first, earliest last, so older footprints remain visible.
@@ -134,12 +159,14 @@ def main():
             ax[3].add_collection(LineCollection(boundary(masks[j][t]),
                 colors=[shades[t][j]],linewidths=[2.0],linestyles="solid",zorder=7+(2-j)))
     setup(ax[3],"(d) Temporal footprint overlay")
+    for t in tids:
+        label_track(ax[3],t,np.logical_or.reduce([f[t] for f in masks]),colors,union)
     ax[3].set_xlabel("Background: 05:24 UTC RD",fontsize=8)
-    fig.subplots_adjust(left=.04,right=.96,top=.94,bottom=.22,wspace=.10,hspace=.22)
+    fig.subplots_adjust(left=.04,right=.96,top=.94,bottom=.22,wspace=.10,hspace=.32)
     for row,t in enumerate(tids):
         handles=[Patch(facecolor=shades[t][j],edgecolor=shades[t][j],label=f"T{t} · {labels[j]} UTC") for j in range(3)]
         fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.155-.045*row),ncol=3,frameon=False,fontsize=8)
-    fig.text(.5,.025,"2011-10-05 | Common crop | RD: −600 to +600 DN/s",ha="center",fontsize=8)
+    fig.text(.5,.025,"2011-10-05 | Full frame | RD: −600 to +600 DN/s",ha="center",fontsize=8)
     a.out.mkdir(parents=True,exist_ok=True)
     for ext in ("pdf","png"):
         fig.savefig(a.out/f"observed_patch_tracking.{ext}",dpi=240,bbox_inches="tight",pad_inches=.05)
