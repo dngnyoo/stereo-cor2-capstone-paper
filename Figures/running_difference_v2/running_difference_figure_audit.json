@@ -1,0 +1,31 @@
+{
+  "pair": 10988,
+  "timestamp": "2011-10-05T04:54:24.007000",
+  "previous_timestamp": "2011-10-05T04:24:24.006000",
+  "source_run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001",
+  "manifest": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs/01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed/01_rd_manifest.csv",
+  "array_index": 10987,
+  "mask_path": "/home/dyoo12/stereo_cor2_scalability/Calibration/cor2A_mask.fts",
+  "mask_sha256": "7cde9474fa9d1fe93d9a6ff08464598d5d2250b423b00be449ca24b2ec7ca606",
+  "rd_sha256": "d1b5ced7daf472a8ccc1c0923cc8ed6ed1a46b64a6c0444db34faea840c483a3",
+  "valid_sha256": "b5c8ba108950cccd6b7b32b1e589c8db43088f7fded920fbecb22f2caa4eb435",
+  "replay_max_absolute_error": 0.0,
+  "validity_exact": true,
+  "rd_allclose": true,
+  "north_vector": [
+    0.0,
+    1.0
+  ],
+  "current_display_limits": [
+    1705.3891796875,
+    17283.635078125
+  ],
+  "scientific_rd_limits": [
+    -7438.1279296875,
+    7438.1279296875
+  ],
+  "pipeline_rd_limits": [
+    -600,
+    600
+  ]
+}
