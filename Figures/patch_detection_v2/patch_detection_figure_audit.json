@@ -34,6 +34,7 @@
     88,
     116
   ],
+  "ring_display": "geometric annulus, alpha 0.13; no individual patch outlines",
   "threshold_verified": true,
   "raw_mask_exact": true,
   "qc_mask_exact": true
