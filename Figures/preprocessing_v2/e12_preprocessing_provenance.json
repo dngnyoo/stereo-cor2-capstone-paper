@@ -41,12 +41,6 @@
     256,
     256
   ],
-  "inset_roi_reduced_xywh": [
-    122,
-    150,
-    8,
-    8
-  ],
   "input_north_vector": [
     -0.09828137127880035,
     0.9951586667760868
@@ -56,5 +50,6 @@
     1.0
   ],
   "input_north_angle_from_up_deg": -5.640212769986394,
-  "display": "Raw/trim shared DN stretch; SEBIP mapping in actual DN; resolution insets share native-equivalent DN/s; reduced main panel retains block sums; reduced/aligned shared stretch."
+  "display": "Raw/trim shared DN stretch; SEBIP median scale ratio; native and reduced images use actual units; reduced/aligned shared stretch; invalid pixels black; no insets.",
+  "figure_style": "simplified_v3"
 }

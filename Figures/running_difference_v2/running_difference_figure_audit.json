@@ -27,5 +27,7 @@
   "pipeline_rd_limits": [
     -600,
     600
-  ]
+  ],
+  "figure_style": "simplified_v3",
+  "invalid_display": "black"
 }
