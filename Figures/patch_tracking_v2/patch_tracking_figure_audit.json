@@ -79,7 +79,7 @@
     600
   ],
   "overlay_background_darkening": 0.0,
-  "overlay_fill_alpha": 0.72,
+  "overlay_fill_alpha": 0.5,
   "overlay_white_mix": [
     0.72,
     0.36,
@@ -121,7 +121,7 @@
       ]
     ]
   },
-  "overlay_overlap_policy": "latest fill on top; all time boundaries drawn above fills",
+  "overlay_overlap_policy": "earliest fill on top; all time boundaries drawn above fills in reverse chronological order",
   "max_patch_center_radius_px": {
     "405": [
       54.91812087098393,
