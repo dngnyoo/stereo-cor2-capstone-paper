@@ -31,7 +31,9 @@ def main():
     p.add_argument("--date", default="2010-12-12")
     p.add_argument("--pair-index", type=int)
     p.add_argument("--annotated", action="store_true", help="Select a genuine trimmed/reduced observation and render Figure 3.1 only")
+    p.add_argument("--scan-limit", type=int, default=200)
     a = p.parse_args()
+    if a.scan_limit < 1: p.error("--scan-limit must be positive")
     sys.path.insert(0, str(a.pipeline.resolve()))
     from cme_pipeline.secchi_idl import (
         trim_image, correct_sebip, get_biasmean, calibrate_no_msb, reduce_to_256,
@@ -60,33 +62,44 @@ def main():
     if saved_rd.shape != saved_valid.shape or len(rows) != len(saved_rd):
         raise ValueError("Saved RD and manifest shape mismatch")
     if a.annotated and a.pair_index is None:
-        # Scan headers only. Prefer real cropping, nonzero applied bias and
-        # nontrivial SEBIP; require a supported native resolution reduction.
+        # Prefer science files and sample across the year before reading headers.
+        # File paths are an ordering hint, not proof of native resolution.
         from cme_pipeline.secchi_idl import parse_ip_operations
         from collections import Counter
         ranked = []
-        for j, rec in enumerate(rows):
-            if not np.any(saved_valid[j]):
-                continue
+        science_indices = [j for j,r in enumerate(rows) if "science" in Path(r["end_file"]).parts]
+        pool = science_indices or list(range(len(rows)))
+        sample = np.unique(np.linspace(0,len(pool)-1,min(len(pool),a.scan_limit),dtype=int))
+        print(f"Inspecting at most {len(sample)} FITS headers ({len(science_indices)} science pairs in run)",flush=True)
+        for count,pos in enumerate(sample,1):
+            j=pool[int(pos)]
+            rec=rows[j]
+            if count==1 or count%25==0:
+                print(f"Header search {count}/{len(sample)}; qualifying candidates={len(ranked)}",flush=True)
             try:
                 h = fits.getheader(rec["end_file"])
-                nx, ny = int(h["NAXIS1"]), int(h["NAXIS2"])
-                w = int(h["DSTOP1"])-int(h["DSTART1"])+1
-                z = int(h["DSTOP2"])-int(h["DSTART2"])+1
-                if w != z or w not in (512,2048):
+                nx,ny=int(h["NAXIS1"]),int(h["NAXIS2"])
+                w=int(h["DSTOP1"])-int(h["DSTART1"])+1
+                z=int(h["DSTOP2"])-int(h["DSTART2"])+1
+                if w!=z or w not in (512,2048):
                     continue
-                ops = Counter(parse_ip_operations(h["IP_00_19"]))
-                crop = (nx != w or ny != z)
-                h["IP_00_19"] = "".join(f"{op:3d}" for op in parse_ip_operations(h["IP_00_19"]))
-                bias = abs(get_biasmean(h))
-                sebip = any(ops[k] for k in (1,2,16,17,50,53,82,83,84,85,86,87,88,118))
-                score = (int(crop),int(bias>0),int(sebip),int(w==2048))
+                ops=Counter(parse_ip_operations(h["IP_00_19"]))
+                crop=(nx!=w or ny!=z)
+                h["IP_00_19"]="".join(f"{op:3d}" for op in parse_ip_operations(h["IP_00_19"]))
+                bias=abs(get_biasmean(h))
+                sebip=any(ops[k] for k in (1,2,16,17,50,53,82,83,84,85,86,87,88,118))
+                if not np.any(saved_valid[j]):
+                    continue
+                score=(int(crop),int(bias>0),int(sebip),int(w==2048))
                 ranked.append((score,j))
+                if all(score[:3]):
+                    break
             except (OSError,KeyError,ValueError,TypeError):
                 continue
         if not ranked:
-            raise ValueError("No archived 512 or 2048 pixel input in this run; use another annual run")
-        i = max(ranked,key=lambda t:(t[0],-t[1]))[1]
+            raise ValueError("No qualifying high-resolution input in bounded sample; try another year or explicit pair")
+        i=max(ranked,key=lambda t:(t[0],-t[1]))[1]
+        print(f"Selected pair {rows[i]['pair_index']} at {rows[i]['end_time']}",flush=True)
     elif a.pair_index is None:
         # Choose a high-contrast pair on the representative date, not a success claim.
         candidates = [i for i, r in enumerate(rows) if r["end_time"].startswith(a.date)]
