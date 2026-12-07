@@ -14,6 +14,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+from astropy import units as u
 from astropy.io import fits
 from astropy.wcs import WCS
 
@@ -28,6 +30,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--date", default="2010-12-12")
     p.add_argument("--pair-index", type=int)
+    p.add_argument("--annotated", action="store_true", help="Select a genuine trimmed/reduced observation and render Figure 3.1 only")
     a = p.parse_args()
     sys.path.insert(0, str(a.pipeline.resolve()))
     from cme_pipeline.secchi_idl import (
@@ -56,7 +59,35 @@ def main():
     saved_valid = np.load(science / "north_up_pair_valid_masks.npy", mmap_mode="r")
     if saved_rd.shape != saved_valid.shape or len(rows) != len(saved_rd):
         raise ValueError("Saved RD and manifest shape mismatch")
-    if a.pair_index is None:
+    if a.annotated and a.pair_index is None:
+        # Scan headers only. Prefer real cropping, nonzero applied bias and
+        # nontrivial SEBIP; require a supported native resolution reduction.
+        from cme_pipeline.secchi_idl import parse_ip_operations
+        from collections import Counter
+        ranked = []
+        for j, rec in enumerate(rows):
+            if not np.any(saved_valid[j]):
+                continue
+            try:
+                h = fits.getheader(rec["end_file"])
+                nx, ny = int(h["NAXIS1"]), int(h["NAXIS2"])
+                w = int(h["DSTOP1"])-int(h["DSTART1"])+1
+                z = int(h["DSTOP2"])-int(h["DSTART2"])+1
+                if w != z or w not in (512,2048):
+                    continue
+                ops = Counter(parse_ip_operations(h["IP_00_19"]))
+                crop = (nx != w or ny != z)
+                h["IP_00_19"] = "".join(f"{op:3d}" for op in parse_ip_operations(h["IP_00_19"]))
+                bias = abs(get_biasmean(h))
+                sebip = any(ops[k] for k in (1,2,16,17,50,53,82,83,84,85,86,87,88,118))
+                score = (int(crop),int(bias>0),int(sebip),int(w==2048))
+                ranked.append((score,j))
+            except (OSError,KeyError,ValueError,TypeError):
+                continue
+        if not ranked:
+            raise ValueError("No archived 512 or 2048 pixel input in this run; use another annual run")
+        i = max(ranked,key=lambda t:(t[0],-t[1]))[1]
+    elif a.pair_index is None:
         # Choose a high-contrast pair on the representative date, not a success claim.
         candidates = [i for i, r in enumerate(rows) if r["end_time"].startswith(a.date)]
         if not candidates:
@@ -80,6 +111,7 @@ def main():
         with fits.open(path, memmap=False) as hdul:
             raw = np.asarray(hdul[0].data, dtype=np.float32).copy()
             h = hdul[0].header.copy()
+        bbox = [int(h["DSTART1"])-1,int(h["DSTART2"])-1,int(h["DSTOP1"]),int(h["DSTOP2"])]
         trimmed, h = trim_image(raw.copy(), h)
         corrected = correct_sebip(trimmed.copy(), h)
         bias = get_biasmean(h)
@@ -96,7 +128,9 @@ def main():
         valid = (np.nan_to_num(vm) >= .5) & (vf > 0) & np.isfinite(aligned) & ~occ
         aligned = np.nan_to_num(aligned, nan=0.).astype(np.float32)
         return dict(raw=raw, trimmed=trimmed, corrected=corrected,
-                    calibrated=official, reduced=reduced, aligned=aligned, valid=valid, occ=occ)
+                    calibrated=official, reduced=reduced, aligned=aligned, valid=valid, occ=occ,
+                    bbox=bbox,bias=float(bias),exposure=exp,source_wcs=source,valid_native=valid_native,
+                    calibrated_wcs=WCS(oh).celestial)
 
     prev = stages(row["start_file"])
     cur = stages(row["end_file"])
@@ -126,6 +160,111 @@ def main():
             cb = ax.figure.colorbar(im, ax=ax, fraction=.046, pad=.025)
             cb.set_label(unit, fontsize=8)
             cb.ax.tick_params(labelsize=7)
+
+    if a.annotated:
+        x0,y0,x1,y1=cur["bbox"]
+        raw,trim,corr,cal,red,al=[cur[k] for k in ("raw","trimmed","corrected","calibrated","reduced","aligned")]
+        k=cal.shape[0]//256
+        if k not in (2,8):
+            raise ValueError("Annotated example requires actual resolution reduction")
+        def limits(a):
+            q=np.percentile(a[np.isfinite(a)],[2,98])
+            return (float(q[0]),float(max(q[1],q[0]+1e-6)))
+        def north(w):
+            # World offsets expressed in the WCS's actual angular unit.
+            delta=(10*u.arcsec).to_value(u.Unit(w.wcs.cunit[1]))
+            p0=np.asarray(w.world_to_pixel_values(0.,0.))
+            p1=np.asarray(w.world_to_pixel_values(0.,delta))
+            v=p1-p0
+            return v/np.linalg.norm(v)
+        def arrow(axis,v):
+            start=np.array([.79,.75]); end=start+.15*v
+            axis.annotate("",xy=end,xytext=start,xycoords="axes fraction",
+                          arrowprops=dict(arrowstyle="-|>",color="#ffd54f",lw=1.7))
+            axis.text(*end,"N",transform=axis.transAxes,color="#ffd54f",weight="bold",
+                      ha="center",va="bottom",fontsize=9)
+        fig,axes=plt.subplots(2,3,figsize=(10,7.4),layout="constrained")
+        ax=axes.ravel()
+        def image(axis,arr,title,unit,lim=None):
+            lo,hi=limits(arr) if lim is None else lim
+            im=axis.imshow(arr,origin="lower",cmap="gray",interpolation="nearest",vmin=lo,vmax=hi)
+            axis.set(title=title,xticks=[],yticks=[])
+            cb=fig.colorbar(im,ax=axis,shrink=.77,pad=.025)
+            cb.set_label(unit,fontsize=8); cb.ax.tick_params(labelsize=7)
+        shared=limits(trim)
+        image(ax[0],raw,"(a) Raw detector image","DN",shared)
+        ax[0].add_patch(Rectangle((x0-.5,y0-.5),x1-x0,y1-y0,fill=False,
+                                 edgecolor="#ff5533",lw=1.8))
+        ax[0].set_xlabel(f"{raw.shape[1]} × {raw.shape[0]} px | red: retained bounds",fontsize=8)
+        image(ax[1],trim,"(b) Trimmed detector","DN",shared)
+        removed=raw.size-trim.size
+        ax[1].set_xlabel(f"{trim.shape[1]} × {trim.shape[0]} px | {removed:,} pixels removed",fontsize=8)
+        image(ax[2],corr,"(c) SEBIP correction","DN")
+        # Compare input/output DN at the same finite native pixels; a numerical
+        # mapping is more informative than subtracting independently stretched images.
+        good=np.isfinite(trim)&np.isfinite(corr)
+        xx,yy=trim[good].ravel(),corr[good].ravel()
+        order=np.argsort(xx)
+        idx=order[np.linspace(0,len(order)-1,min(2000,len(order))).astype(int)]
+        inset=ax[2].inset_axes([.48,.05,.47,.34])
+        inset.plot(xx[idx],yy[idx],".",ms=1.3,color="#306e9e")
+        mn,mx=float(xx[idx].min()),float(xx[idx].max())
+        inset.plot([mn,mx],[mn,mx],"--",color=".5",lw=.6)
+        inset.set(xlabel="Before (DN)",ylabel="After (DN)")
+        inset.tick_params(labelsize=5);inset.xaxis.label.set_size(6);inset.yaxis.label.set_size(6)
+        positive=good&(trim>0)
+        ratio=float(np.median(corr[positive]/trim[positive])) if positive.any() else None
+        ax[2].set_xlabel("Median after/before: "+(f"{ratio:.3g}×" if ratio is not None else "undefined"),fontsize=8)
+        image(ax[3],cal,"(d) Bias and exposure correction","DN/s")
+        ax[3].set_xlabel(f"Bias = {cur['bias']:.4g} DN; exposure = {cur['exposure']:.4g} s\n"
+                         r"$I_{\rm cal}=(I_{\rm SEBIP}-b)/t_{\rm exp}$",fontsize=8)
+        # Select a finite 8x8 reduced-pixel ROI with high local variation.
+        from scipy.ndimage import uniform_filter
+        n=8
+        finite=np.asarray(cur["valid_native"],bool)&np.isfinite(red)
+        safe=np.where(finite,red,0.).astype(float)
+        score=uniform_filter(safe**2,size=n)-uniform_filter(safe,size=n)**2
+        eligible=uniform_filter(finite.astype(float),size=n)>1-1e-10
+        eligible[:n,:]=False;eligible[-n:,:]=False;eligible[:,:n]=False;eligible[:,-n:]=False
+        if not eligible.any():raise ValueError("No valid resolution inset ROI")
+        cy,cx=np.unravel_index(np.argmax(np.where(eligible,score,-np.inf)),score.shape)
+        yy,xx=int(cy)-n//2,int(cx)-n//2
+        # Both insets use per-native-pixel DN/s, dividing block sums by k²
+        # solely for a comparable intensity display; the saved reduced data are sums.
+        native_roi=cal[yy*k:(yy+n)*k,xx*k:(xx+n)*k]
+        reduced_roi=red[yy:yy+n,xx:xx+n]/k**2
+        roi_lim=limits(np.concatenate([native_roi.ravel(),reduced_roi.ravel()]))
+        image(ax[4],red,"(e) Resolution reduction","DN/s")
+        ax[4].add_patch(Rectangle((xx-.5,yy-.5),n,n,fill=False,edgecolor="#ffd54f",lw=1.5))
+        for j,(data,title) in enumerate(((native_roi,"Native"),(reduced_roi,"Reduced / "+str(k*k)))):
+            q=ax[4].inset_axes([.03+j*.35,.03,.32,.32])
+            q.imshow(data,origin="lower",cmap="gray",interpolation="nearest",vmin=roi_lim[0],vmax=roi_lim[1])
+            q.set(xticks=[],yticks=[]);q.set_title(title,fontsize=6,pad=2)
+            for sp in q.spines.values():sp.set_color("#ffd54f")
+        source_n=north(cur["source_wcs"]); target_n=north(target)
+        arrow(ax[4],source_n)
+        ax[4].set_xlabel(f"{cal.shape[0]}² → 256² px | {k}×{k} block sum",fontsize=8)
+        image(ax[5],np.where(cur["valid"],al,np.nan),"(f) North-up alignment","DN/s",limits(red))
+        arrow(ax[5],target_n)
+        angle=float(np.degrees(np.arctan2(source_n[0],source_n[1])))
+        ax[5].set_xlabel(f"Input north: {angle:+.2f}° from vertical\nWCS reprojection to north-up",fontsize=8)
+        fig.suptitle("Detector preprocessing: "+row["end_time"][:19]+" UTC")
+        for ext in ("pdf","png"):
+            fig.savefig(a.out/f"e12_preprocessing_steps.{ext}",dpi=240,bbox_inches="tight")
+        plt.close(fig)
+        provenance=dict(revision=REVISION,run=str(a.run),row=row,array_index=i,
+            mask=str(mask_path),mask_sha256=mask_sha,max_absolute_rd_error=err,
+            validity_exact=True,rd_allclose=True,raw_shape=list(raw.shape),
+            trimmed_shape=list(trim.shape),trim_bounds_zero_based_exclusive=cur["bbox"],
+            removed_pixels=int(removed),bias_dn=cur["bias"],exposure_sec=cur["exposure"],
+            sebip_median_ratio=ratio,block_factor=k,reduced_shape=list(red.shape),
+            inset_roi_reduced_xywh=[xx,yy,n,n],input_north_vector=source_n.tolist(),
+            target_north_vector=target_n.tolist(),input_north_angle_from_up_deg=angle,
+            display="Raw/trim shared DN stretch; SEBIP mapping in actual DN; resolution insets share native-equivalent DN/s; reduced main panel retains block sums; reduced/aligned shared stretch.")
+        (a.out/"e12_preprocessing_provenance.json").write_text(json.dumps(provenance,indent=2)+"\n")
+        print(json.dumps(provenance,indent=2))
+        print("FIGURE 3.1: PASS")
+        return
 
     fig, ax = plt.subplots(2, 3, figsize=(10, 7), constrained_layout=True)
     for panel, key, title, unit in zip(ax.flat,
