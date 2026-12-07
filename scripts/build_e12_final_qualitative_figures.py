@@ -13,6 +13,7 @@ from astropy.io import fits
 from astropy.wcs import WCS
 from cme_pipeline.core.run_layout import verify_stage
 from cme_pipeline.utils.geometry import compute_wcs_rasters
+from cme_pipeline.stages.segmentation.visualization import get_rd_cmap,VMIN_RD,VMAX_RD
 
 p=argparse.ArgumentParser(description=__doc__)
 for k in ("root","runs","shortlist","out"):p.add_argument("--"+k,type=Path,required=True)
@@ -49,6 +50,9 @@ for key,ids in selection.items():
     category="C_reference_only" if key=="64856" else review.loc[review.reconciled_lineage_key.eq(key),"category"].iloc[0]
     cases.append((category,key,int(z.run_year.iloc[0]),z.stamp.tolist()))
 records=[]
+assert (VMIN_RD,VMAX_RD)==(-600,600)
+rd_cmap=plt.get_cmap(get_rd_cmap()).copy()
+rd_cmap.set_bad('black')
 for year in sorted({c[2] for c in cases}):
     base=a.runs/f"e12_{year}_identity_002"
     report=json.loads((base/"full_run_summary.json").read_text())
@@ -88,15 +92,14 @@ for year in sorted({c[2] for c in cases}):
         assert rows.index.is_unique
         ii=rows.f_idx.to_numpy(int)
         assert raw.stamp.iloc[ii].tolist()==selected
-        vals=np.concatenate([np.abs(rd[i][valid[i].astype(bool)]) for i in ii])
-        lim=max(float(np.percentile(vals,99)),1e-6)
-        fig,axs=plt.subplots(len(ii),4,figsize=(10,2.5*len(ii)),squeeze=False,layout="constrained")
+        lim=float(VMAX_RD)
+        fig,axs=plt.subplots(len(ii),4,figsize=(10,3.05*len(ii)),squeeze=False,layout="constrained")
         for j,(i,(_,row)) in enumerate(zip(ii,rows.iterrows())):
-            image=np.where(valid[i],rd[i],np.nan)
+            image=np.ma.masked_where(~np.asarray(valid[i],bool)|~np.isfinite(rd[i]),rd[i])
             rad=rp/float(geo.rsun_px.iloc[i])
             gid=int(row.pair_index)
             for ax in axs[j]:
-                ax.imshow(image,origin="lower",cmap="gray",vmin=-lim,vmax=lim)
+                ax.imshow(image,origin="lower",cmap=rd_cmap,vmin=-lim,vmax=lim,interpolation="nearest")
                 ax.set_xticks([]);ax.set_yticks([])
             axs[j,0].set_ylabel(selected[j].strftime("%m-%d %H:%M UTC"))
             for col,m,color in [(1,"identity","lime"),(2,"r1","orange")]:
@@ -108,14 +111,14 @@ for year in sorted({c[2] for c in cases}):
                     event=ff[ff.reconciled_lineage_key.eq(key)&ff.stamp.eq(selected[j])]
                     for e in event.itertuples():
                         sector=(np.abs((pa-e.cpa_deg+180)%360-180)<=e.angular_width_deg/2)&(rad>=2.7)&(rad<=e.front_rsun)
-                        if sector.any() and not sector.all():axs[j,col].contour(sector,levels=[.5],colors=["cyan"],linewidths=.6,linestyles="dashed",origin="lower")
+                        if sector.any() and not sector.all():axs[j,col].contour(sector,levels=[.5],colors=["black"],linewidths=.9,linestyles="dashed",origin="lower")
             rr=refs[refs.pair_index.eq(gid)]
             pp=pol[pol.pair_index.eq(gid)]
             for e in rr.itertuples():
                 if not np.isfinite(e.cpa) or not np.isfinite(e.width):continue
                 sector=(np.abs((pa-e.cpa+180)%360-180)<=e.width/2)&(rad>=2.7)&(rad<=15)
                 if e.catalog!="CACTus" and np.isfinite(e.height):sector&=rad<=e.height
-                color={"SEEDS":"magenta","MVCC":"cyan","CACTus":"yellow"}.get(e.catalog,"white")
+                color={"SEEDS":"#7b2cbf","MVCC":"#8c510a","CACTus":"yellow"}.get(e.catalog,"white")
                 if sector.any() and not sector.all():axs[j,3].contour(sector,levels=[.5],colors=[color],linewidths=.65,origin="lower")
             status=[]
             for ref in ["SEEDS","MVCC","CACTus"]:
@@ -123,11 +126,11 @@ for year in sorted({c[2] for c in cases}):
                 count=int(rr.catalog.eq(ref).sum())
                 label="unknown" if state.empty or state.iloc[0]=="UNKNOWN" else (str(count)+" sector(s)" if count else "no aligned sector")
                 status.append(ref+": "+label)
-            axs[j,3].set_xlabel("\\n".join(status),fontsize=7)
-            records.append(dict(category=category,case=key,stamp=str(selected[j]),global_pair_index=gid,source_pair_index=int(row.source_pair_index),f_idx=int(i),rd_limit=lim,reference_policies={r.catalog:r.policy for r in pp.itertuples()}))
+            axs[j,3].set_xlabel("\n".join(status),fontsize=7.5,linespacing=1.2,labelpad=4)
+            records.append(dict(category=category,case=key,stamp=str(selected[j]),global_pair_index=gid,source_pair_index=int(row.source_pair_index),f_idx=int(i),rd_limit=lim,rd_limits=[-600,600],invalid_color="black",figure_style="unified_colors_v2",reference_policies={r.catalog:r.policy for r in pp.itertuples()}))
         for ax,title in zip(axs[0],["RD","Without recovery","With recovery","Reference sectors"]):ax.set_title(title)
-        fig.suptitle(f"{year} | {key} | RD display +/- {lim:.1f} DN/s",fontsize=11)
-        handles=[Line2D([0],[0],color=c,linestyle=ls,label=lab) for c,ls,lab in [("lime","-","Without recovery: union"),("orange","-","With recovery: union"),("cyan","--","Target envelope"),("magenta","-","SEEDS"),("cyan","-","MVCC"),("yellow","-","CACTus proxy")]]
+        fig.suptitle(f"{year} | {key} | RD: −600 to +600 DN/s",fontsize=11)
+        handles=[Line2D([0],[0],color=c,linestyle=ls,label=lab) for c,ls,lab in [("lime","-","Without recovery: union"),("orange","-","With recovery: union"),("black","--","Target envelope"),("#7b2cbf","-","SEEDS"),("#8c510a","-","MVCC"),("yellow","-","CACTus proxy")]]
         fig.legend(handles=handles,loc="outside lower center",ncol=3,fontsize=8,frameon=False)
         name=category[0]+"_"+key.replace(":","_")
         fig.savefig(a.out/(name+".png"),dpi=150,bbox_inches="tight")
