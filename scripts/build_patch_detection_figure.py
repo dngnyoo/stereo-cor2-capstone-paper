@@ -8,7 +8,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle,Circle
+from matplotlib.patches import Rectangle,Circle,Wedge
 from matplotlib.collections import PatchCollection
 from scipy.ndimage import label
 from cme_pipeline.live_detection import _smooth_and_z,_scores,_pure_hierarchy,_outer_background_p95
@@ -114,7 +114,7 @@ def main():
             axis.add_collection(PatchCollection([Rectangle((j*size,k*size),size,size) for k,j in zip(y,x)],facecolor="none",edgecolor=color,linewidth=lw,zorder=zorder))
     specs=[("(a) RD",[]),("(b) P16",[(pre[16],red,.8,4)]),
            ("(c) P08",[(pre[8],red,.8,4)]),("(d) Preliminary P04",[(pre[4],red,.58,4)]),
-           ("(e) Background ring",[(ring,yellow,.28,3),(post,red,.75,5)]),
+           ("(e) Background ring",[(post,red,.75,5)]),
            ("(f) Tracking input",[(small,gray,.85,4),(inp,red,.65,5)])]
     for axis,(title,layers) in zip(ax,specs):
         axis.imshow(img,origin="lower",extent=(0,256,0,256),cmap=get_rd_cmap(),vmin=VMIN_RD,vmax=VMAX_RD,interpolation="nearest")
@@ -122,6 +122,10 @@ def main():
         axis.set(title=title,xlim=(0,256),ylim=(0,256),aspect="equal",xticks=[],yticks=[])
         for spine in axis.spines.values(): spine.set_visible(False)
     for j,count in enumerate(counts,1): ax[j].set_xlabel(f"{count} patches",fontsize=8)
+    # Show the geometric annulus, not individual eligible patch outlines.
+    # Place translucent fill below the red detection boxes.
+    ax[4].add_patch(Wedge((128,128),116,0,360,width=28,facecolor=yellow,
+                          edgecolor="none",alpha=.13,zorder=2))
     for rad in (88,116):
         ax[4].add_patch(Circle((128,128),rad,fill=False,linestyle="--",linewidth=1.1,edgecolor=yellow,zorder=6))
     ax[4].set_xlabel(f"24-h: {t24:.2f} · ring: {ring_lvl:.2f} · min: 0.50\nthreshold = {eff:.2f} · {n_removed} removed",fontsize=8)
@@ -129,7 +133,7 @@ def main():
     fig.subplots_adjust(left=.025,right=.975,top=.94,bottom=.17,wspace=.08,hspace=.32)
     fig.text(.5,.085,ts(i)+" | Pair 1617 | RD: −600 to +600 DN/s",ha="center",fontsize=8)
     fig.text(.5,.045,"Red: detected patches | Gray in (f): removed small groups",ha="center",fontsize=8)
-    fig.text(.5,.018,"Yellow dashed in (e): background ring, 88–116 px | Thin yellow: eligible ring patches",ha="center",fontsize=8)
+    fig.text(.5,.018,"Yellow shading and dashed lines in (e): background ring, 88–116 px",ha="center",fontsize=8)
     a.out.mkdir(parents=True,exist_ok=True)
     for ext in ("pdf","png"): fig.savefig(a.out/f"observed_patch_detection.{ext}",bbox_inches="tight",dpi=240,pad_inches=.05)
     plt.close(fig)
@@ -137,7 +141,7 @@ def main():
         activation_counts=counts,final_p04=int(post.sum()),tracking_input=int(inp.sum()),floor_removed=n_removed,
         small_removed=int(small.sum()),removed_component_sizes=[int(sizes[j]) for j in removed_ids],
         t24=t24,ring_p95=ring_lvl,ring_eligible=n_ring,absolute_min=.5,effective_threshold=eff,
-        ring_bounds_inclusive=[88,116],threshold_verified=True,raw_mask_exact=True,qc_mask_exact=True)
+        ring_bounds_inclusive=[88,116],ring_display="geometric annulus, alpha 0.13; no individual patch outlines",threshold_verified=True,raw_mask_exact=True,qc_mask_exact=True)
     (a.out/"patch_detection_figure_audit.json").write_text(json.dumps(audit,indent=2,allow_nan=False)+"\n")
     print(json.dumps(audit,indent=2,allow_nan=False))
     print("FIGURE 4.2: PASS")
