@@ -1,0 +1,332 @@
+{
+  "name": "00_cme_intro_20111005",
+  "date": "2011-10-05",
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs",
+  "calibration_method": "legacy_no_msb",
+  "mask": "/home/dyoo12/stereo_cor2_scalability/Calibration/cor2A_mask.fts",
+  "mask_sha256": "7cde9474fa9d1fe93d9a6ff08464598d5d2250b423b00be449ca24b2ec7ca606",
+  "files": [
+    "/data/STEREO_COR/STEREO-A/science/20111004/20111004_235424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_002424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_005424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_012424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_015424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_022424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_025424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_032424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_035424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_042424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_045424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_052424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_055424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_062424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_065424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_072424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_075424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_082424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_085424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_092424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_095424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_102424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_105424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_112424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_115424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_122424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_125424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_132424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_135424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_142424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_145424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_152424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_155424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_162424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_165424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_172424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_175424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_182424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_185424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_192424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_195424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_202424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_205424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_212424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_215424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_222424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_225424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_232424_d7c2A.fts",
+    "/data/STEREO_COR/STEREO-A/science/20111005/20111005_235424_d7c2A.fts"
+  ],
+  "times": [
+    "2011-10-04T23:54:24.005000",
+    "2011-10-05T00:24:24.005000",
+    "2011-10-05T00:54:24.005000",
+    "2011-10-05T01:24:24.005000",
+    "2011-10-05T01:54:24.005000",
+    "2011-10-05T02:24:24.005000",
+    "2011-10-05T02:54:24.005000",
+    "2011-10-05T03:24:24.005000",
+    "2011-10-05T03:54:24.015000",
+    "2011-10-05T04:24:24.006000",
+    "2011-10-05T04:54:24.007000",
+    "2011-10-05T05:24:24.004000",
+    "2011-10-05T05:54:24.015000",
+    "2011-10-05T06:24:24.005000",
+    "2011-10-05T06:54:24.006000",
+    "2011-10-05T07:24:24.004000",
+    "2011-10-05T07:54:24.016000",
+    "2011-10-05T08:24:24.005000",
+    "2011-10-05T08:54:24.006000",
+    "2011-10-05T09:24:24.006000",
+    "2011-10-05T09:54:24.005000",
+    "2011-10-05T10:24:24.005000",
+    "2011-10-05T10:54:24.005000",
+    "2011-10-05T11:24:24.004000",
+    "2011-10-05T11:54:24.005000",
+    "2011-10-05T12:24:24.005000",
+    "2011-10-05T12:54:24.006000",
+    "2011-10-05T13:24:24.005000",
+    "2011-10-05T13:54:24.004000",
+    "2011-10-05T14:24:24.005000",
+    "2011-10-05T14:54:24.005000",
+    "2011-10-05T15:24:24.005000",
+    "2011-10-05T15:54:24.018000",
+    "2011-10-05T16:24:24.005000",
+    "2011-10-05T16:54:24.005000",
+    "2011-10-05T17:24:24.006000",
+    "2011-10-05T17:54:24.015000",
+    "2011-10-05T18:24:24.004000",
+    "2011-10-05T18:54:24.005000",
+    "2011-10-05T19:24:24.005000",
+    "2011-10-05T19:54:24.007000",
+    "2011-10-05T20:24:24.006000",
+    "2011-10-05T20:54:24.005000",
+    "2011-10-05T21:24:24.004000",
+    "2011-10-05T21:54:24.005000",
+    "2011-10-05T22:24:24.005000",
+    "2011-10-05T22:54:24.005000",
+    "2011-10-05T23:24:24.005000",
+    "2011-10-05T23:54:24.004000"
+  ],
+  "display": "brightness / per-pixel median of the day's images, gray, invalid black",
+  "ratio_range": [
+    0.9,
+    1.3
+  ],
+  "duration_ms": 400,
+  "full_frame": true,
+  "rd_verification": {
+    "atol": 0.01,
+    "pairs": [
+      {
+        "array_index": 10978,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10979,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10980,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10981,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10982,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10983,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10984,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10985,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10986,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10987,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10988,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10989,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10990,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10991,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10992,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10993,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10994,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10995,
+        "max_abs_rd_diff": 0.000244140625
+      },
+      {
+        "array_index": 10996,
+        "max_abs_rd_diff": 0.000244140625
+      },
+      {
+        "array_index": 10997,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10998,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 10999,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11000,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11001,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11002,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11003,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11004,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11005,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11006,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11007,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11008,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11009,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11010,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11011,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11012,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11013,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11014,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11015,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11016,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11017,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11018,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11019,
+        "max_abs_rd_diff": 0.00048828125
+      },
+      {
+        "array_index": 11020,
+        "max_abs_rd_diff": 0.00048828125
+      },
+      {
+        "array_index": 11021,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11022,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11023,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11024,
+        "max_abs_rd_diff": 0.0
+      },
+      {
+        "array_index": 11025,
+        "max_abs_rd_diff": 0.0
+      }
+    ],
+    "max_abs_diff": 0.00048828125
+  },
+  "gif_sha256": "073617df1f2bcae1b1551a07d82dea3889d2eb866a7d773f8fbd44fdac67ad4c",
+  "gif_size": [
+    520,
+    560
+  ],
+  "frame_count": 49,
+  "contact_sheet": "00_cme_intro_20111005_contact.png",
+  "contact_indices": [
+    0,
+    7,
+    14,
+    21,
+    27,
+    34,
+    41,
+    48
+  ]
+}
