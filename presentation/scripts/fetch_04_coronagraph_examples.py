@@ -62,7 +62,15 @@ def main():
     SIDS = {label: source_id(path) for label, path, _ in INSTR}
     print("sourceIds:", SIDS)
     log, frames = [], []
-    font = ImageFont.load_default()
+    def _font(size):
+        import matplotlib
+        for f in ("DejaVuSans.ttf", str(Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans.ttf")):
+            try:
+                return ImageFont.truetype(f, size)
+            except OSError:
+                pass
+        return ImageFont.load_default()
+    font, small = _font(26), _font(20)
     for t in times:
         iso = t.strftime("%Y-%m-%dT%H:%M:%SZ")
         panels = []
@@ -82,15 +90,15 @@ def main():
             panels.append((label, img, closest.get("date"), rmax))
             log.append(dict(requested=iso, instrument=label, source_id=sid,
                             observed=closest.get("date"), image_scale_arcsec=round(scale, 3)))
-        W, H = 3 * PANEL_PX + 40, PANEL_PX + 70
+        W, H = 3 * PANEL_PX + 40, PANEL_PX + 104
         canvas = Image.new("RGB", (W, H), "white")
         d = ImageDraw.Draw(canvas)
         for k, (label, img, obs, rmax) in enumerate(panels):
             x = 10 + k * (PANEL_PX + 10)
-            canvas.paste(img, (x, 40))
-            d.text((x, 8), label, fill="black", font=font)
-            d.text((x, 22), f"to {rmax:g} Rsun   obs {str(obs)[11:16]} UTC", fill="#555555", font=font)
-        d.text((10, H - 22), f"Requested {t:%Y-%m-%d %H:%M} UTC   Source: Helioviewer.org", fill="#555555", font=font)
+            canvas.paste(img, (x, 68))
+            d.text((x, 4), label, fill="black", font=font)
+            d.text((x, 36), f"up to {rmax:g} solar radii", fill="#555555", font=small)
+        d.text((10, H - 30), f"{t:%Y-%m-%d %H:%M} UTC    Source: Helioviewer.org", fill="#555555", font=small)
         frames.append(canvas)
     gif = OUT / f"{NAME}.gif"
     pal = [f.quantize(colors=256, method=Image.MEDIANCUT) for f in frames]
