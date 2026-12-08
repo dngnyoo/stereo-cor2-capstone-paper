@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Slide 5: three observation challenges, from saved 2011 RD images (no replay).
 
-(a) faint CME   : 2011-03-14 05:24-11:24 UTC (SEEDS-reported CME that our method missed;
-                  paper Ch. 6 case 64856, first image 05:24)
+(a) faint CME   : 2020-03-20 12:24-18:24 UTC (SEEDS-only window of the paper's
+                  reference_only shortlist; annual run e12_2020_identity_002)
 (b) busy corona : 2011-10-05 08:24-14:24 UTC (streamer changes between the CMEs)
 (c) noise       : 2011-06-05 17:24-23:24 UTC (particle hits; noisiest day of 2011 by robust sigma, scan_05_candidates.py)
 
@@ -24,11 +24,13 @@ from PIL import Image
 
 HOME = Path.home()
 BASE = HOME / "stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs"
-PRE = BASE / "01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed"
-QC = BASE / "01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv"
+E12_2020 = HOME / "stereo_cor2_e12/runs/e12_2020_identity_002/stage_runs"
+PRE_REL = "01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed"
+QC_REL = "01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv"
 OUT = HOME / "stereo_cor2_presentation"
-NAME = "05_challenges_2011"
-WINDOWS = [("faint", "2011-03-14 05:24"), ("busy", "2011-10-05 08:24"), ("noise", "2011-06-05 17:24")]
+NAME = "05_challenges"
+WINDOWS = [("faint", "2020-03-20 12:24", E12_2020), ("busy", "2011-10-05 08:24", BASE),
+           ("noise", "2011-06-05 17:24", BASE)]
 N = 13
 STEP = pd.Timedelta(minutes=30)
 VMIN_RD, VMAX_RD = -600.0, 600.0
@@ -53,17 +55,19 @@ def panel(img, cmap):
 
 
 def main():
-    man = pd.read_csv(PRE / "01_rd_manifest.csv")
-    assert man["pair_index"].is_unique
-    t = pd.to_datetime(man["end_time"], format="ISO8601").dt.floor("min")
-    qcd = pd.read_csv(QC).set_index("pair_index")["qc_status"]
-    rd = np.load(PRE / "north_up_RD_DNs_per_second.npy", mmap_mode="r")
-    val = np.load(PRE / "north_up_pair_valid_masks.npy", mmap_mode="r")
-    assert rd.shape[0] == val.shape[0] == len(man) == len(qcd)
     cmap = get_rd_cmap()
-
     cols, log = [], {}
-    for key, start in WINDOWS:
+    for key, start, base in WINDOWS:
+        PRE = base / PRE_REL
+        man = pd.read_csv(PRE / "01_rd_manifest.csv")
+        assert man["pair_index"].is_unique
+        t = pd.to_datetime(man["end_time"], format="ISO8601", utc=True).dt.tz_localize(None).dt.floor("min")
+        qc_path = base / QC_REL
+        qcd = (pd.read_csv(qc_path).set_index("pair_index")["qc_status"] if qc_path.exists()
+               else pd.Series("n/a", index=man["pair_index"]))
+        rd = np.load(PRE / "north_up_RD_DNs_per_second.npy", mmap_mode="r")
+        val = np.load(PRE / "north_up_pair_valid_masks.npy", mmap_mode="r")
+        assert rd.shape[0] == val.shape[0] == len(man) == len(qcd)
         want = [pd.Timestamp(start) + k * STEP for k in range(N)]
         idx = []
         for w in want:
@@ -72,7 +76,7 @@ def main():
             idx.append(int(hit[0]))
         frames = [panel(np.where(np.asarray(val[i]), np.asarray(rd[i], dtype=float), np.nan), cmap) for i in idx]
         cols.append(frames)
-        log[key] = [dict(array_index=i, pair_index=int(man.iloc[i]["pair_index"]),
+        log[key] = [dict(run=str(base.parent.name), array_index=i, pair_index=int(man.iloc[i]["pair_index"]),
                          end_time=str(man.iloc[i]["end_time"]),
                          qc_status=str(qcd.loc[int(man.iloc[i]["pair_index"])])) for i in idx]
 
@@ -93,7 +97,7 @@ def main():
         sheet.paste(out[k], (0, r * PANEL_PX))
     png = OUT / "animations" / f"{NAME}_contact.png"
     sheet.resize((W // 2, PANEL_PX * 3 // 2), Image.LANCZOS).save(png)
-    meta = dict(name=NAME, baseline=str(BASE), windows=dict(WINDOWS), frames_per_window=N,
+    meta = dict(name=NAME, windows={k: dict(start=s, run=str(b)) for k, s, b in WINDOWS}, frames_per_window=N,
                 rd_limits=[VMIN_RD, VMAX_RD], rd_colormap="coolwarm (bad=black), pipeline c3d09be",
                 full_frame=True, duration_ms=DURATION_MS, panels=log,
                 gif_sha256=hashlib.sha256(gif.read_bytes()).hexdigest(),
