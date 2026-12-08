@@ -4,7 +4,7 @@
 (a) faint CME   : 2011-03-14 05:24-11:24 UTC (SEEDS-reported CME that our method missed;
                   paper Ch. 6 case 64856, first image 05:24)
 (b) busy corona : 2011-10-05 08:24-14:24 UTC (streamer changes between the CMEs)
-(c) noise       : 2011-11-21 12:54-18:54 UTC (images rejected by QC: SPATIAL_QC, GLOBAL_ACTIVATION)
+(c) noise       : 2011-06-05 17:24-23:24 UTC (particle hits; noisiest day of 2011 by robust sigma, scan_05_candidates.py)
 
 Each window is 13 consecutive 30-min RD images; the panels play in step by frame number.
 Images only: labels and times go on the slide. RD shown as in the paper: coolwarm,
@@ -28,7 +28,7 @@ PRE = BASE / "01_02_preprocessing_detection/01_preprocessing/data/acquisition/pr
 QC = BASE / "01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv"
 OUT = HOME / "stereo_cor2_presentation"
 NAME = "05_challenges_2011"
-WINDOWS = [("faint", "2011-03-14 05:24"), ("busy", "2011-10-05 08:24"), ("noise", "2011-11-21 12:54")]
+WINDOWS = [("faint", "2011-03-14 05:24"), ("busy", "2011-10-05 08:24"), ("noise", "2011-06-05 17:24")]
 N = 13
 STEP = pd.Timedelta(minutes=30)
 VMIN_RD, VMAX_RD = -600.0, 600.0
