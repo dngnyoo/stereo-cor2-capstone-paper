@@ -1,0 +1,525 @@
+{
+  "name": "03_patch_detection_20111005",
+  "date": "2011-10-05",
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs",
+  "array_indices": [
+    10978,
+    10979,
+    10980,
+    10981,
+    10982,
+    10983,
+    10984,
+    10985,
+    10986,
+    10987,
+    10988,
+    10989,
+    10990,
+    10991,
+    10992,
+    10993,
+    10994,
+    10995,
+    10996,
+    10997,
+    10998,
+    10999,
+    11000,
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006,
+    11007,
+    11008,
+    11009,
+    11010,
+    11011,
+    11012,
+    11013,
+    11014,
+    11015,
+    11016,
+    11017,
+    11018,
+    11019,
+    11020,
+    11021,
+    11022,
+    11023,
+    11024,
+    11025
+  ],
+  "rd_limits": [
+    -600.0,
+    600.0
+  ],
+  "rd_colormap": "coolwarm (bad=black), pipeline c3d09be",
+  "full_frame": true,
+  "duration_ms": 500,
+  "box_linewidth": 0.58,
+  "colors": {
+    "detected": "#d62728",
+    "tracking_input": "#d62728",
+    "removed_small_group": "#8c8c8c"
+  },
+  "panels": {
+    "a": "RD",
+    "b": "detected P4 (raw/patch_state_p04)",
+    "c": "tracking input (red) + qc & ~tracking_input (gray)"
+  },
+  "qc_rejected_display": "(b) detected boxes kept, (c) no boxes + REJECTED BY QC",
+  "gif_sha256": "1dac00c18303178955ca0c80e886d890cf45405415c4798786bc63df39949ae9",
+  "gif_size": [
+    1200,
+    440
+  ],
+  "frame_count": 48,
+  "contact_sheet": "03_patch_detection_20111005_contact.png",
+  "contact_indices": [
+    0,
+    7,
+    13,
+    20,
+    27,
+    34,
+    40,
+    47
+  ],
+  "frames": [
+    {
+      "array_index": 10978,
+      "pair_index": 10979,
+      "end_time": "2011-10-05T00:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 241,
+      "n_tracking_input": 214,
+      "n_removed": 27
+    },
+    {
+      "array_index": 10979,
+      "pair_index": 10980,
+      "end_time": "2011-10-05T00:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 238,
+      "n_tracking_input": 226,
+      "n_removed": 12
+    },
+    {
+      "array_index": 10980,
+      "pair_index": 10981,
+      "end_time": "2011-10-05T01:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 189,
+      "n_tracking_input": 172,
+      "n_removed": 17
+    },
+    {
+      "array_index": 10981,
+      "pair_index": 10982,
+      "end_time": "2011-10-05T01:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 169,
+      "n_tracking_input": 144,
+      "n_removed": 25
+    },
+    {
+      "array_index": 10982,
+      "pair_index": 10983,
+      "end_time": "2011-10-05T02:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 134,
+      "n_tracking_input": 120,
+      "n_removed": 14
+    },
+    {
+      "array_index": 10983,
+      "pair_index": 10984,
+      "end_time": "2011-10-05T02:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 87,
+      "n_tracking_input": 81,
+      "n_removed": 6
+    },
+    {
+      "array_index": 10984,
+      "pair_index": 10985,
+      "end_time": "2011-10-05T03:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 57,
+      "n_tracking_input": 52,
+      "n_removed": 5
+    },
+    {
+      "array_index": 10985,
+      "pair_index": 10986,
+      "end_time": "2011-10-05T03:54:24.015000",
+      "qc_status": "VALID",
+      "n_detected": 81,
+      "n_tracking_input": 71,
+      "n_removed": 10
+    },
+    {
+      "array_index": 10986,
+      "pair_index": 10987,
+      "end_time": "2011-10-05T04:24:24.006000",
+      "qc_status": "VALID",
+      "n_detected": 102,
+      "n_tracking_input": 102,
+      "n_removed": 0
+    },
+    {
+      "array_index": 10987,
+      "pair_index": 10988,
+      "end_time": "2011-10-05T04:54:24.007000",
+      "qc_status": "VALID",
+      "n_detected": 124,
+      "n_tracking_input": 117,
+      "n_removed": 7
+    },
+    {
+      "array_index": 10988,
+      "pair_index": 10989,
+      "end_time": "2011-10-05T05:24:24.004000",
+      "qc_status": "VALID",
+      "n_detected": 136,
+      "n_tracking_input": 132,
+      "n_removed": 4
+    },
+    {
+      "array_index": 10989,
+      "pair_index": 10990,
+      "end_time": "2011-10-05T05:54:24.015000",
+      "qc_status": "VALID",
+      "n_detected": 212,
+      "n_tracking_input": 207,
+      "n_removed": 5
+    },
+    {
+      "array_index": 10990,
+      "pair_index": 10991,
+      "end_time": "2011-10-05T06:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 227,
+      "n_tracking_input": 213,
+      "n_removed": 14
+    },
+    {
+      "array_index": 10991,
+      "pair_index": 10992,
+      "end_time": "2011-10-05T06:54:24.006000",
+      "qc_status": "VALID",
+      "n_detected": 228,
+      "n_tracking_input": 205,
+      "n_removed": 23
+    },
+    {
+      "array_index": 10992,
+      "pair_index": 10993,
+      "end_time": "2011-10-05T07:24:24.004000",
+      "qc_status": "VALID",
+      "n_detected": 227,
+      "n_tracking_input": 207,
+      "n_removed": 20
+    },
+    {
+      "array_index": 10993,
+      "pair_index": 10994,
+      "end_time": "2011-10-05T07:54:24.016000",
+      "qc_status": "VALID",
+      "n_detected": 211,
+      "n_tracking_input": 194,
+      "n_removed": 17
+    },
+    {
+      "array_index": 10994,
+      "pair_index": 10995,
+      "end_time": "2011-10-05T08:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 205,
+      "n_tracking_input": 178,
+      "n_removed": 27
+    },
+    {
+      "array_index": 10995,
+      "pair_index": 10996,
+      "end_time": "2011-10-05T08:54:24.006000",
+      "qc_status": "VALID",
+      "n_detected": 215,
+      "n_tracking_input": 204,
+      "n_removed": 11
+    },
+    {
+      "array_index": 10996,
+      "pair_index": 10997,
+      "end_time": "2011-10-05T09:24:24.006000",
+      "qc_status": "VALID",
+      "n_detected": 199,
+      "n_tracking_input": 186,
+      "n_removed": 13
+    },
+    {
+      "array_index": 10997,
+      "pair_index": 10998,
+      "end_time": "2011-10-05T09:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 147,
+      "n_tracking_input": 135,
+      "n_removed": 12
+    },
+    {
+      "array_index": 10998,
+      "pair_index": 10999,
+      "end_time": "2011-10-05T10:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 171,
+      "n_tracking_input": 163,
+      "n_removed": 8
+    },
+    {
+      "array_index": 10999,
+      "pair_index": 11000,
+      "end_time": "2011-10-05T10:54:24.005000",
+      "qc_status": "SPATIAL_QC",
+      "n_detected": 169,
+      "n_tracking_input": 0,
+      "n_removed": 4096
+    },
+    {
+      "array_index": 11000,
+      "pair_index": 11001,
+      "end_time": "2011-10-05T11:24:24.004000",
+      "qc_status": "VALID",
+      "n_detected": 195,
+      "n_tracking_input": 175,
+      "n_removed": 20
+    },
+    {
+      "array_index": 11001,
+      "pair_index": 11002,
+      "end_time": "2011-10-05T11:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 272,
+      "n_tracking_input": 255,
+      "n_removed": 17
+    },
+    {
+      "array_index": 11002,
+      "pair_index": 11003,
+      "end_time": "2011-10-05T12:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 226,
+      "n_tracking_input": 209,
+      "n_removed": 17
+    },
+    {
+      "array_index": 11003,
+      "pair_index": 11004,
+      "end_time": "2011-10-05T12:54:24.006000",
+      "qc_status": "VALID",
+      "n_detected": 187,
+      "n_tracking_input": 175,
+      "n_removed": 12
+    },
+    {
+      "array_index": 11004,
+      "pair_index": 11005,
+      "end_time": "2011-10-05T13:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 144,
+      "n_tracking_input": 122,
+      "n_removed": 22
+    },
+    {
+      "array_index": 11005,
+      "pair_index": 11006,
+      "end_time": "2011-10-05T13:54:24.004000",
+      "qc_status": "VALID",
+      "n_detected": 115,
+      "n_tracking_input": 92,
+      "n_removed": 23
+    },
+    {
+      "array_index": 11006,
+      "pair_index": 11007,
+      "end_time": "2011-10-05T14:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 76,
+      "n_tracking_input": 52,
+      "n_removed": 24
+    },
+    {
+      "array_index": 11007,
+      "pair_index": 11008,
+      "end_time": "2011-10-05T14:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 142,
+      "n_tracking_input": 120,
+      "n_removed": 22
+    },
+    {
+      "array_index": 11008,
+      "pair_index": 11009,
+      "end_time": "2011-10-05T15:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 180,
+      "n_tracking_input": 169,
+      "n_removed": 11
+    },
+    {
+      "array_index": 11009,
+      "pair_index": 11010,
+      "end_time": "2011-10-05T15:54:24.018000",
+      "qc_status": "VALID",
+      "n_detected": 167,
+      "n_tracking_input": 156,
+      "n_removed": 11
+    },
+    {
+      "array_index": 11010,
+      "pair_index": 11011,
+      "end_time": "2011-10-05T16:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 152,
+      "n_tracking_input": 137,
+      "n_removed": 15
+    },
+    {
+      "array_index": 11011,
+      "pair_index": 11012,
+      "end_time": "2011-10-05T16:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 141,
+      "n_tracking_input": 129,
+      "n_removed": 12
+    },
+    {
+      "array_index": 11012,
+      "pair_index": 11013,
+      "end_time": "2011-10-05T17:24:24.006000",
+      "qc_status": "VALID",
+      "n_detected": 147,
+      "n_tracking_input": 138,
+      "n_removed": 9
+    },
+    {
+      "array_index": 11013,
+      "pair_index": 11014,
+      "end_time": "2011-10-05T17:54:24.015000",
+      "qc_status": "VALID",
+      "n_detected": 151,
+      "n_tracking_input": 132,
+      "n_removed": 19
+    },
+    {
+      "array_index": 11014,
+      "pair_index": 11015,
+      "end_time": "2011-10-05T18:24:24.004000",
+      "qc_status": "VALID",
+      "n_detected": 117,
+      "n_tracking_input": 92,
+      "n_removed": 25
+    },
+    {
+      "array_index": 11015,
+      "pair_index": 11016,
+      "end_time": "2011-10-05T18:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 121,
+      "n_tracking_input": 104,
+      "n_removed": 17
+    },
+    {
+      "array_index": 11016,
+      "pair_index": 11017,
+      "end_time": "2011-10-05T19:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 146,
+      "n_tracking_input": 121,
+      "n_removed": 25
+    },
+    {
+      "array_index": 11017,
+      "pair_index": 11018,
+      "end_time": "2011-10-05T19:54:24.007000",
+      "qc_status": "VALID",
+      "n_detected": 156,
+      "n_tracking_input": 140,
+      "n_removed": 16
+    },
+    {
+      "array_index": 11018,
+      "pair_index": 11019,
+      "end_time": "2011-10-05T20:24:24.006000",
+      "qc_status": "VALID",
+      "n_detected": 161,
+      "n_tracking_input": 146,
+      "n_removed": 15
+    },
+    {
+      "array_index": 11019,
+      "pair_index": 11020,
+      "end_time": "2011-10-05T20:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 173,
+      "n_tracking_input": 142,
+      "n_removed": 31
+    },
+    {
+      "array_index": 11020,
+      "pair_index": 11021,
+      "end_time": "2011-10-05T21:24:24.004000",
+      "qc_status": "VALID",
+      "n_detected": 201,
+      "n_tracking_input": 181,
+      "n_removed": 20
+    },
+    {
+      "array_index": 11021,
+      "pair_index": 11022,
+      "end_time": "2011-10-05T21:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 234,
+      "n_tracking_input": 217,
+      "n_removed": 17
+    },
+    {
+      "array_index": 11022,
+      "pair_index": 11023,
+      "end_time": "2011-10-05T22:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 264,
+      "n_tracking_input": 238,
+      "n_removed": 26
+    },
+    {
+      "array_index": 11023,
+      "pair_index": 11024,
+      "end_time": "2011-10-05T22:54:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 223,
+      "n_tracking_input": 200,
+      "n_removed": 23
+    },
+    {
+      "array_index": 11024,
+      "pair_index": 11025,
+      "end_time": "2011-10-05T23:24:24.005000",
+      "qc_status": "VALID",
+      "n_detected": 186,
+      "n_tracking_input": 157,
+      "n_removed": 29
+    },
+    {
+      "array_index": 11025,
+      "pair_index": 11026,
+      "end_time": "2011-10-05T23:54:24.004000",
+      "qc_status": "VALID",
+      "n_detected": 222,
+      "n_tracking_input": 201,
+      "n_removed": 21
+    }
+  ]
+}
