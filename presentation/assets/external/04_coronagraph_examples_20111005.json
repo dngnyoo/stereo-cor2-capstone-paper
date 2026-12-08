@@ -280,9 +280,9 @@
   "panel_px": 400,
   "gif_size": [
     1240,
-    470
+    504
   ],
   "frame_count": 13,
-  "gif_sha256": "3b750727d98e54467dbc7d6356953884846e1b7b6d6e174f6acf32713b0427a7",
+  "gif_sha256": "872b9b13865639a927c84bcf09f7f037347220dcf074ffdaceaeccd8c94670f2",
   "note": "External illustration for slide 4; Helioviewer's own processing and colour tables."
 }
