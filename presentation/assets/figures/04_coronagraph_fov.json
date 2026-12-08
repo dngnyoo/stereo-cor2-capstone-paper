@@ -1,0 +1,21 @@
+{
+  "name": "04_coronagraph_fov",
+  "slide": 4,
+  "content": "Field of view (inner-outer edge, solar radii) of white-light coronagraphs; COR2 highlighted; LASCO C1 inactive since 1998",
+  "values": {
+    "LASCO C1 (SOHO, L1)": [1.1, 3.0],
+    "LASCO C2 (SOHO, L1)": [2.0, 6.0],
+    "LASCO C3 (SOHO, L1)": [3.7, 32.0],
+    "COR1 (STEREO)": [1.4, 4.0],
+    "COR2 (STEREO)": [2.5, 15.0],
+    "CCOR-1 (GOES-19, GEO)": [3.7, 17.0],
+    "CCOR-2 (SOLAR-1, L1)": [3.0, 22.0]
+  },
+  "sources": {
+    "LASCO": "LASCO Handbook for Scientific Investigators (Cook 1994), via PDS SOHO LASCO overview",
+    "LASCO C1 status": "non-functional since the 24 June 1998 SOHO mission interruption",
+    "SECCHI": "Howard et al. 2008, Space Sci. Rev. (COR1 1.4-4, COR2 2.5-15)",
+    "CCOR": "NOAA SWPC / NCEI SWFO pages (operational FOV: CCOR-1 3.7-17, CCOR-2 3-22)"
+  },
+  "note": "Other sources quote slightly different ranges (e.g. COR2 2-15, CCOR design 4-22 / 3.5-26)."
+}
