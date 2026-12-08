@@ -11,7 +11,7 @@ Reads saved stage outputs only (no replay, no pipeline re-run):
 
 Panels: (a) RD, (b) detected P4 patches (red),
         (c) tracking input (red) and patches removed as small groups (gray).
-QC-rejected frames keep (b) and show no boxes in (c), labeled REJECTED BY QC.
+QC-rejected frames keep (b) and show no boxes in (c), labeled REJECTED BY QC (any qc_status other than VALID).
 """
 import hashlib
 import io
@@ -84,7 +84,7 @@ def main():
     for j, i in enumerate(idx):
         pair = int(man.iloc[i]["pair_index"])
         status = str(qcd.loc[pair, "qc_status"])
-        rejected = "REJECT" in status.upper()
+        rejected = status != "VALID"  # e.g. SPATIAL_QC, GLOBAL_QC
         img = np.where(np.asarray(val[i]), np.asarray(rd[i], dtype=float), np.nan)
         det = np.asarray(raw[i]).astype(bool)
         keep = np.asarray(tin[i]).astype(bool)
