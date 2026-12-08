@@ -1,0 +1,521 @@
+{
+  "name": "11_hierarchical_detection_20111005",
+  "date": "2011-10-05",
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs",
+  "rd_limits": [
+    -600.0,
+    600.0
+  ],
+  "panels": [
+    "RD",
+    "smoothed RD (gaussian sigma=1)",
+    "P16 over smoothed",
+    "P8 over smoothed",
+    "final P4 (effective threshold) over smoothed"
+  ],
+  "note": "replayed with detection_replay.py; verified active_fraction_pre for all, final P4 equality for VALID images; QC not shown",
+  "static": {
+    "index": 9,
+    "array_index": 10987,
+    "pair_index": 10988
+  },
+  "gif_sha256": "82da5ae224fd76687f26891f7eb724abb44555ff75f1f51750b2d4e1a3800131",
+  "gif_size": [
+    2264,
+    400
+  ],
+  "frame_count": 48,
+  "duration_ms": 400,
+  "contact_indices": [
+    0,
+    7,
+    13,
+    20,
+    27,
+    34,
+    40,
+    47
+  ],
+  "frames": [
+    {
+      "array_index": 10978,
+      "pair_index": 10979,
+      "end_time": "2011-10-05T00:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 33,
+      "n_p08": 86,
+      "n_p04": 241
+    },
+    {
+      "array_index": 10979,
+      "pair_index": 10980,
+      "end_time": "2011-10-05T00:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 32,
+      "n_p08": 86,
+      "n_p04": 238
+    },
+    {
+      "array_index": 10980,
+      "pair_index": 10981,
+      "end_time": "2011-10-05T01:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 28,
+      "n_p08": 69,
+      "n_p04": 189
+    },
+    {
+      "array_index": 10981,
+      "pair_index": 10982,
+      "end_time": "2011-10-05T01:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 26,
+      "n_p08": 66,
+      "n_p04": 169
+    },
+    {
+      "array_index": 10982,
+      "pair_index": 10983,
+      "end_time": "2011-10-05T02:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 18,
+      "n_p08": 44,
+      "n_p04": 134
+    },
+    {
+      "array_index": 10983,
+      "pair_index": 10984,
+      "end_time": "2011-10-05T02:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 14,
+      "n_p08": 29,
+      "n_p04": 87
+    },
+    {
+      "array_index": 10984,
+      "pair_index": 10985,
+      "end_time": "2011-10-05T03:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 9,
+      "n_p08": 19,
+      "n_p04": 57
+    },
+    {
+      "array_index": 10985,
+      "pair_index": 10986,
+      "end_time": "2011-10-05T03:54:24.015000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 12,
+      "n_p08": 26,
+      "n_p04": 81
+    },
+    {
+      "array_index": 10986,
+      "pair_index": 10987,
+      "end_time": "2011-10-05T04:24:24.006000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 13,
+      "n_p08": 31,
+      "n_p04": 102
+    },
+    {
+      "array_index": 10987,
+      "pair_index": 10988,
+      "end_time": "2011-10-05T04:54:24.007000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 14,
+      "n_p08": 40,
+      "n_p04": 124
+    },
+    {
+      "array_index": 10988,
+      "pair_index": 10989,
+      "end_time": "2011-10-05T05:24:24.004000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 16,
+      "n_p08": 41,
+      "n_p04": 136
+    },
+    {
+      "array_index": 10989,
+      "pair_index": 10990,
+      "end_time": "2011-10-05T05:54:24.015000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 22,
+      "n_p08": 67,
+      "n_p04": 212
+    },
+    {
+      "array_index": 10990,
+      "pair_index": 10991,
+      "end_time": "2011-10-05T06:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 22,
+      "n_p08": 69,
+      "n_p04": 227
+    },
+    {
+      "array_index": 10991,
+      "pair_index": 10992,
+      "end_time": "2011-10-05T06:54:24.006000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 24,
+      "n_p08": 72,
+      "n_p04": 228
+    },
+    {
+      "array_index": 10992,
+      "pair_index": 10993,
+      "end_time": "2011-10-05T07:24:24.004000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 27,
+      "n_p08": 72,
+      "n_p04": 227
+    },
+    {
+      "array_index": 10993,
+      "pair_index": 10994,
+      "end_time": "2011-10-05T07:54:24.016000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 31,
+      "n_p08": 77,
+      "n_p04": 211
+    },
+    {
+      "array_index": 10994,
+      "pair_index": 10995,
+      "end_time": "2011-10-05T08:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 31,
+      "n_p08": 80,
+      "n_p04": 205
+    },
+    {
+      "array_index": 10995,
+      "pair_index": 10996,
+      "end_time": "2011-10-05T08:54:24.006000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 28,
+      "n_p08": 74,
+      "n_p04": 215
+    },
+    {
+      "array_index": 10996,
+      "pair_index": 10997,
+      "end_time": "2011-10-05T09:24:24.006000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 27,
+      "n_p08": 69,
+      "n_p04": 199
+    },
+    {
+      "array_index": 10997,
+      "pair_index": 10998,
+      "end_time": "2011-10-05T09:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 21,
+      "n_p08": 54,
+      "n_p04": 147
+    },
+    {
+      "array_index": 10998,
+      "pair_index": 10999,
+      "end_time": "2011-10-05T10:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 26,
+      "n_p08": 63,
+      "n_p04": 171
+    },
+    {
+      "array_index": 10999,
+      "pair_index": 11000,
+      "end_time": "2011-10-05T10:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 28,
+      "n_p08": 66,
+      "n_p04": 169
+    },
+    {
+      "array_index": 11000,
+      "pair_index": 11001,
+      "end_time": "2011-10-05T11:24:24.004000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 27,
+      "n_p08": 67,
+      "n_p04": 195
+    },
+    {
+      "array_index": 11001,
+      "pair_index": 11002,
+      "end_time": "2011-10-05T11:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 38,
+      "n_p08": 101,
+      "n_p04": 272
+    },
+    {
+      "array_index": 11002,
+      "pair_index": 11003,
+      "end_time": "2011-10-05T12:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 31,
+      "n_p08": 82,
+      "n_p04": 226
+    },
+    {
+      "array_index": 11003,
+      "pair_index": 11004,
+      "end_time": "2011-10-05T12:54:24.006000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 28,
+      "n_p08": 68,
+      "n_p04": 187
+    },
+    {
+      "array_index": 11004,
+      "pair_index": 11005,
+      "end_time": "2011-10-05T13:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 23,
+      "n_p08": 59,
+      "n_p04": 144
+    },
+    {
+      "array_index": 11005,
+      "pair_index": 11006,
+      "end_time": "2011-10-05T13:54:24.004000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 20,
+      "n_p08": 44,
+      "n_p04": 115
+    },
+    {
+      "array_index": 11006,
+      "pair_index": 11007,
+      "end_time": "2011-10-05T14:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 13,
+      "n_p08": 29,
+      "n_p04": 76
+    },
+    {
+      "array_index": 11007,
+      "pair_index": 11008,
+      "end_time": "2011-10-05T14:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 21,
+      "n_p08": 51,
+      "n_p04": 142
+    },
+    {
+      "array_index": 11008,
+      "pair_index": 11009,
+      "end_time": "2011-10-05T15:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 26,
+      "n_p08": 59,
+      "n_p04": 180
+    },
+    {
+      "array_index": 11009,
+      "pair_index": 11010,
+      "end_time": "2011-10-05T15:54:24.018000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 25,
+      "n_p08": 58,
+      "n_p04": 167
+    },
+    {
+      "array_index": 11010,
+      "pair_index": 11011,
+      "end_time": "2011-10-05T16:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 25,
+      "n_p08": 55,
+      "n_p04": 152
+    },
+    {
+      "array_index": 11011,
+      "pair_index": 11012,
+      "end_time": "2011-10-05T16:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 19,
+      "n_p08": 48,
+      "n_p04": 141
+    },
+    {
+      "array_index": 11012,
+      "pair_index": 11013,
+      "end_time": "2011-10-05T17:24:24.006000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 24,
+      "n_p08": 52,
+      "n_p04": 147
+    },
+    {
+      "array_index": 11013,
+      "pair_index": 11014,
+      "end_time": "2011-10-05T17:54:24.015000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 24,
+      "n_p08": 54,
+      "n_p04": 151
+    },
+    {
+      "array_index": 11014,
+      "pair_index": 11015,
+      "end_time": "2011-10-05T18:24:24.004000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 16,
+      "n_p08": 42,
+      "n_p04": 117
+    },
+    {
+      "array_index": 11015,
+      "pair_index": 11016,
+      "end_time": "2011-10-05T18:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 16,
+      "n_p08": 41,
+      "n_p04": 121
+    },
+    {
+      "array_index": 11016,
+      "pair_index": 11017,
+      "end_time": "2011-10-05T19:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 22,
+      "n_p08": 48,
+      "n_p04": 146
+    },
+    {
+      "array_index": 11017,
+      "pair_index": 11018,
+      "end_time": "2011-10-05T19:54:24.007000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 22,
+      "n_p08": 50,
+      "n_p04": 156
+    },
+    {
+      "array_index": 11018,
+      "pair_index": 11019,
+      "end_time": "2011-10-05T20:24:24.006000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 21,
+      "n_p08": 50,
+      "n_p04": 161
+    },
+    {
+      "array_index": 11019,
+      "pair_index": 11020,
+      "end_time": "2011-10-05T20:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 22,
+      "n_p08": 59,
+      "n_p04": 173
+    },
+    {
+      "array_index": 11020,
+      "pair_index": 11021,
+      "end_time": "2011-10-05T21:24:24.004000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 22,
+      "n_p08": 67,
+      "n_p04": 201
+    },
+    {
+      "array_index": 11021,
+      "pair_index": 11022,
+      "end_time": "2011-10-05T21:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 30,
+      "n_p08": 77,
+      "n_p04": 234
+    },
+    {
+      "array_index": 11022,
+      "pair_index": 11023,
+      "end_time": "2011-10-05T22:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 31,
+      "n_p08": 85,
+      "n_p04": 264
+    },
+    {
+      "array_index": 11023,
+      "pair_index": 11024,
+      "end_time": "2011-10-05T22:54:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 30,
+      "n_p08": 73,
+      "n_p04": 223
+    },
+    {
+      "array_index": 11024,
+      "pair_index": 11025,
+      "end_time": "2011-10-05T23:24:24.005000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 29,
+      "n_p08": 63,
+      "n_p04": 186
+    },
+    {
+      "array_index": 11025,
+      "pair_index": 11026,
+      "end_time": "2011-10-05T23:54:24.004000",
+      "status": "VALID",
+      "verified_final_p4": true,
+      "n_p16": 32,
+      "n_p08": 81,
+      "n_p04": 222
+    }
+  ]
+}
