@@ -36,7 +36,33 @@ def ffmpeg_exe():
         import imageio_ffmpeg
         return imageio_ffmpeg.get_ffmpeg_exe()
     except Exception:
-        sys.exit("ffmpeg not found: install ffmpeg or `pip install imageio-ffmpeg` in this env")
+        return None
+
+
+def gif_with_cv2(mp4, gif):
+    """Fallback without ffmpeg: decode with OpenCV, quantize with Pillow."""
+    import cv2
+    from PIL import Image
+    cap = cv2.VideoCapture(str(mp4))
+    src_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    step = src_fps / FPS
+    frames, k, nxt = [], 0, 0.0
+    while True:
+        ok, bgr = cap.read()
+        if not ok:
+            break
+        if k >= nxt - 1e-6:
+            h, w = bgr.shape[:2]
+            rgb = cv2.cvtColor(cv2.resize(bgr, (WIDTH, round(h * WIDTH / w)), interpolation=cv2.INTER_AREA),
+                               cv2.COLOR_BGR2RGB)
+            frames.append(Image.fromarray(rgb))
+            nxt += step
+        k += 1
+    cap.release()
+    if not frames:
+        sys.exit("OpenCV could not decode the MP4")
+    pal = [f.quantize(colors=256, method=Image.MEDIANCUT) for f in frames]
+    pal[0].save(gif, save_all=True, append_images=pal[1:], duration=round(1000 / FPS), loop=0)
 
 
 def main():
@@ -46,12 +72,20 @@ def main():
         print("downloading", URL)
         urllib.request.urlretrieve(URL, mp4)
     ff = ffmpeg_exe()
-    pal = WORK / "palette.png"
     gif = OUT / f"{NAME}.gif"
-    vf = f"fps={FPS},scale={WIDTH}:-1:flags=lanczos"
-    subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(mp4), "-vf", vf + ",palettegen=stats_mode=diff", str(pal)], check=True)
-    subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(mp4), "-i", str(pal), "-lavfi",
-                    vf + " [x]; [x][1:v] paletteuse=dither=sierra2_4a", "-loop", "0", str(gif)], check=True)
+    if ff:
+        pal = WORK / "palette.png"
+        vf = f"fps={FPS},scale={WIDTH}:-1:flags=lanczos"
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(mp4), "-vf", vf + ",palettegen=stats_mode=diff", str(pal)], check=True)
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(mp4), "-i", str(pal), "-lavfi",
+                        vf + " [x]; [x][1:v] paletteuse=dither=sierra2_4a", "-loop", "0", str(gif)], check=True)
+        method = "ffmpeg"
+    else:
+        try:
+            gif_with_cv2(mp4, gif)
+        except ImportError:
+            sys.exit("Neither ffmpeg, imageio-ffmpeg nor OpenCV is available in this env")
+        method = "opencv+pillow"
     from PIL import Image
     with Image.open(gif) as im:
         size, n = im.size, im.n_frames
@@ -59,7 +93,7 @@ def main():
                 source_sha256=hashlib.sha256(mp4.read_bytes()).hexdigest(),
                 width=WIDTH, fps=FPS, gif_size=list(size), frame_count=n,
                 gif_sha256=hashlib.sha256(gif.read_bytes()).hexdigest(),
-                note="External NASA illustration for slide 3; not pipeline output.")
+                converter=method, note="External NASA illustration for slide 3; not pipeline output.")
     (OUT / f"{NAME}.json").write_text(json.dumps(meta, indent=2))
     print("Saved", gif, gif.stat().st_size, "bytes", size, n, "frames")
     print("=== COMPLETE ===")
