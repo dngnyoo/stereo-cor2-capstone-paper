@@ -1,0 +1,112 @@
+#!/usr/bin/env python
+"""Slide 5: three observation challenges, from saved 2011 RD images (no replay).
+
+(a) faint CME   : 2011-03-14 05:24-11:24 UTC (SEEDS-reported CME that our method missed;
+                  paper Ch. 6 case 64856, first image 05:24)
+(b) busy corona : 2011-10-05 08:24-14:24 UTC (streamer changes between the CMEs)
+(c) noise       : 2011-11-21 12:54-18:54 UTC (images rejected by QC: SPATIAL_QC, GLOBAL_ACTIVATION)
+
+Each window is 13 consecutive 30-min RD images; the panels play in step by frame number.
+Images only: labels and times go on the slide. RD shown as in the paper: coolwarm,
+fixed -600..+600 DN/s, invalid black, full 256x256 frame.
+"""
+import hashlib
+import io
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from PIL import Image
+
+HOME = Path.home()
+BASE = HOME / "stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs"
+PRE = BASE / "01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed"
+QC = BASE / "01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv"
+OUT = HOME / "stereo_cor2_presentation"
+NAME = "05_challenges_2011"
+WINDOWS = [("faint", "2011-03-14 05:24"), ("busy", "2011-10-05 08:24"), ("noise", "2011-11-21 12:54")]
+N = 13
+STEP = pd.Timedelta(minutes=30)
+VMIN_RD, VMAX_RD = -600.0, 600.0
+PANEL_PX, GAP = 400, 12
+DURATION_MS = 500
+
+
+def get_rd_cmap():
+    # identical to cme_pipeline.stages.segmentation.visualization.get_rd_cmap (c3d09be)
+    cmap = plt.get_cmap("coolwarm").copy()
+    cmap.set_bad("black")
+    return cmap
+
+
+def panel(img, cmap):
+    fig = plt.figure(figsize=(PANEL_PX / 100, PANEL_PX / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_axis_off()
+    ax.imshow(img, cmap=cmap, vmin=VMIN_RD, vmax=VMAX_RD, origin="lower",
+              extent=(0, 256, 0, 256), interpolation="nearest")
+    buf = io.BytesIO(); fig.savefig(buf, format="png"); plt.close(fig)
+    return Image.open(buf).convert("RGB")
+
+
+def main():
+    man = pd.read_csv(PRE / "01_rd_manifest.csv")
+    assert man["pair_index"].is_unique
+    t = pd.to_datetime(man["end_time"], format="ISO8601").dt.floor("min")
+    qcd = pd.read_csv(QC).set_index("pair_index")["qc_status"]
+    rd = np.load(PRE / "north_up_RD_DNs_per_second.npy", mmap_mode="r")
+    val = np.load(PRE / "north_up_pair_valid_masks.npy", mmap_mode="r")
+    assert rd.shape[0] == val.shape[0] == len(man) == len(qcd)
+    cmap = get_rd_cmap()
+
+    cols, log = [], {}
+    for key, start in WINDOWS:
+        want = [pd.Timestamp(start) + k * STEP for k in range(N)]
+        idx = []
+        for w in want:
+            hit = np.flatnonzero(t.values == np.datetime64(w))
+            assert len(hit) == 1, (key, w, len(hit))
+            idx.append(int(hit[0]))
+        frames = [panel(np.where(np.asarray(val[i]), np.asarray(rd[i], dtype=float), np.nan), cmap) for i in idx]
+        cols.append(frames)
+        log[key] = [dict(array_index=i, pair_index=int(man.iloc[i]["pair_index"]),
+                         end_time=str(man.iloc[i]["end_time"]),
+                         qc_status=str(qcd.loc[int(man.iloc[i]["pair_index"])])) for i in idx]
+
+    W = 3 * PANEL_PX + 2 * GAP
+    out = []
+    for k in range(N):
+        c = Image.new("RGB", (W, PANEL_PX), "white")
+        for j in range(3):
+            c.paste(cols[j][k], (j * (PANEL_PX + GAP), 0))
+        out.append(c)
+    (OUT / "animations").mkdir(parents=True, exist_ok=True)
+    (OUT / "manifests").mkdir(parents=True, exist_ok=True)
+    gif = OUT / "animations" / f"{NAME}.gif"
+    pal = [f.quantize(colors=256, method=Image.MEDIANCUT) for f in out]
+    pal[0].save(gif, save_all=True, append_images=pal[1:], duration=DURATION_MS, loop=0, optimize=False)
+    sheet = Image.new("RGB", (W, PANEL_PX * 3), "white")
+    for r, k in enumerate([0, N // 2, N - 1]):
+        sheet.paste(out[k], (0, r * PANEL_PX))
+    png = OUT / "animations" / f"{NAME}_contact.png"
+    sheet.resize((W // 2, PANEL_PX * 3 // 2), Image.LANCZOS).save(png)
+    meta = dict(name=NAME, baseline=str(BASE), windows=dict(WINDOWS), frames_per_window=N,
+                rd_limits=[VMIN_RD, VMAX_RD], rd_colormap="coolwarm (bad=black), pipeline c3d09be",
+                full_frame=True, duration_ms=DURATION_MS, panels=log,
+                gif_sha256=hashlib.sha256(gif.read_bytes()).hexdigest(),
+                gif_size=list(out[0].size), frame_count=N, contact_sheet=png.name,
+                contact_rows=[0, N // 2, N - 1])
+    (OUT / "manifests" / f"{NAME}.json").write_text(json.dumps(meta, indent=2))
+    for key, rows in log.items():
+        print(key, rows[0]["end_time"][:16], "->", rows[-1]["end_time"][11:16],
+              pd.Series([r["qc_status"] for r in rows]).value_counts().to_dict())
+    print("Saved", gif, gif.stat().st_size, "bytes", out[0].size, N, "frames")
+    print("Saved", png)
+    print("=== COMPLETE ===")
+
+
+if __name__ == "__main__":
+    main()
