@@ -4,13 +4,19 @@
 Reads saved stage outputs only (no replay, no pipeline re-run):
   RD           : 01_preprocessing/.../north_up_RD_DNs_per_second.npy
   Validity     : 01_preprocessing/.../north_up_pair_valid_masks.npy
-  Preliminary  : 02_detection/data/raw/patch_state_p04.npy
+  Saved P4     : 02_detection/data/raw/patch_state_p04.npy (final P4; -1 when not VALID)
+  Thresholds   : 02_detection/data/raw/frame_detection_summary.csv
+                 (T24_p16/p08/p04, effective_threshold_p04, active_fraction_pre, status)
   QC decision  : 02_detection/data/qc/normalized_qc_decisions.csv
                  (qc_status, normalized_variance = Q)
   Activation   : 02_detection/data/p16_spatial_diagnostics/p16_spatial_metrics.csv
                  (active_fraction_pre_p04)
 
-Panels: (a) RD, (b) preliminary P4 patches (red).
+Panels: (a) RD, (b) preliminary P4 patches (red), i.e. the map the 70% check uses.
+The detector does not save this map (and saves -1 for rejected images), so it is
+replayed with detection_replay.py from the saved RD and thresholds. Every image is
+verified first: the replay must reproduce the saved active_fraction_pre and, for VALID
+images, the saved final P4 state exactly, or the script stops.
 Header: ACCEPTED (green) or REJECTED with the failed check (red), the active
 fraction (reject if >= 70%) and Q (reject if < 1.5). Q is shown as "not evaluated"
 for GLOBAL_ACTIVATION frames, because the global check comes first.
@@ -29,6 +35,8 @@ from matplotlib.patches import Rectangle
 import numpy as np
 import pandas as pd
 from PIL import Image
+
+import detection_replay as dr
 
 HOME = Path.home()
 BASE = HOME / "stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs"
@@ -75,6 +83,8 @@ def main():
     rd = np.load(PRE / "north_up_RD_DNs_per_second.npy", mmap_mode="r")
     val = np.load(PRE / "north_up_pair_valid_masks.npy", mmap_mode="r")
     raw = np.load(DET / "raw/patch_state_p04.npy", mmap_mode="r")
+    fds = pd.read_csv(DET / "raw/frame_detection_summary.csv").set_index("pair_index")
+    assert len(fds) == len(man)
     n = len(man)
     for k, a in dict(rd=rd, val=val, raw=raw).items():
         assert a.shape[0] == n, (k, a.shape)
@@ -94,7 +104,13 @@ def main():
         q = float(qcd.loc[pair, "normalized_variance"])
         act = float(p16.loc[pair, "active_fraction_pre_p04"])
         img = np.where(np.asarray(val[i]), np.asarray(rd[i], dtype=float), np.nan)
-        det = np.asarray(raw[i]).astype(bool)
+        row = fds.loc[pair]
+        assert pd.Timestamp(row["end_time"]) == pd.Timestamp(et)
+        t24 = {16: float(row["T24_p16"]), 8: float(row["T24_p08"]), 4: float(row["T24_p04"])}
+        r = dr.replay(rd[i], val[i], t24, score_mode=str(row["score_mode"]))
+        dr.verify(r, row, raw[i])
+        assert abs(r["active_fraction_pre"] - act) < 1e-9, (pair, r["active_fraction_pre"], act)
+        det = r["p04"]
         log.append(dict(array_index=int(i), pair_index=pair, end_time=et, qc_status=status,
                         active_fraction=act, Q=q, n_preliminary=int(det.sum())))
 
@@ -144,7 +160,7 @@ def main():
                 status_counts=counts, global_limit=GLOBAL_LIMIT, q_limit=Q_LIMIT,
                 rd_limits=[VMIN_RD, VMAX_RD], rd_colormap="coolwarm (bad=black), pipeline c3d09be",
                 full_frame=True, duration_ms=DURATION_MS, box_linewidth=BOX_LW,
-                panels={"a": "RD", "b": "preliminary P4 (raw/patch_state_p04), red boxes"},
+                panels={"a": "RD", "b": "preliminary P4 (replayed, verified against saved outputs), red boxes"},
                 header="qc_status label; active_fraction_pre_p04; Q = normalized_variance "
                        "(not evaluated for GLOBAL_ACTIVATION)",
                 gif_sha256=hashlib.sha256(gif.read_bytes()).hexdigest(),
