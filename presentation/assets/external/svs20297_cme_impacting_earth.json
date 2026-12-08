@@ -1,0 +1,17 @@
+{
+  "name": "svs20297_cme_impacting_earth",
+  "source_page": "https://science.nasa.gov/svs/magnetospheres-of-our-solar-system/",
+  "source_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a020000/a020200/a020297/H_0219_VC_Animation_Earth_Only.mp4",
+  "credit": "NASA GSFC/CIL/Bailee DesRocher",
+  "source_sha256": "038c104ad9a6314ba76c99903313ff0883a89305bbb5b4584b7b85792d5b98c6",
+  "width": 720,
+  "fps": 12,
+  "gif_size": [
+    720,
+    405
+  ],
+  "frame_count": 189,
+  "gif_sha256": "e8fe4929cad99fb0bcb9810958a65fb8264d642d2a615ebbd4b16177091f8f52",
+  "converter": "opencv+pillow",
+  "note": "External NASA illustration for slide 3; not pipeline output."
+}
