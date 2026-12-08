@@ -71,7 +71,7 @@
     "c": "tracking input (red) + qc & ~tracking_input (gray)"
   },
   "qc_rejected_display": "(b) detected boxes kept, (c) no boxes + REJECTED BY QC",
-  "gif_sha256": "1dac00c18303178955ca0c80e886d890cf45405415c4798786bc63df39949ae9",
+  "gif_sha256": "98b6a22b7685ae64fa955a17992985d0ecfe47d037794a9b97f75ea03fe83b64",
   "gif_size": [
     1200,
     440
@@ -285,7 +285,7 @@
       "qc_status": "SPATIAL_QC",
       "n_detected": 169,
       "n_tracking_input": 0,
-      "n_removed": 4096
+      "n_removed": 0
     },
     {
       "array_index": 11000,
