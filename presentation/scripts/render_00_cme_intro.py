@@ -36,7 +36,7 @@ NAME = "00_cme_intro_20111005"
 
 DATE = "2011-10-05"
 SHAPE = (256, 256)
-RATIO_RANGE = (0.90, 1.30)
+RATIO_RANGE = (0.97, 1.06)  # ~1st-99.5th percentile of the day (was 0.90-1.30)
 DURATION_MS = 400
 RD_ATOL = 1e-2  # DN/s; RD values are O(100-1000)
 CONTACT_N = 8
