@@ -56,10 +56,10 @@
   "box_linewidth": 0.58,
   "panels": {
     "a": "RD",
-    "b": "preliminary P4 (raw/patch_state_p04), red boxes"
+    "b": "preliminary P4 (replayed, verified against saved outputs), red boxes"
   },
   "header": "qc_status label; active_fraction_pre_p04; Q = normalized_variance (not evaluated for GLOBAL_ACTIVATION)",
-  "gif_sha256": "42a60eaba645b8f479a3d25345cbf481ec57d0afd19efee7c40b66991bc62555",
+  "gif_sha256": "62a2c91ad46b277844b4e5c7d777d14f56e5edf928169f36a62c8414be455529",
   "gif_size": [
     880,
     500
@@ -84,7 +84,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.1461438755670771,
       "Q": 3.0596778851907405,
-      "n_preliminary": 234
+      "n_preliminary": 451
     },
     {
       "array_index": 12984,
@@ -93,7 +93,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.2018794556059624,
       "Q": 2.1048102845408403,
-      "n_preliminary": 292
+      "n_preliminary": 623
     },
     {
       "array_index": 12985,
@@ -102,7 +102,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0472186287192755,
       "Q": 2.5007234618849647,
-      "n_preliminary": 54
+      "n_preliminary": 146
     },
     {
       "array_index": 12986,
@@ -111,7 +111,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.017458777885548,
       "Q": 11.62948829478185,
-      "n_preliminary": 19
+      "n_preliminary": 54
     },
     {
       "array_index": 12987,
@@ -120,7 +120,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0507926237463604,
       "Q": 5.531576790404631,
-      "n_preliminary": 43
+      "n_preliminary": 157
     },
     {
       "array_index": 12988,
@@ -129,7 +129,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0313814299579424,
       "Q": 11.243297368229513,
-      "n_preliminary": 30
+      "n_preliminary": 97
     },
     {
       "array_index": 12989,
@@ -138,7 +138,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0372168284789644,
       "Q": 11.057363376235154,
-      "n_preliminary": 46
+      "n_preliminary": 115
     },
     {
       "array_index": 12990,
@@ -147,7 +147,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.06084142394822,
       "Q": 2.1802335065514886,
-      "n_preliminary": 66
+      "n_preliminary": 188
     },
     {
       "array_index": 12991,
@@ -156,7 +156,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0229773462783171,
       "Q": 12.296138155298545,
-      "n_preliminary": 30
+      "n_preliminary": 71
     },
     {
       "array_index": 12992,
@@ -165,7 +165,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0427461139896373,
       "Q": 5.2445780533017725,
-      "n_preliminary": 61
+      "n_preliminary": 132
     },
     {
       "array_index": 12993,
@@ -174,7 +174,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0207253886010362,
       "Q": 11.76168090648772,
-      "n_preliminary": 38
+      "n_preliminary": 64
     },
     {
       "array_index": 12994,
@@ -183,7 +183,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.042759961127308,
       "Q": 1.5824344725941484,
-      "n_preliminary": 68
+      "n_preliminary": 132
     },
     {
       "array_index": 12995,
@@ -192,7 +192,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0255911888564949,
       "Q": 7.423141024938393,
-      "n_preliminary": 48
+      "n_preliminary": 79
     },
     {
       "array_index": 12996,
@@ -201,7 +201,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0414642047295108,
       "Q": 2.457220634762414,
-      "n_preliminary": 67
+      "n_preliminary": 128
     },
     {
       "array_index": 12997,
@@ -210,7 +210,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0226830848995463,
       "Q": 9.977345439665106,
-      "n_preliminary": 27
+      "n_preliminary": 70
     },
     {
       "array_index": 12998,
@@ -219,7 +219,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0278677900194426,
       "Q": 4.259587706501233,
-      "n_preliminary": 48
+      "n_preliminary": 86
     },
     {
       "array_index": 12999,
@@ -228,7 +228,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0508749189889825,
       "Q": 2.017282064590778,
-      "n_preliminary": 78
+      "n_preliminary": 157
     },
     {
       "array_index": 13000,
@@ -237,7 +237,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.077446532728451,
       "Q": 1.708917897954006,
-      "n_preliminary": 98
+      "n_preliminary": 239
     },
     {
       "array_index": 13001,
@@ -246,7 +246,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0537913156189241,
       "Q": 1.9262299138654757,
-      "n_preliminary": 55
+      "n_preliminary": 166
     },
     {
       "array_index": 13002,
@@ -255,7 +255,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0492546986390149,
       "Q": 2.2619714416062005,
-      "n_preliminary": 79
+      "n_preliminary": 152
     },
     {
       "array_index": 13003,
@@ -264,7 +264,7 @@
       "qc_status": "VALID",
       "active_fraction": 0.0379131561892417,
       "Q": 4.283889993382017,
-      "n_preliminary": 48
+      "n_preliminary": 117
     },
     {
       "array_index": 13004,
@@ -273,7 +273,7 @@
       "qc_status": "SPATIAL_QC",
       "active_fraction": 0.119248217757615,
       "Q": 1.0497665873852842,
-      "n_preliminary": 150
+      "n_preliminary": 368
     },
     {
       "array_index": 13005,
@@ -282,7 +282,7 @@
       "qc_status": "SPATIAL_QC",
       "active_fraction": 0.5418016850291639,
       "Q": 0.4959343453842564,
-      "n_preliminary": 364
+      "n_preliminary": 1672
     },
     {
       "array_index": 13006,
@@ -291,7 +291,7 @@
       "qc_status": "SPATIAL_QC",
       "active_fraction": 0.5994815294880104,
       "Q": 0.425961862690616,
-      "n_preliminary": 377
+      "n_preliminary": 1850
     },
     {
       "array_index": 13007,
@@ -300,7 +300,7 @@
       "qc_status": "SPATIAL_QC",
       "active_fraction": 0.6633182112767336,
       "Q": 0.345535615004856,
-      "n_preliminary": 347
+      "n_preliminary": 2047
     },
     {
       "array_index": 13008,
@@ -309,7 +309,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.9173687621516526,
       "Q": 0.1629278124999925,
-      "n_preliminary": 4096
+      "n_preliminary": 2831
     },
     {
       "array_index": 13009,
@@ -318,7 +318,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.8752430330524952,
       "Q": 0.1423044351091209,
-      "n_preliminary": 4096
+      "n_preliminary": 2701
     },
     {
       "array_index": 13010,
@@ -327,7 +327,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.8162670123136747,
       "Q": 0.2447218982916325,
-      "n_preliminary": 4096
+      "n_preliminary": 2519
     },
     {
       "array_index": 13011,
@@ -336,7 +336,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.8289047310434219,
       "Q": 0.2060657912413063,
-      "n_preliminary": 4096
+      "n_preliminary": 2558
     },
     {
       "array_index": 13012,
@@ -345,7 +345,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.8347375243033053,
       "Q": 0.2748516009680303,
-      "n_preliminary": 4096
+      "n_preliminary": 2576
     },
     {
       "array_index": 13013,
@@ -354,7 +354,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.7896953985742061,
       "Q": 0.3284973786301615,
-      "n_preliminary": 4096
+      "n_preliminary": 2437
     },
     {
       "array_index": 13014,
@@ -363,7 +363,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.8587167854828257,
       "Q": 0.2400150637216125,
-      "n_preliminary": 4096
+      "n_preliminary": 2650
     },
     {
       "array_index": 13015,
@@ -372,7 +372,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.7145171743357096,
       "Q": 0.2787669372315724,
-      "n_preliminary": 4096
+      "n_preliminary": 2205
     },
     {
       "array_index": 13016,
@@ -381,7 +381,7 @@
       "qc_status": "GLOBAL_ACTIVATION",
       "active_fraction": 0.7599611273080661,
       "Q": 0.1746504276119683,
-      "n_preliminary": 4096
+      "n_preliminary": 2346
     },
     {
       "array_index": 13017,
@@ -390,7 +390,7 @@
       "qc_status": "SPATIAL_QC",
       "active_fraction": 0.1499838030450275,
       "Q": 0.934739514677868,
-      "n_preliminary": 184
+      "n_preliminary": 463
     }
   ]
 }
