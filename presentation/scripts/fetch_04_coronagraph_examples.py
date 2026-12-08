@@ -3,7 +3,7 @@
 
 Fetches Helioviewer.org screenshots (no API key) for 2011-10-05 16:24-22:24 UTC every
 30 min, records the actual observation time Helioviewer used for each instrument
-(getClosestImage), and assembles a 3-panel looping GIF. External illustration, not
+(getClosestImage), and assembles a 3-panel looping GIF (images only; labels go on the slide). External illustration, not
 pipeline output. Credit: Helioviewer.org; SOHO (ESA/NASA); STEREO (NASA).
 """
 import hashlib
@@ -15,7 +15,7 @@ import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 API = "https://api.helioviewer.org/v2"
 REPO = Path(__file__).resolve().parents[2]
@@ -62,15 +62,6 @@ def main():
     SIDS = {label: source_id(path) for label, path, _ in INSTR}
     print("sourceIds:", SIDS)
     log, frames = [], []
-    def _font(size):
-        import matplotlib
-        for f in ("DejaVuSans.ttf", str(Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans.ttf")):
-            try:
-                return ImageFont.truetype(f, size)
-            except OSError:
-                pass
-        return ImageFont.load_default()
-    font, small = _font(26), _font(20)
     for t in times:
         iso = t.strftime("%Y-%m-%dT%H:%M:%SZ")
         panels = []
@@ -90,15 +81,12 @@ def main():
             panels.append((label, img, closest.get("date"), rmax))
             log.append(dict(requested=iso, instrument=label, source_id=sid,
                             observed=closest.get("date"), image_scale_arcsec=round(scale, 3)))
-        W, H = 3 * PANEL_PX + 40, PANEL_PX + 104
+        # images only: labels, times and the source line are slide text boxes
+        GAP = 12
+        W, H = 3 * PANEL_PX + 2 * GAP, PANEL_PX
         canvas = Image.new("RGB", (W, H), "white")
-        d = ImageDraw.Draw(canvas)
         for k, (label, img, obs, rmax) in enumerate(panels):
-            x = 10 + k * (PANEL_PX + 10)
-            canvas.paste(img, (x, 68))
-            d.text((x, 4), label, fill="black", font=font)
-            d.text((x, 36), f"up to {rmax:g} solar radii", fill="#555555", font=small)
-        d.text((10, H - 30), f"{t:%Y-%m-%d %H:%M} UTC    Source: Helioviewer.org", fill="#555555", font=small)
+            canvas.paste(img, (k * (PANEL_PX + GAP), 0))
         frames.append(canvas)
     gif = OUT / f"{NAME}.gif"
     pal = [f.quantize(colors=256, method=Image.MEDIANCUT) for f in frames]
