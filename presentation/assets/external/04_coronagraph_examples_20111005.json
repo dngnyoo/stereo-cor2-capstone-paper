@@ -1,0 +1,288 @@
+{
+  "name": "04_coronagraph_examples_20111005",
+  "source": "Helioviewer.org API v2 (takeScreenshot, getClosestImage)",
+  "credit": "Helioviewer.org; SOHO (ESA/NASA); STEREO (NASA)",
+  "frames": [
+    {
+      "requested": "2011-10-05T16:24:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 16:24:06",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T16:24:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 16:18:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T16:24:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 16:24:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T16:54:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 16:48:07",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T16:54:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 16:54:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T16:54:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 16:54:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T17:24:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 17:24:07",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T17:24:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 17:18:08",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T17:24:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 17:24:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T17:54:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 17:48:09",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T17:54:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 17:54:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T17:54:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 17:54:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T18:24:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 18:24:07",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T18:24:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 18:18:07",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T18:24:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 18:24:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T18:54:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 18:48:07",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T18:54:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 18:54:07",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T18:54:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 18:54:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T19:24:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 19:24:06",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T19:24:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 19:18:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T19:24:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 19:24:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T19:54:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 19:48:07",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T19:54:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 19:54:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T19:54:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 19:54:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T20:24:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 20:12:06",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T20:24:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 20:18:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T20:24:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 20:24:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T20:54:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 20:48:06",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T20:54:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 21:11:30",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T20:54:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 20:54:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T21:24:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 21:24:10",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T21:24:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 21:18:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T21:24:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 21:24:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T21:54:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 21:48:06",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T21:54:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 21:54:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T21:54:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 21:54:00",
+      "image_scale_arcsec": 75.6
+    },
+    {
+      "requested": "2011-10-05T22:24:00Z",
+      "instrument": "LASCO C2 (SOHO)",
+      "source_id": 4,
+      "observed": "2011-10-05 22:24:07",
+      "image_scale_arcsec": 30.24
+    },
+    {
+      "requested": "2011-10-05T22:24:00Z",
+      "instrument": "LASCO C3 (SOHO)",
+      "source_id": 5,
+      "observed": "2011-10-05 22:18:06",
+      "image_scale_arcsec": 151.2
+    },
+    {
+      "requested": "2011-10-05T22:24:00Z",
+      "instrument": "COR2 (STEREO-A)",
+      "source_id": 29,
+      "observed": "2011-10-05 22:24:00",
+      "image_scale_arcsec": 75.6
+    }
+  ],
+  "panel_px": 400,
+  "gif_size": [
+    1240,
+    470
+  ],
+  "frame_count": 13,
+  "gif_sha256": "3b750727d98e54467dbc7d6356953884846e1b7b6d6e174f6acf32713b0427a7",
+  "note": "External illustration for slide 4; Helioviewer's own processing and colour tables."
+}
