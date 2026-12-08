@@ -1,0 +1,271 @@
+{
+  "name": "05_challenges_2011",
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs",
+  "windows": {
+    "faint": "2011-03-14 05:24",
+    "busy": "2011-10-05 08:24",
+    "noise": "2011-11-21 12:54"
+  },
+  "frames_per_window": 13,
+  "rd_limits": [
+    -600.0,
+    600.0
+  ],
+  "rd_colormap": "coolwarm (bad=black), pipeline c3d09be",
+  "full_frame": true,
+  "duration_ms": 500,
+  "panels": {
+    "faint": [
+      {
+        "array_index": 2404,
+        "pair_index": 2405,
+        "end_time": "2011-03-14T05:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2405,
+        "pair_index": 2406,
+        "end_time": "2011-03-14T05:54:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2406,
+        "pair_index": 2407,
+        "end_time": "2011-03-14T06:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2407,
+        "pair_index": 2408,
+        "end_time": "2011-03-14T06:54:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2408,
+        "pair_index": 2409,
+        "end_time": "2011-03-14T07:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2409,
+        "pair_index": 2410,
+        "end_time": "2011-03-14T07:54:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2410,
+        "pair_index": 2411,
+        "end_time": "2011-03-14T08:24:24.004000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2411,
+        "pair_index": 2412,
+        "end_time": "2011-03-14T08:54:24.006000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2412,
+        "pair_index": 2413,
+        "end_time": "2011-03-14T09:24:24.004000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2413,
+        "pair_index": 2414,
+        "end_time": "2011-03-14T09:54:24.021000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2414,
+        "pair_index": 2415,
+        "end_time": "2011-03-14T10:24:24.007000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2415,
+        "pair_index": 2416,
+        "end_time": "2011-03-14T10:54:24.006000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 2416,
+        "pair_index": 2417,
+        "end_time": "2011-03-14T11:24:24.005000",
+        "qc_status": "VALID"
+      }
+    ],
+    "busy": [
+      {
+        "array_index": 10994,
+        "pair_index": 10995,
+        "end_time": "2011-10-05T08:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 10995,
+        "pair_index": 10996,
+        "end_time": "2011-10-05T08:54:24.006000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 10996,
+        "pair_index": 10997,
+        "end_time": "2011-10-05T09:24:24.006000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 10997,
+        "pair_index": 10998,
+        "end_time": "2011-10-05T09:54:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 10998,
+        "pair_index": 10999,
+        "end_time": "2011-10-05T10:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 10999,
+        "pair_index": 11000,
+        "end_time": "2011-10-05T10:54:24.005000",
+        "qc_status": "SPATIAL_QC"
+      },
+      {
+        "array_index": 11000,
+        "pair_index": 11001,
+        "end_time": "2011-10-05T11:24:24.004000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 11001,
+        "pair_index": 11002,
+        "end_time": "2011-10-05T11:54:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 11002,
+        "pair_index": 11003,
+        "end_time": "2011-10-05T12:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 11003,
+        "pair_index": 11004,
+        "end_time": "2011-10-05T12:54:24.006000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 11004,
+        "pair_index": 11005,
+        "end_time": "2011-10-05T13:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 11005,
+        "pair_index": 11006,
+        "end_time": "2011-10-05T13:54:24.004000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 11006,
+        "pair_index": 11007,
+        "end_time": "2011-10-05T14:24:24.005000",
+        "qc_status": "VALID"
+      }
+    ],
+    "noise": [
+      {
+        "array_index": 13002,
+        "pair_index": 13003,
+        "end_time": "2011-11-21T12:54:24.006000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 13003,
+        "pair_index": 13004,
+        "end_time": "2011-11-21T13:24:24.008000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 13004,
+        "pair_index": 13005,
+        "end_time": "2011-11-21T13:54:24.006000",
+        "qc_status": "SPATIAL_QC"
+      },
+      {
+        "array_index": 13005,
+        "pair_index": 13006,
+        "end_time": "2011-11-21T14:24:24.333000",
+        "qc_status": "SPATIAL_QC"
+      },
+      {
+        "array_index": 13006,
+        "pair_index": 13007,
+        "end_time": "2011-11-21T14:54:24.005000",
+        "qc_status": "SPATIAL_QC"
+      },
+      {
+        "array_index": 13007,
+        "pair_index": 13008,
+        "end_time": "2011-11-21T15:24:24.005000",
+        "qc_status": "SPATIAL_QC"
+      },
+      {
+        "array_index": 13008,
+        "pair_index": 13009,
+        "end_time": "2011-11-21T15:54:24.005000",
+        "qc_status": "GLOBAL_ACTIVATION"
+      },
+      {
+        "array_index": 13009,
+        "pair_index": 13010,
+        "end_time": "2011-11-21T16:24:24.005000",
+        "qc_status": "GLOBAL_ACTIVATION"
+      },
+      {
+        "array_index": 13010,
+        "pair_index": 13011,
+        "end_time": "2011-11-21T16:54:24.005000",
+        "qc_status": "GLOBAL_ACTIVATION"
+      },
+      {
+        "array_index": 13011,
+        "pair_index": 13012,
+        "end_time": "2011-11-21T17:24:24.005000",
+        "qc_status": "GLOBAL_ACTIVATION"
+      },
+      {
+        "array_index": 13012,
+        "pair_index": 13013,
+        "end_time": "2011-11-21T17:54:24.004000",
+        "qc_status": "GLOBAL_ACTIVATION"
+      },
+      {
+        "array_index": 13013,
+        "pair_index": 13014,
+        "end_time": "2011-11-21T18:24:24.005000",
+        "qc_status": "GLOBAL_ACTIVATION"
+      },
+      {
+        "array_index": 13014,
+        "pair_index": 13015,
+        "end_time": "2011-11-21T18:54:24.005000",
+        "qc_status": "GLOBAL_ACTIVATION"
+      }
+    ]
+  },
+  "gif_sha256": "ddd7f04dc7ede033dd486ea8f57611d5559e16581c71ac3e1c7e96adce773fc5",
+  "gif_size": [
+    1224,
+    400
+  ],
+  "frame_count": 13,
+  "contact_sheet": "05_challenges_2011_contact.png",
+  "contact_rows": [
+    0,
+    6,
+    12
+  ]
+}
