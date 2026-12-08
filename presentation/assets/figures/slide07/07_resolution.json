@@ -1,0 +1,42 @@
+{
+  "science": {
+    "kind": "d4",
+    "size": 2048,
+    "n": 54,
+    "median_step_min": 30.0,
+    "image": "/data/STEREO_COR/STEREO-A/science/20111005/20111005_202400_d4c2A.fts",
+    "time": "2011-10-05T20:24:00",
+    "previous": "/data/STEREO_COR/STEREO-A/science/20111005/20111005_192400_d4c2A.fts",
+    "previous_time": "2011-10-05T19:24:00",
+    "ratio_range": [
+      0.95,
+      1.25
+    ],
+    "crop": [
+      0.1,
+      0.55,
+      0.05,
+      0.5
+    ]
+  },
+  "beacon": {
+    "kind": "d7",
+    "size": 256,
+    "n": 54,
+    "median_step_min": 15.0,
+    "image": "/data/STEREO_COR/STEREO-A/beacon/20111005/20111005_202424_d7c2A.fts",
+    "time": "2011-10-05T20:24:24",
+    "previous": "/data/STEREO_COR/STEREO-A/beacon/20111005/20111005_192424_d7c2A.fts",
+    "previous_time": "2011-10-05T19:24:24",
+    "ratio_range": [
+      0.95,
+      1.25
+    ],
+    "crop": [
+      0.1,
+      0.55,
+      0.05,
+      0.5
+    ]
+  }
+}
