@@ -1,0 +1,122 @@
+{
+  "beacon": {
+    "n_files": 54,
+    "n_d7": 54,
+    "sizes": [
+      [
+        "256x256",
+        54
+      ]
+    ],
+    "median_kb": 149.0625,
+    "median_step_min": 15.0,
+    "polar": [
+      [
+        "1001.0",
+        54
+      ]
+    ],
+    "comp": [
+      [
+        "9.9872",
+        3
+      ],
+      [
+        "10.6011",
+        2
+      ],
+      [
+        "10.4891",
+        2
+      ]
+    ],
+    "summed": [
+      [
+        "4.0",
+        54
+      ]
+    ],
+    "example": {
+      "file": "20111005_002424_d7c2A.fts",
+      "t": "2011-10-05T00:24:24",
+      "nx": 256,
+      "ny": 256,
+      "bytes": 152640,
+      "exptime": 2.00154,
+      "polar": 1001.0,
+      "comp": 9.99634,
+      "summed": 4.0,
+      "obsrvtry": "STEREO_A",
+      "detector": "COR2"
+    },
+    "drawn": {
+      "file": "/data/STEREO_COR/STEREO-A/beacon/20111005/20111005_202424_d7c2A.fts",
+      "time": "2011-10-05T20:24:24",
+      "shape": [
+        256,
+        256
+      ],
+      "png": "07_beacon_2011-10-05T202424.png"
+    }
+  },
+  "science": {
+    "n_files": 168,
+    "n_d7": 72,
+    "sizes": [
+      [
+        "256x256",
+        72
+      ]
+    ],
+    "median_kb": 149.0625,
+    "median_step_min": 15.0,
+    "polar": [
+      [
+        "1001.0",
+        72
+      ]
+    ],
+    "comp": [
+      [
+        "9.9872",
+        4
+      ],
+      [
+        "10.0701",
+        3
+      ],
+      [
+        "10.6563",
+        3
+      ]
+    ],
+    "summed": [
+      [
+        "4.0",
+        72
+      ]
+    ],
+    "example": {
+      "file": "20111005_002424_d7c2A.fts",
+      "t": "2011-10-05T00:24:24",
+      "nx": 256,
+      "ny": 256,
+      "bytes": 152640,
+      "exptime": 2.00154,
+      "polar": 1001.0,
+      "comp": 9.99634,
+      "summed": 4.0,
+      "obsrvtry": "STEREO_A",
+      "detector": "COR2"
+    },
+    "drawn": {
+      "file": "/data/STEREO_COR/STEREO-A/science/20111005/20111005_202424_d7c2A.fts",
+      "time": "2011-10-05T20:24:24",
+      "shape": [
+        256,
+        256
+      ],
+      "png": "07_science_2011-10-05T202424.png"
+    }
+  }
+}
