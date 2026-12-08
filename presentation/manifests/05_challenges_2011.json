@@ -4,7 +4,7 @@
   "windows": {
     "faint": "2011-03-14 05:24",
     "busy": "2011-10-05 08:24",
-    "noise": "2011-11-21 12:54"
+    "noise": "2011-06-05 17:24"
   },
   "frames_per_window": 13,
   "rd_limits": [
@@ -177,86 +177,86 @@
     ],
     "noise": [
       {
-        "array_index": 13002,
-        "pair_index": 13003,
-        "end_time": "2011-11-21T12:54:24.006000",
+        "array_index": 5687,
+        "pair_index": 5688,
+        "end_time": "2011-06-05T17:24:24.004000",
         "qc_status": "VALID"
       },
       {
-        "array_index": 13003,
-        "pair_index": 13004,
-        "end_time": "2011-11-21T13:24:24.008000",
+        "array_index": 5688,
+        "pair_index": 5689,
+        "end_time": "2011-06-05T17:54:24.015000",
         "qc_status": "VALID"
       },
       {
-        "array_index": 13004,
-        "pair_index": 13005,
-        "end_time": "2011-11-21T13:54:24.006000",
+        "array_index": 5689,
+        "pair_index": 5690,
+        "end_time": "2011-06-05T18:24:24.004000",
         "qc_status": "SPATIAL_QC"
       },
       {
-        "array_index": 13005,
-        "pair_index": 13006,
-        "end_time": "2011-11-21T14:24:24.333000",
+        "array_index": 5690,
+        "pair_index": 5691,
+        "end_time": "2011-06-05T18:54:24.005000",
         "qc_status": "SPATIAL_QC"
       },
       {
-        "array_index": 13006,
-        "pair_index": 13007,
-        "end_time": "2011-11-21T14:54:24.005000",
+        "array_index": 5691,
+        "pair_index": 5692,
+        "end_time": "2011-06-05T19:24:24.005000",
         "qc_status": "SPATIAL_QC"
       },
       {
-        "array_index": 13007,
-        "pair_index": 13008,
-        "end_time": "2011-11-21T15:24:24.005000",
+        "array_index": 5692,
+        "pair_index": 5693,
+        "end_time": "2011-06-05T19:54:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 5693,
+        "pair_index": 5694,
+        "end_time": "2011-06-05T20:24:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "array_index": 5694,
+        "pair_index": 5695,
+        "end_time": "2011-06-05T20:54:24.004000",
         "qc_status": "SPATIAL_QC"
       },
       {
-        "array_index": 13008,
-        "pair_index": 13009,
-        "end_time": "2011-11-21T15:54:24.005000",
-        "qc_status": "GLOBAL_ACTIVATION"
+        "array_index": 5695,
+        "pair_index": 5696,
+        "end_time": "2011-06-05T21:24:24.004000",
+        "qc_status": "VALID"
       },
       {
-        "array_index": 13009,
-        "pair_index": 13010,
-        "end_time": "2011-11-21T16:24:24.005000",
-        "qc_status": "GLOBAL_ACTIVATION"
+        "array_index": 5696,
+        "pair_index": 5697,
+        "end_time": "2011-06-05T21:54:24.004000",
+        "qc_status": "VALID"
       },
       {
-        "array_index": 13010,
-        "pair_index": 13011,
-        "end_time": "2011-11-21T16:54:24.005000",
-        "qc_status": "GLOBAL_ACTIVATION"
+        "array_index": 5697,
+        "pair_index": 5698,
+        "end_time": "2011-06-05T22:24:24.004000",
+        "qc_status": "VALID"
       },
       {
-        "array_index": 13011,
-        "pair_index": 13012,
-        "end_time": "2011-11-21T17:24:24.005000",
-        "qc_status": "GLOBAL_ACTIVATION"
+        "array_index": 5698,
+        "pair_index": 5699,
+        "end_time": "2011-06-05T22:54:24.005000",
+        "qc_status": "VALID"
       },
       {
-        "array_index": 13012,
-        "pair_index": 13013,
-        "end_time": "2011-11-21T17:54:24.004000",
-        "qc_status": "GLOBAL_ACTIVATION"
-      },
-      {
-        "array_index": 13013,
-        "pair_index": 13014,
-        "end_time": "2011-11-21T18:24:24.005000",
-        "qc_status": "GLOBAL_ACTIVATION"
-      },
-      {
-        "array_index": 13014,
-        "pair_index": 13015,
-        "end_time": "2011-11-21T18:54:24.005000",
-        "qc_status": "GLOBAL_ACTIVATION"
+        "array_index": 5699,
+        "pair_index": 5700,
+        "end_time": "2011-06-05T23:24:24.005000",
+        "qc_status": "SPATIAL_QC"
       }
     ]
   },
-  "gif_sha256": "ddd7f04dc7ede033dd486ea8f57611d5559e16581c71ac3e1c7e96adce773fc5",
+  "gif_sha256": "68d1761f27f99e3ccafb729341b9e4ff0726423e61989879da2aab72b638b763",
   "gif_size": [
     1224,
     400
