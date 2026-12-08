@@ -120,7 +120,7 @@ def main():
         ax.imshow(disp, cmap=cmap, origin="lower", interpolation="nearest")
         png = OUT / f"07_{name}_{row['t'].replace(':', '')}.png"
         fig.savefig(png); plt.close(fig)
-        summary[name]["drawn"] = dict(file=str(path), time=row["t"], shape=list(x.shape), png=png.name)
+        summary.setdefault(name, {})["drawn"] = dict(file=str(path), time=row["t"], shape=list(x.shape), png=png.name)
         print("drew", name, row["t"], x.shape, png.name)
     (OUT / "07_science_vs_beacon.json").write_text(json.dumps(summary, indent=2, default=str))
     print("=== COMPLETE ===")
