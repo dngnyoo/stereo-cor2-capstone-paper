@@ -9,6 +9,20 @@ from PIL import Image
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+from matplotlib.collections import PatchCollection
+
+# Canonical pipeline visualization: c3d09be
+VMIN_RD = -600.0
+VMAX_RD = 600.0
+
+RD_CMAP = plt.get_cmap("coolwarm").copy()
+RD_CMAP.set_bad("black")
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 10,
+})
 
 HOME = Path.home()
 OUT = HOME / "stereo_cor2_presentation"
@@ -124,18 +138,26 @@ def track_color(track_id):
     return colorsys.hsv_to_rgb(hue, 0.75, 0.95)
 
 def rd_image(i):
-    image = np.clip(
-        (np.asarray(rd[i]) + 600.0) / 1200.0,
-        0.0, 1.0
+    data = np.asarray(rd[i], dtype=float)
+    good = np.asarray(valid[i], dtype=bool).copy()
+    good &= np.isfinite(data)
+
+    return np.ma.masked_where(~good, data)
+
+
+def draw_rd(ax, i):
+    ax.imshow(
+        rd_image(i),
+        origin="lower",
+        extent=(0, 256, 0, 256),
+        cmap=RD_CMAP,
+        vmin=VMIN_RD,
+        vmax=VMAX_RD,
+        interpolation="nearest"
     )
 
-    image = np.nan_to_num(image)
-    image[~np.asarray(valid[i], dtype=bool)] = 0
 
-    return np.repeat(image[..., None], 3, axis=-1)
-
-def tracking_overlay(i):
-    image = rd_image(i)
+def draw_tracking(ax, i):
     ownership = np.asarray(owners[i])
 
     for tid in np.unique(ownership):
@@ -144,46 +166,83 @@ def tracking_overlay(i):
         if tid <= 0:
             continue
 
-        mask = np.repeat(
-            np.repeat(ownership == tid, 4, axis=0),
-            4, axis=1
+        yy, xx = np.nonzero(ownership == tid)
+
+        boxes = [
+            Rectangle((x * 4, y * 4), 4, 4)
+            for y, x in zip(yy, xx)
+        ]
+
+        ax.add_collection(
+            PatchCollection(
+                boxes,
+                facecolor="none",
+                edgecolor=track_color(tid),
+                linewidth=0.58,
+                zorder=4
+            )
         )
 
-        mask &= np.asarray(valid[i], dtype=bool)
-        color = np.asarray(track_color(tid))
 
-        image[mask] = (
-            0.48 * image[mask] + 0.52 * color
-        )
-
-    return image
-
-def segmentation_overlay(i, mask):
-    image = rd_image(i)
-    mask = np.asarray(mask, dtype=bool)
+def draw_segmentation(ax, i, mask):
+    mask = np.asarray(mask, dtype=bool).copy()
     mask &= np.asarray(valid[i], dtype=bool)
+    mask &= np.isfinite(rd[i])
 
-    color = np.array([0.20, 0.85, 0.40])
-    image[mask] = (
-        0.45 * image[mask] + 0.55 * color
+    overlay = np.zeros((256, 256, 4))
+    overlay[mask] = (1.0, 1.0, 0.0, 0.8)
+
+    ax.imshow(
+        overlay,
+        origin="lower",
+        extent=(0, 256, 0, 256),
+        interpolation="nearest",
+        zorder=3
     )
 
-    return image
 
 def render(i, panels):
     fig, axes = plt.subplots(
         1, len(panels),
         figsize=(4.1 * len(panels), 4.6),
         dpi=120,
-        facecolor="#101820",
+        facecolor="white",
         squeeze=False
     )
 
-    for ax, (title, image) in zip(axes[0], panels):
-        ax.imshow(image, origin="lower",
-                  interpolation="nearest")
-        ax.set_title(title, color="white", fontsize=13)
-        ax.axis("off")
+    for j, (ax, mode) in enumerate(
+        zip(axes[0], panels)
+    ):
+        draw_rd(ax, i)
+
+        if mode == "tracking":
+            draw_tracking(ax, i)
+
+        elif mode == "seg0":
+            draw_segmentation(ax, i, seg0[i])
+
+        elif mode == "seg1":
+            draw_segmentation(ax, i, seg1[i])
+
+        if len(panels) > 1:
+            ax.set_title(
+                f"({chr(97 + j)})",
+                fontsize=11,
+                pad=5
+            )
+
+        ax.set(
+            xlim=(0, 256),
+            ylim=(0, 256),
+            aspect="equal",
+            xticks=[],
+            yticks=[]
+        )
+
+        ax.set_facecolor("black")
+
+        for spine in ax.spines.values():
+            spine.set_visible(False)
 
     stamp = timestamps.iloc[i].strftime(
         "%Y-%m-%d %H:%M UTC"
@@ -191,14 +250,16 @@ def render(i, panels):
 
     fig.suptitle(
         f"STEREO-A COR2 | {stamp}",
-        fontsize=14,
-        color="white",
+        fontsize=12,
+        color="black",
         y=0.97
     )
 
     fig.subplots_adjust(
-        left=0.02, right=0.98,
-        top=0.86, bottom=0.03,
+        left=0.02,
+        right=0.98,
+        top=0.88,
+        bottom=0.03,
         wspace=0.06
     )
 
@@ -211,6 +272,7 @@ def render(i, panels):
     plt.close(fig)
 
     return Image.fromarray(pixels)
+
 
 def save_gif(name, panel_builder):
     frames = []
@@ -238,26 +300,17 @@ def save_gif(name, panel_builder):
 
 save_gif(
     "01_running_difference_20111005.gif",
-    lambda i: [
-        ("Running difference", rd_image(i))
-    ]
+    lambda i: ["rd"]
 )
 
 save_gif(
     "05_patch_tracking_20111005.gif",
-    lambda i: [
-        ("Running difference", rd_image(i)),
-        ("Tracked patches", tracking_overlay(i))
-    ]
+    lambda i: ["rd", "tracking"]
 )
 
 save_gif(
     "08_segmentation_comparison_20111005.gif",
-    lambda i: [
-        ("Running difference", rd_image(i)),
-        ("Without recovery", segmentation_overlay(i, seg0[i].copy())),
-        ("With recovery", segmentation_overlay(i, seg1[i].copy()))
-    ]
+    lambda i: ["rd", "seg0", "seg1"]
 )
 
 audit = {
@@ -269,6 +322,15 @@ audit = {
     "last_timestamp": str(timestamps.iloc[indices[-1]]),
     "array_indices": indices.tolist(),
     "rd_limits": [-600, 600],
+    "rd_colormap": "coolwarm",
+    "rd_colormap_source_commit": "c3d09be",
+    "rd_colormap_implementation": "matplotlib coolwarm copy; bad=black",
+    "invalid_region_color": "black",
+    "full_frame": True,
+    "tracking_style": "colored_patch_boxes",
+    "segmentation_style": "yellow_pixel_overlay",
+    "panel_labels": "alphabetical",
+    "visualization_revision": 2,
     "duration_ms": 500,
     "track_colors": COLORS,
     "array_shapes": {

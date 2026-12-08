@@ -1,7 +1,7 @@
 [
   {
     "source_gif": "01_running_difference_20111005.gif",
-    "source_sha256": "cecf57db4716c166041c750924d933f357501785d229ea6d41a15842e989b293",
+    "source_sha256": "9b8fb76fdc2198029bd0bd4f0ceb7355ac0212dcab6982da257738616fb14b8d",
     "total_frames": 48,
     "sample_indices_zero_based": [
       0,
@@ -14,7 +14,7 @@
       47
     ],
     "contact_sheet": "01_running_difference_20111005_contact.png",
-    "size_bytes": 514051,
+    "size_bytes": 851105,
     "dimensions": [
       1348,
       800
@@ -22,7 +22,7 @@
   },
   {
     "source_gif": "05_patch_tracking_20111005.gif",
-    "source_sha256": "ca5ed8c446876554bf572cb4ef16fae724f747c651848323b794a8b061a12750",
+    "source_sha256": "8d798db4428dea85fba416c68552e7a66d85bfcf9f455b1a59b0fe51c927b424",
     "total_frames": 48,
     "sample_indices_zero_based": [
       0,
@@ -35,7 +35,7 @@
       47
     ],
     "contact_sheet": "05_patch_tracking_20111005_contact.png",
-    "size_bytes": 663155,
+    "size_bytes": 1023489,
     "dimensions": [
       1984,
       618
@@ -43,7 +43,7 @@
   },
   {
     "source_gif": "08_segmentation_comparison_20111005.gif",
-    "source_sha256": "9304d810205d815ae56ab309ce3710554be8857ccf9b292277fcdf4afe642b2f",
+    "source_sha256": "2d5271757826f376473ed0954d06a31b9f20f47085306257b53543fa04cb7b50",
     "total_frames": 48,
     "sample_indices_zero_based": [
       0,
@@ -56,7 +56,7 @@
       47
     ],
     "contact_sheet": "08_segmentation_comparison_20111005_contact.png",
-    "size_bytes": 503047,
+    "size_bytes": 766093,
     "dimensions": [
       1984,
       440

@@ -59,6 +59,15 @@
     -600,
     600
   ],
+  "rd_colormap": "coolwarm",
+  "rd_colormap_source_commit": "c3d09be",
+  "rd_colormap_implementation": "matplotlib coolwarm copy; bad=black",
+  "invalid_region_color": "black",
+  "full_frame": true,
+  "tracking_style": "colored_patch_boxes",
+  "segmentation_style": "yellow_pixel_overlay",
+  "panel_labels": "alphabetical",
+  "visualization_revision": 2,
   "duration_ms": 500,
   "track_colors": {
     "2872": "#e08a00",
