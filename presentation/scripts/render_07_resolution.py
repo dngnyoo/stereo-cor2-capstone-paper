@@ -22,7 +22,8 @@ from cme_pipeline import north_up_preprocessing as nup
 
 ROOT = Path("/data/STEREO_COR/STEREO-A")
 DAY, TARGET, DT_MIN = "20111005", np.datetime64("2011-10-05T20:24"), 60
-RATIO = (0.95, 1.25)
+RATIO = (0.97, 1.12)
+R_IN, R_OUT = 0.17, 0.97  # valid annulus as a fraction of the half-width (occulter and FOV edge black)
 CROP = (0.10, 0.55, 0.05, 0.50)  # x0, x1, y0, y1 as fractions of the frame (origin lower-left)
 OUT = Path.home() / "stereo_cor2_presentation/slide07"
 
@@ -64,11 +65,14 @@ def main():
         a = np.asarray(a, float); b = np.asarray(b, float)
         with np.errstate(all="ignore"):
             r = np.where((a > 0) & (b > 0), a / b, np.nan)
+        n = r.shape[0]; yy, xx = np.mgrid[:n, :n]
+        rr = np.hypot(xx - (n - 1) / 2, yy - (n - 1) / 2) / (n / 2)
+        r[(rr < R_IN) | (rr > R_OUT)] = np.nan
         draw(r, OUT / f"07_{name}_ratio_full.png")
         draw(r, OUT / f"07_{name}_ratio_crop.png", CROP)
         meta[name] = dict(kind=kind, size=nx, n=len(rows), median_step_min=float(np.median(steps)),
                           image=str(rows[i][1]), time=str(ts[i]), previous=str(rows[j][1]),
-                          previous_time=str(ts[j]), ratio_range=list(RATIO), crop=list(CROP))
+                          previous_time=str(ts[j]), ratio_range=list(RATIO), crop=list(CROP), annulus=[R_IN, R_OUT])
     (OUT / "07_resolution.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps(meta, indent=1))
     print("=== COMPLETE ===")
