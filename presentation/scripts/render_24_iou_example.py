@@ -23,7 +23,7 @@ Definitions (thesis Ch. 5):
 The thesis calls the second one "sector-envelope IoU"; on the slide it is "area IoU".
 
 Outputs (in ~/stereo_cor2_presentation): no text in the images.
-  figures/slide24/24_iou_angular.png  RD, our sectors (green) and SEEDS sectors (blue)
+  figures/slide24/24_iou_angular.png  RD (coolwarm, +-600 DN/s as slides 16-22), our sectors (green) and SEEDS sectors (blue)
         drawn as two arcs outside the field; shared angles filled yellow across the field
   figures/slide24/24_iou_area.png     RD, our area (green outline), SEEDS area (blue
         outline), shared area filled yellow
@@ -139,13 +139,13 @@ def main():
         print(keep.to_string(index=False))
 
     # figures
-    lim = max(float(np.percentile(np.abs(rd[val]), 99)), 1e-6)
     img = np.where(val, rd, np.nan)
     ext = (-sx / rsun, (rd.shape[1] - sx) / rsun, -sy / rsun, (rd.shape[0] - sy) / rsun)
 
     def base():
         fig, ax = plt.subplots(figsize=(6, 6), dpi=200)
-        ax.imshow(img, origin="lower", cmap="gray", vmin=-lim, vmax=lim, extent=ext)
+        cmap = plt.get_cmap("coolwarm").copy(); cmap.set_bad("black")
+        ax.imshow(img, origin="lower", cmap=cmap, vmin=-600, vmax=600, extent=ext)
         ax.set_xlim(-18, 18); ax.set_ylim(-18, 18); ax.set_aspect("equal"); ax.axis("off")
         fig.patch.set_facecolor("white")
         return fig, ax
