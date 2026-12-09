@@ -1,0 +1,242 @@
+{
+  "date": "2011-10-05",
+  "birth_radius_px": 30.0,
+  "min_patches": 10,
+  "min_consecutive": 3,
+  "tracks": {
+    "T1": {
+      "track_id": 2872,
+      "color": "#e08a00",
+      "kept": true,
+      "r_min": 25.196970613377125,
+      "anchor": true,
+      "first_index": 10963
+    },
+    "T2": {
+      "track_id": 2875,
+      "color": "#22a33a",
+      "kept": true,
+      "r_min": 26.01647083842149,
+      "anchor": true,
+      "first_index": 10975
+    },
+    "T3": {
+      "track_id": 2876,
+      "color": "#b81662",
+      "kept": true,
+      "r_min": 26.95678729077243,
+      "anchor": true,
+      "first_index": 10979
+    },
+    "T4": {
+      "track_id": 2877,
+      "color": "#1f5fd1",
+      "kept": true,
+      "r_min": 22.10919754218396,
+      "anchor": true,
+      "first_index": 10983
+    },
+    "T5": {
+      "track_id": 2878,
+      "color": "#8c4bd6",
+      "kept": true,
+      "r_min": 23.510403934684472,
+      "anchor": true,
+      "first_index": 10986
+    },
+    "T6": {
+      "track_id": 2879,
+      "color": "#00a3a3",
+      "kept": true,
+      "r_min": 26.01647083842149,
+      "anchor": true,
+      "first_index": 10994
+    },
+    "T7": {
+      "track_id": 2880,
+      "color": "#c9a000",
+      "kept": true,
+      "r_min": 26.95678729077243,
+      "anchor": true,
+      "first_index": 11000
+    },
+    "T8": {
+      "track_id": 2881,
+      "color": "#e0457b",
+      "kept": true,
+      "r_min": 22.10919754218396,
+      "anchor": true,
+      "first_index": 11000
+    },
+    "T9": {
+      "track_id": 2882,
+      "color": "#5a7d00",
+      "kept": false,
+      "r_min": 22.26682555788216,
+      "anchor": true,
+      "first_index": 11018
+    },
+    "T10": {
+      "track_id": 2883,
+      "color": "#7a4a1e",
+      "kept": true,
+      "r_min": 27.545034073380798,
+      "anchor": true,
+      "first_index": 11020
+    },
+    "T11": {
+      "track_id": 2884,
+      "color": "#e08a00",
+      "kept": true,
+      "r_min": 22.26682555788216,
+      "anchor": true,
+      "first_index": 11020
+    }
+  },
+  "families": [
+    {
+      "family_id": "FAM_T2872",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T1"
+      ],
+      "member_ids": [
+        2872
+      ],
+      "n_size_qualified": 24,
+      "longest_run": 24
+    },
+    {
+      "family_id": "FAM_T2875",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T2"
+      ],
+      "member_ids": [
+        2875
+      ],
+      "n_size_qualified": 8,
+      "longest_run": 8
+    },
+    {
+      "family_id": "FAM_T2876",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T3"
+      ],
+      "member_ids": [
+        2876
+      ],
+      "n_size_qualified": 3,
+      "longest_run": 3
+    },
+    {
+      "family_id": "FAM_T2877",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T4"
+      ],
+      "member_ids": [
+        2877
+      ],
+      "n_size_qualified": 15,
+      "longest_run": 15
+    },
+    {
+      "family_id": "FAM_T2878",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T5"
+      ],
+      "member_ids": [
+        2878
+      ],
+      "n_size_qualified": 13,
+      "longest_run": 13
+    },
+    {
+      "family_id": "FAM_T2879",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T6"
+      ],
+      "member_ids": [
+        2879
+      ],
+      "n_size_qualified": 4,
+      "longest_run": 4
+    },
+    {
+      "family_id": "FAM_T2880",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T7"
+      ],
+      "member_ids": [
+        2880
+      ],
+      "n_size_qualified": 14,
+      "longest_run": 14
+    },
+    {
+      "family_id": "FAM_T2881",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T8"
+      ],
+      "member_ids": [
+        2881
+      ],
+      "n_size_qualified": 33,
+      "longest_run": 33
+    },
+    {
+      "family_id": "FAM_T2882",
+      "status": "REJECTED",
+      "reason": "CONSECUTIVE_SIZE_QUALIFIED_BELOW_3 (max_run=2, total_qualified=2)",
+      "members": [
+        "T9"
+      ],
+      "member_ids": [
+        2882
+      ],
+      "n_size_qualified": 2,
+      "longest_run": 2
+    },
+    {
+      "family_id": "FAM_T2883",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T10"
+      ],
+      "member_ids": [
+        2883
+      ],
+      "n_size_qualified": 14,
+      "longest_run": 14
+    },
+    {
+      "family_id": "FAM_T2884",
+      "status": "ADMITTED",
+      "reason": "NONE",
+      "members": [
+        "T11"
+      ],
+      "member_ids": [
+        2884
+      ],
+      "n_size_qualified": 29,
+      "longest_run": 29
+    }
+  ],
+  "checks": "size counts and longest run recomputed = table; birth radius <= 30 agrees with is_solar_root_anchor"
+}
