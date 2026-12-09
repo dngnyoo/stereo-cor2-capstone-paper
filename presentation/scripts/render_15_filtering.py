@@ -148,7 +148,7 @@ def main():
     ax = fig.add_axes([0, 0, 1, 1])
     v = np.asarray(val[bi], bool)
     ax.imshow(np.where(v, np.asarray(rd[bi], float), np.nan), cmap=cmap, vmin=-600, vmax=600,
-              origin="lower", extent=(0, 256, 0, 256), interpolation="nearest", alpha=0.55)
+              origin="lower", extent=(0, 256, 0, 256), interpolation="nearest")
     o = np.asarray(own[bi]); un = (np.asarray(tin[bi]) > 0) & (o == 0)
     rr, cc = np.nonzero(un)
     ax.add_collection(PatchCollection([Rectangle((c * 4, r * 4), 4, 4) for r, c in zip(rr, cc)],
@@ -162,39 +162,59 @@ def main():
         x = min(max(128 + xc[j] * (r + 12) / r, 10), 246); y = min(max(128 + yc[j] * (r + 12) / r, 8), 248)
         ax.text(x, y, f"T{short[tid]}", color=color[tid], fontsize=15, fontweight="bold",
                 ha="center", va="center", path_effects=STROKE)
+    lab_u, n_u = label(un, structure=np.ones((3, 3), int))
+    for c in range(1, n_u + 1):
+        comp = lab_u == c
+        rr, cc = np.nonzero(comp)
+        rmin = float(rad[comp].min())
+        yc, xc = rr * 4 + 2 - 128, cc * 4 + 2 - 128
+        j = int(np.argmax(yc ** 2 + xc ** 2)); r = float(np.hypot(yc[j], xc[j])) or 1.0
+        x = min(max(128 + xc[j] * (r + 10) / r, 40), 216); y = min(max(128 + yc[j] * (r + 10) / r, 8), 248)
+        ax.text(x, y, f"distance {rmin:.0f} px:\nrejected", color="#d62728", fontsize=12, fontweight="bold",
+                ha="left" if xc[j] >= 0 else "right", va="center", path_effects=STROKE)
     ax.add_patch(Circle((128, 128), BIRTH_R, facecolor="none", edgecolor="#0e2841", lw=2.4, ls=(0, (4, 3))))
     ax.set_xlim(0, 256); ax.set_ylim(0, 256); ax.set_aspect("equal"); ax.axis("off")
     fig.savefig(OUT / "figures/15_filter_birth_20111005.png", facecolor="white"); plt.close(fig)
     birth_example = dict(array_index=bi, end_time=str(man.iloc[bi]["end_time"]),
                          untracked_r_min=brm, violations_on_day=violations)
 
-    # size panel
-    n = len(day)
-    fig, ax = plt.subplots(figsize=(9, 0.55 * len(fams) + 0.9), dpi=150)
-    for k, r in enumerate(fams):
-        mt = ids(r["member_track_ids"])
-        on = [int(np.isin(np.asarray(own[i]), mt).sum()) for i in day]
-        ok = str(r["status"]).upper() in ("ADMITTED", "ACCEPTED", "KEPT", "PASS", "PASSED")
-        c = color[[x for x in mt if x in short][0]]
-        y = len(fams) - 1 - k
-        for j, v in enumerate(on):
-            fc = c if v >= min_p else ("#d9d9d9" if v > 0 else "white")
-            ax.add_patch(Rectangle((j, y + 0.1), 0.92, 0.8, facecolor=fc, edgecolor="#bfbfbf", lw=0.4,
-                                   alpha=1.0 if ok or v < min_p else 0.45))
-        lab = " + ".join(f"T{short[x]}" for x in mt if x in short)
-        ax.text(-0.6, y + 0.5, lab, ha="right", va="center", fontsize=14, fontweight="bold", color=c,
-                alpha=1.0 if ok else 0.5)
-    ax.set_xlim(-0.2, n + 0.2); ax.set_ylim(0, len(fams))
-    hrs = [j for j in range(n) if t.iloc[day[j]].minute < 30 and t.iloc[day[j]].hour % 6 == 0]
-    ax.set_xticks([j + 0.46 for j in hrs]); ax.set_xticklabels([t.iloc[day[j]].strftime("%H:%M") for j in hrs], fontsize=13)
-    ax.set_yticks([]); [ax.spines[s].set_visible(False) for s in ("top", "right", "left")]
-    fig.tight_layout()
+    # size panel: the image where the rejected family has the most patches, on the RD
+    rej = [r for r in fams if str(r["status"]).upper() == "REJECTED"]
+    assert rej, "no rejected family on the day"
+    rf = rej[0]; rmt = ids(rf["member_track_ids"])
+    counts = [(int(np.isin(np.asarray(own[i]), rmt).sum()), int(i)) for i in day]
+    nmax, si = max(counts)
+    print("size example:", str(man.iloc[si]["end_time"]), "rejected family patches:", nmax)
+    fig = plt.figure(figsize=(6, 6), dpi=150)
+    ax = fig.add_axes([0, 0, 1, 1])
+    v = np.asarray(val[si], bool)
+    ax.imshow(np.where(v, np.asarray(rd[si], float), np.nan), cmap=cmap, vmin=-600, vmax=600,
+              origin="lower", extent=(0, 256, 0, 256), interpolation="nearest")
+    o = np.asarray(own[si])
+    for tid in np.unique(o[o > 0]):
+        tid = int(tid); m = o == tid; rr, cc = np.nonzero(m)
+        ax.add_collection(PatchCollection([Rectangle((c * 4, r * 4), 4, 4) for r, c in zip(rr, cc)],
+                                          facecolor=color[tid], edgecolor="white", lw=0.3))
+        yc, xc = rr * 4 + 2 - 128, cc * 4 + 2 - 128
+        j = int(np.argmax(yc ** 2 + xc ** 2)); r = float(np.hypot(yc[j], xc[j])) or 1.0
+        x = min(max(128 + xc[j] * (r + 12) / r, 10), 246); y = min(max(128 + yc[j] * (r + 12) / r, 8), 248)
+        if tid in rmt:
+            fr = [f for f in out_f if f["family_id"] == str(rf["family_id"])][0]
+            ax.text(x, y, f"T{short[tid]}  size {int(m.sum())}\n{fr['longest_run']} in a row: rejected",
+                    color="#d62728", fontsize=12, fontweight="bold", ha="left" if xc[j] >= 0 else "right",
+                    va="center", path_effects=STROKE)
+        else:
+            ax.text(x, y, f"T{short[tid]}", color=color[tid], fontsize=15, fontweight="bold",
+                    ha="center", va="center", path_effects=STROKE)
+    ax.set_xlim(0, 256); ax.set_ylim(0, 256); ax.set_aspect("equal"); ax.axis("off")
     fig.savefig(OUT / "figures/15_filter_size_20111005.png", facecolor="white"); plt.close(fig)
+    size_example = dict(array_index=si, end_time=str(man.iloc[si]["end_time"]), rejected_family=str(rf["family_id"]),
+                        patches=nmax)
 
     meta = dict(date=DATE, birth_radius_px=BIRTH_R, min_patches=min_p, min_consecutive=min_run,
                 tracks={f"T{short[t_]}": dict(track_id=t_, color=color[t_], kept=kept[t_], **births[t_])
                         for t_ in order},
-                birth_example=birth_example, families=out_f, checks="size counts and longest run recomputed = table; birth radius <= 30 "
+                birth_example=birth_example, size_example=size_example, families=out_f, checks="size counts and longest run recomputed = table; birth radius <= 30 "
                                        "agrees with is_solar_root_anchor; untracked components listed with r_min")
     (OUT / "manifests/15_filtering_20111005.json").write_text(json.dumps(meta, indent=2, default=str))
     for f in out_f:
