@@ -93,6 +93,14 @@
       "first_index": 11020
     }
   },
+  "birth_example": {
+    "array_index": 10979,
+    "end_time": "2011-10-05T00:54:24.005000",
+    "untracked_r_min": [
+      50.35871324805669
+    ],
+    "violations_on_day": []
+  },
   "families": [
     {
       "family_id": "FAM_T2872",
@@ -238,5 +246,5 @@
       "longest_run": 29
     }
   ],
-  "checks": "size counts and longest run recomputed = table; birth radius <= 30 agrees with is_solar_root_anchor"
+  "checks": "size counts and longest run recomputed = table; birth radius <= 30 agrees with is_solar_root_anchor; untracked components listed with r_min"
 }
