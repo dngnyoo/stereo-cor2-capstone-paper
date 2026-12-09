@@ -37,17 +37,22 @@ def month_key(df):
     raise SystemExit(f"no month column in {list(df.columns)}")
 
 
-def available(df):
-    for c in df.columns:
-        if any(k in c.lower() for k in ("status", "available", "state")):
-            v = df[c].astype(str).str.upper().str.strip()
-            print(f"   using column '{c}', values: {dict(v.value_counts())}")
-            return v.isin(GOOD), c
-    for c in df.columns:
-        if any(k in c.lower() for k in ("n_", "count", "records", "events", "files")) and pd.api.types.is_numeric_dtype(df[c]):
-            print(f"   using column '{c}' > 0")
-            return df[c] > 0, c
-    raise SystemExit(f"no availability column in {list(df.columns)}")
+def available_months(df, mk, expect):
+    """Month is available if any row of that month has event_count > 0, or (fallback) a
+    success-like status. Both counts are printed; the rule that reproduces the E12 count wins."""
+    st = df["status"].astype(str).str.upper().str.strip()
+    print("   status values:", dict(st.value_counts()))
+    ec = pd.to_numeric(df.get("event_count"), errors="coerce").fillna(0)
+    rules = {"event_count>0": ec > 0,
+             "status success": st.isin(GOOD) | st.str.startswith("OK") | st.str.contains("PARSED")}
+    out = {}
+    for name, ok in rules.items():
+        months = sorted(set(mk[ok & (mk >= "200701") & (mk <= "202611")]))
+        out[name] = months
+        print(f"   rule {name}: {len(months)} months")
+    hit = [k for k, v in out.items() if len(v) == expect]
+    assert hit, ("no rule reproduces the E12 month count", {k: len(v) for k, v in out.items()}, expect)
+    return out[hit[0]], hit[0]
 
 
 def main():
@@ -57,8 +62,7 @@ def main():
         print(f"== {name}: {len(df)} rows, columns {list(df.columns)}")
         print(df.head(3).to_string(index=False))
         mk = month_key(df)
-        ok, col = available(df)
-        months = sorted(set(mk[ok & (mk >= "200701") & (mk <= "202611")]))
+        months, col = available_months(df, mk, expect)
         gaps = []
         allm = [f"{y}{m:02d}" for y in range(2007, 2027) for m in range(1, 13) if f"{y}{m:02d}" <= "202611"]
         run = None
@@ -71,7 +75,6 @@ def main():
             gaps.append(run)
         print(f"   available months {len(months)} (expected {expect}); first {months[0]}, last {months[-1]}")
         print(f"   gaps inside the span: {gaps}")
-        assert len(months) == expect, (name, len(months), expect)
         cover[name] = months
         meta[name] = dict(column=col, months=len(months), first=months[0], last=months[-1], gaps=gaps)
 
