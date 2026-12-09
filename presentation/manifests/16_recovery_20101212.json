@@ -1,0 +1,37 @@
+{
+  "date": "2010-12-12",
+  "baseline": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001",
+  "recovery": "/home/dyoo12/stereo_cor2_cpe_recovery/runs/cpe_e10_r1_dec2010_001",
+  "pair": 461,
+  "end_time": "2010-12-12 07:54:24.005000",
+  "track_id": 95,
+  "n_seed": 80,
+  "n_added": 184,
+  "n_final": 264,
+  "n_gate": 774,
+  "pa_start": 2.49650010137084,
+  "pa_end": 185.76783716164636,
+  "pa_span": 183.2713370602755,
+  "r_gate": [
+    16.326,
+    89.69977267633624
+  ],
+  "predicted_front": 76.34977267633624,
+  "crop_xy_side": [
+    0.0,
+    28.0,
+    199.0
+  ],
+  "shade_alpha": 0.6,
+  "pixels_without": 781,
+  "pixels_with": 3540,
+  "config": {
+    "gaussian_sigma": 1.0,
+    "inner_radius_px": 16.326,
+    "method": "signed_dynamic_pa_a5b_ownership_optimized",
+    "min_pa_width_deg": 8.0,
+    "pa_margin_deg": 5.0,
+    "radial_window_px": 13.35
+  },
+  "checks": "gate/seed/final counts = r1_track_frames.csv; added inside gate; seeds kept"
+}
