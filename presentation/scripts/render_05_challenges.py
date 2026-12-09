@@ -3,7 +3,7 @@
 
 (a) faint CME   : 2020-03-20 12:24-18:24 UTC (SEEDS-only window of the paper's
                   reference_only shortlist; annual run e12_2020_identity_002)
-(b) multiple CMEs: 2010-12-12 04:54-10:54 UTC (several CMEs in one frame; run cpe_e08_e04_full_001)
+(b) multiple CMEs: 13 consecutive images centered on 2010-12-12 07:54 UTC (several CMEs in one frame; run cpe_e08_e04_full_001)
 (c) noise       : 2011-06-05 17:24-23:24 UTC (particle hits; noisiest day of 2011 by robust sigma, scan_05_candidates.py)
 
 Each window is 13 consecutive 30-min RD images; the panels play in step by frame number.
@@ -30,9 +30,10 @@ PRE_REL = "01_02_preprocessing_detection/01_preprocessing/data/acquisition/prepr
 QC_REL = "01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv"
 OUT = HOME / "stereo_cor2_presentation"
 NAME = "05_challenges"
-WINDOWS = [("faint", "2020-03-20 12:24", E12_2020), ("multiple", "2010-12-12 04:54", BASE_2010),
+WINDOWS = [("faint", "2020-03-20 12:24", E12_2020), ("multiple", "2010-12-12 07:54", BASE_2010),
            ("noise", "2011-06-05 17:24", BASE)]
 N = 13
+CENTERED = {"multiple"}  # window = N consecutive images centered on the given time
 STEP = pd.Timedelta(minutes=30)
 VMIN_RD, VMAX_RD = -600.0, 600.0
 PANEL_PX, GAP = 400, 12
@@ -69,12 +70,20 @@ def main():
         rd = np.load(PRE / "north_up_RD_DNs_per_second.npy", mmap_mode="r")
         val = np.load(PRE / "north_up_pair_valid_masks.npy", mmap_mode="r")
         assert rd.shape[0] == val.shape[0] == len(man) == len(qcd)
-        want = [pd.Timestamp(start) + k * STEP for k in range(N)]
-        idx = []
-        for w in want:
-            hit = np.flatnonzero(t.values == np.datetime64(w))
-            assert len(hit) == 1, (key, w, len(hit))
-            idx.append(int(hit[0]))
+        if key in CENTERED:
+            # N consecutive images of the run centered on the given time (cadence may vary)
+            c = int(np.argmin(np.abs((t - pd.Timestamp(start)).dt.total_seconds().values)))
+            assert abs((t.iloc[c] - pd.Timestamp(start)).total_seconds()) <= 120, (key, str(t.iloc[c]))
+            idx = list(range(c - N // 2, c - N // 2 + N))
+            assert idx[0] >= 0 and idx[-1] < len(man)
+            print(key, "window", str(t.iloc[idx[0]]), "->", str(t.iloc[idx[-1]]))
+        else:
+            want = [pd.Timestamp(start) + k * STEP for k in range(N)]
+            idx = []
+            for w in want:
+                hit = np.flatnonzero(t.values == np.datetime64(w))
+                assert len(hit) == 1, (key, w, len(hit))
+                idx.append(int(hit[0]))
         frames = [panel(np.where(np.asarray(val[i]), np.asarray(rd[i], dtype=float), np.nan), cmap) for i in idx]
         cols.append(frames)
         log[key] = [dict(run=str(base.parent.name), array_index=i, pair_index=int(man.iloc[i]["pair_index"]),
