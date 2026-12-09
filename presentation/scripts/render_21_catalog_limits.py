@@ -7,8 +7,7 @@ reports as active at that time (no text in the images):
   ours   : final mask of the event (outline) and its CPA +- width/2 sector
   CACTus : events with onset <= t <= onset + liftoff duration (cactus_events.csv)
   SEEDS  : the frame row at t (seeds_frames.csv, PASTART..PAEND)
-  MVCC   : any csv under the MVCC cache with this date is printed; drawn only if it has
-           PA start/end columns at t (otherwise the panel is left out and reported)
+  MVCC   : the frame row at t (mvcc_frames.csv, CPA +- width/2)
 PA is counterclockwise from solar north for all sources (pipeline WCS rasters).
 
 Outputs (in ~/stereo_cor2_presentation):
@@ -83,6 +82,15 @@ def main():
     print("MVCC files for the date:", [str(p) for p in mv_files])
     for p in mv_files:
         df = pd.read_csv(p); print("  ", p.name, list(df.columns)); print(df.head(10).to_string(index=False))
+
+    mf = pd.read_csv(ROOT / "mvcc/normalized/20101212/mvcc_frames.csv")
+    mt = pd.to_datetime(mf.timestamp_utc, utc=True)
+    mrow = mf[(mt - T).abs() <= pd.Timedelta(seconds=60)]
+    sectors["mvcc"] = [(r.cpa_deg - r.angular_width_deg / 2, r.cpa_deg + r.angular_width_deg / 2, r.catalog_event_id)
+                       for r in mrow.itertuples()]
+    print("MVCC widths of this event over time:",
+          [(str(a)[11:16], w) for a, w in zip(mt[mf.catalog_event_id.isin(mrow.catalog_event_id)],
+                                             mf.angular_width_deg[mf.catalog_event_id.isin(mrow.catalog_event_id)])])
 
     for k, v in sectors.items():
         print(k, [(round(a, 1) % 360, round(b, 1) % 360, n) for a, b, n in v])
