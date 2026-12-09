@@ -1,0 +1,948 @@
+{
+  "days": {
+    "VALID": "2011-11-21",
+    "GLOBAL_ACTIVATION": "2011-11-21",
+    "SPATIAL_QC": "2011-11-08"
+  },
+  "rule": "VALID: max Q; GLOBAL: median active fraction; SPATIAL: lowest active fraction",
+  "limits": {
+    "active_fraction": 0.7,
+    "Q": 1.5
+  },
+  "rd_limits": [
+    -600.0,
+    600.0
+  ],
+  "tile_color": {
+    "cmap": "YlOrBr",
+    "vmin": 0,
+    "vmax": 14.552643161103274,
+    "ineligible": "#bbbbbb"
+  },
+  "note": "Q is not evaluated for GLOBAL_ACTIVATION (global check first)",
+  "picks": {
+    "VALID": {
+      "day": "2011-11-21",
+      "array_index": 12991,
+      "pair_index": 12992,
+      "end_time": "2011-11-21T07:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0229773462783171,
+      "Q": 12.296138155298545,
+      "n_p4": 71,
+      "file": "13_qc_valid.png",
+      "Q_recomputed": 12.296138155298545,
+      "n_tiles": 16,
+      "relative_tile_weight": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          14.552643161103274,
+          0.7767916440294199,
+          0.0,
+          0.5921789828605505
+        ],
+        [
+          0.008015769110230513,
+          0.0,
+          0.0022758593760585093,
+          0.0
+        ],
+        [
+          0.0,
+          0.06809458352046754,
+          0.0,
+          0.0
+        ]
+      ],
+      "tiles_file": "13_qc_valid_tiles.png"
+    },
+    "GLOBAL_ACTIVATION": {
+      "day": "2011-11-21",
+      "array_index": 13011,
+      "pair_index": 13012,
+      "end_time": "2011-11-21T17:24:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.8289047310434219,
+      "Q": 0.2060657912413063,
+      "n_p4": 2558,
+      "file": "13_qc_global.png"
+    },
+    "SPATIAL_QC": {
+      "day": "2011-11-08",
+      "array_index": 12477,
+      "pair_index": 12478,
+      "end_time": "2011-11-08T23:24:24.006000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.0476036269430051,
+      "Q": 1.3956734340176358,
+      "n_p4": 147,
+      "file": "13_qc_spatial.png",
+      "Q_recomputed": 1.3956734340176358,
+      "n_tiles": 16,
+      "relative_tile_weight": [
+        [
+          0.0,
+          0.0,
+          0.26630000816524485,
+          2.672828496455782
+        ],
+        [
+          0.0,
+          0.0,
+          3.3549369783687375,
+          0.8026945153356052
+        ],
+        [
+          0.9444880016778983,
+          2.320257511790332,
+          1.7338917929062276,
+          3.0963786307845442
+        ],
+        [
+          0.0,
+          0.5034083424628701,
+          0.3048157220527587,
+          0.0
+        ]
+      ],
+      "tiles_file": "13_qc_spatial_tiles.png"
+    }
+  },
+  "days_table": [
+    {
+      "day": "2011-11-08",
+      "array_index": 12431,
+      "pair_index": 12432,
+      "end_time": "2011-11-08T00:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0136054421768707,
+      "Q": 6.679609606282218,
+      "n_p4": 42
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12432,
+      "pair_index": 12433,
+      "end_time": "2011-11-08T00:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0255911888564949,
+      "Q": 12.284674583011729,
+      "n_p4": 79
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12433,
+      "pair_index": 12434,
+      "end_time": "2011-11-08T01:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0379008746355685,
+      "Q": 13.850757606456067,
+      "n_p4": 117
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12434,
+      "pair_index": 12435,
+      "end_time": "2011-11-08T01:54:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0424360220278587,
+      "Q": 13.59151839843631,
+      "n_p4": 131
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12435,
+      "pair_index": 12436,
+      "end_time": "2011-11-08T02:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0369290573372206,
+      "Q": 13.179017388593056,
+      "n_p4": 114
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12436,
+      "pair_index": 12437,
+      "end_time": "2011-11-08T02:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0466472303206997,
+      "Q": 10.359055209412825,
+      "n_p4": 144
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12437,
+      "pair_index": 12438,
+      "end_time": "2011-11-08T03:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0459993521218011,
+      "Q": 6.721735044063653,
+      "n_p4": 142
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12438,
+      "pair_index": 12439,
+      "end_time": "2011-11-08T03:54:24.015000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0456754130223518,
+      "Q": 5.178340316003611,
+      "n_p4": 141
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12439,
+      "pair_index": 12440,
+      "end_time": "2011-11-08T04:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0499027867790019,
+      "Q": 4.41247365396622,
+      "n_p4": 154
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12440,
+      "pair_index": 12441,
+      "end_time": "2011-11-08T04:54:24.007000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0450275348234531,
+      "Q": 3.161838668023053,
+      "n_p4": 139
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12441,
+      "pair_index": 12442,
+      "end_time": "2011-11-08T05:24:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0434078393262066,
+      "Q": 4.00927415929359,
+      "n_p4": 134
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12442,
+      "pair_index": 12443,
+      "end_time": "2011-11-08T05:54:24.014000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0366051182377713,
+      "Q": 5.236323225529683,
+      "n_p4": 113
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12443,
+      "pair_index": 12444,
+      "end_time": "2011-11-08T06:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0408163265306122,
+      "Q": 6.017121715493406,
+      "n_p4": 126
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12444,
+      "pair_index": 12445,
+      "end_time": "2011-11-08T06:54:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0456754130223518,
+      "Q": 4.314022180782712,
+      "n_p4": 141
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12445,
+      "pair_index": 12446,
+      "end_time": "2011-11-08T07:24:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0459993521218011,
+      "Q": 5.336948585908624,
+      "n_p4": 142
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12446,
+      "pair_index": 12447,
+      "end_time": "2011-11-08T07:54:24.014000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0508584386135406,
+      "Q": 5.969374327697605,
+      "n_p4": 157
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12447,
+      "pair_index": 12448,
+      "end_time": "2011-11-08T08:24:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0492387431162941,
+      "Q": 5.176745793858065,
+      "n_p4": 152
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12448,
+      "pair_index": 12449,
+      "end_time": "2011-11-08T08:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0453514739229024,
+      "Q": 4.247328210275764,
+      "n_p4": 140
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12449,
+      "pair_index": 12450,
+      "end_time": "2011-11-08T09:24:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0463232912212504,
+      "Q": 2.643789443293312,
+      "n_p4": 143
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12450,
+      "pair_index": 12451,
+      "end_time": "2011-11-08T09:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0459993521218011,
+      "Q": 3.234230627311052,
+      "n_p4": 142
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12451,
+      "pair_index": 12452,
+      "end_time": "2011-11-08T10:24:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0434078393262066,
+      "Q": 3.4223249293866846,
+      "n_p4": 134
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12452,
+      "pair_index": 12453,
+      "end_time": "2011-11-08T10:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0586329770003239,
+      "Q": 3.01288640830796,
+      "n_p4": 181
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12453,
+      "pair_index": 12454,
+      "end_time": "2011-11-08T11:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0489148040168448,
+      "Q": 3.79248626012829,
+      "n_p4": 151
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12454,
+      "pair_index": 12455,
+      "end_time": "2011-11-08T11:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0025915127955944,
+      "Q": 4.863021501374263,
+      "n_p4": 8
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12455,
+      "pair_index": 12456,
+      "end_time": "2011-11-08T12:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0100421120829284,
+      "Q": 7.704028044490479,
+      "n_p4": 31
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12456,
+      "pair_index": 12457,
+      "end_time": "2011-11-08T12:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0249433106575963,
+      "Q": 8.748053064824758,
+      "n_p4": 77
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12457,
+      "pair_index": 12458,
+      "end_time": "2011-11-08T13:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.028830579850988,
+      "Q": 9.484591485324955,
+      "n_p4": 89
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12458,
+      "pair_index": 12459,
+      "end_time": "2011-11-08T13:54:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0362811791383219,
+      "Q": 11.296859122683234,
+      "n_p4": 112
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12459,
+      "pair_index": 12460,
+      "end_time": "2011-11-08T14:24:24.008000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0391966310333657,
+      "Q": 7.36415063251382,
+      "n_p4": 121
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12460,
+      "pair_index": 12461,
+      "end_time": "2011-11-08T14:54:24.009000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0456754130223518,
+      "Q": 4.465246842752286,
+      "n_p4": 141
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12461,
+      "pair_index": 12462,
+      "end_time": "2011-11-08T15:24:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0388726919339164,
+      "Q": 2.7766541936894247,
+      "n_p4": 120
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12462,
+      "pair_index": 12463,
+      "end_time": "2011-11-08T15:54:24.021000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0421120829284094,
+      "Q": 1.989959740122864,
+      "n_p4": 130
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12463,
+      "pair_index": 12464,
+      "end_time": "2011-11-08T16:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0657596371882086,
+      "Q": 3.329587963341916,
+      "n_p4": 203
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12464,
+      "pair_index": 12465,
+      "end_time": "2011-11-08T16:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0628441852931648,
+      "Q": 3.620378959222109,
+      "n_p4": 194
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12465,
+      "pair_index": 12466,
+      "end_time": "2011-11-08T17:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0728862973760933,
+      "Q": 4.000130362856495,
+      "n_p4": 225
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12466,
+      "pair_index": 12467,
+      "end_time": "2011-11-08T17:54:24.017000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0725623582766439,
+      "Q": 5.507004731914049,
+      "n_p4": 224
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12467,
+      "pair_index": 12468,
+      "end_time": "2011-11-08T18:24:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0689990281827016,
+      "Q": 4.578705997672915,
+      "n_p4": 213
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12468,
+      "pair_index": 12469,
+      "end_time": "2011-11-08T18:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0745059928733398,
+      "Q": 3.880052959628952,
+      "n_p4": 230
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12469,
+      "pair_index": 12470,
+      "end_time": "2011-11-08T19:24:24.009000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0664075153871072,
+      "Q": 2.245565233569496,
+      "n_p4": 205
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12470,
+      "pair_index": 12471,
+      "end_time": "2011-11-08T19:54:24.006000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.067681347150259,
+      "Q": 1.374926661345279,
+      "n_p4": 209
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12471,
+      "pair_index": 12472,
+      "end_time": "2011-11-08T20:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0644430051813471,
+      "Q": 1.684181107737548,
+      "n_p4": 199
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12472,
+      "pair_index": 12473,
+      "end_time": "2011-11-08T20:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0738341968911917,
+      "Q": 1.9134629627275488,
+      "n_p4": 228
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12473,
+      "pair_index": 12474,
+      "end_time": "2011-11-08T21:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0016191709844559,
+      "Q": 15.0,
+      "n_p4": 5
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12474,
+      "pair_index": 12475,
+      "end_time": "2011-11-08T21:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0019430051813471,
+      "Q": 9.94701462246407,
+      "n_p4": 6
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12475,
+      "pair_index": 12476,
+      "end_time": "2011-11-08T22:24:24.021000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0132772020725388,
+      "Q": 2.4752508610018933,
+      "n_p4": 41
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12476,
+      "pair_index": 12477,
+      "end_time": "2011-11-08T22:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0650906735751295,
+      "Q": 1.597517814848032,
+      "n_p4": 201
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12477,
+      "pair_index": 12478,
+      "end_time": "2011-11-08T23:24:24.006000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.0476036269430051,
+      "Q": 1.3956734340176358,
+      "n_p4": 147
+    },
+    {
+      "day": "2011-11-08",
+      "array_index": 12478,
+      "pair_index": 12479,
+      "end_time": "2011-11-08T23:54:24.024000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0544041450777202,
+      "Q": 1.8822240092692528,
+      "n_p4": 168
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12983,
+      "pair_index": 12984,
+      "end_time": "2011-11-21T00:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.1461438755670771,
+      "Q": 3.0596778851907405,
+      "n_p4": 451
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12984,
+      "pair_index": 12985,
+      "end_time": "2011-11-21T00:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.2018794556059624,
+      "Q": 2.1048102845408403,
+      "n_p4": 623
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12985,
+      "pair_index": 12986,
+      "end_time": "2011-11-21T04:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0472186287192755,
+      "Q": 2.5007234618849647,
+      "n_p4": 146
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12986,
+      "pair_index": 12987,
+      "end_time": "2011-11-21T04:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.017458777885548,
+      "Q": 11.62948829478185,
+      "n_p4": 54
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12987,
+      "pair_index": 12988,
+      "end_time": "2011-11-21T05:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0507926237463604,
+      "Q": 5.531576790404631,
+      "n_p4": 157
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12988,
+      "pair_index": 12989,
+      "end_time": "2011-11-21T05:54:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0313814299579424,
+      "Q": 11.243297368229513,
+      "n_p4": 97
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12989,
+      "pair_index": 12990,
+      "end_time": "2011-11-21T06:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0372168284789644,
+      "Q": 11.057363376235154,
+      "n_p4": 115
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12990,
+      "pair_index": 12991,
+      "end_time": "2011-11-21T06:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.06084142394822,
+      "Q": 2.1802335065514886,
+      "n_p4": 188
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12991,
+      "pair_index": 12992,
+      "end_time": "2011-11-21T07:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0229773462783171,
+      "Q": 12.296138155298545,
+      "n_p4": 71
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12992,
+      "pair_index": 12993,
+      "end_time": "2011-11-21T07:54:24.015000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0427461139896373,
+      "Q": 5.2445780533017725,
+      "n_p4": 132
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12993,
+      "pair_index": 12994,
+      "end_time": "2011-11-21T08:24:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0207253886010362,
+      "Q": 11.76168090648772,
+      "n_p4": 64
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12994,
+      "pair_index": 12995,
+      "end_time": "2011-11-21T08:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.042759961127308,
+      "Q": 1.5824344725941484,
+      "n_p4": 132
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12995,
+      "pair_index": 12996,
+      "end_time": "2011-11-21T09:24:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0255911888564949,
+      "Q": 7.423141024938393,
+      "n_p4": 79
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12996,
+      "pair_index": 12997,
+      "end_time": "2011-11-21T09:54:24.015000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0414642047295108,
+      "Q": 2.457220634762414,
+      "n_p4": 128
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12997,
+      "pair_index": 12998,
+      "end_time": "2011-11-21T10:24:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0226830848995463,
+      "Q": 9.977345439665106,
+      "n_p4": 70
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12998,
+      "pair_index": 12999,
+      "end_time": "2011-11-21T10:54:24.005000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0278677900194426,
+      "Q": 4.259587706501233,
+      "n_p4": 86
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 12999,
+      "pair_index": 13000,
+      "end_time": "2011-11-21T11:24:24.004000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0508749189889825,
+      "Q": 2.017282064590778,
+      "n_p4": 157
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13000,
+      "pair_index": 13001,
+      "end_time": "2011-11-21T11:54:24.014000",
+      "qc_status": "VALID",
+      "active_fraction": 0.077446532728451,
+      "Q": 1.708917897954006,
+      "n_p4": 239
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13001,
+      "pair_index": 13002,
+      "end_time": "2011-11-21T12:24:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0537913156189241,
+      "Q": 1.926229913865476,
+      "n_p4": 166
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13002,
+      "pair_index": 13003,
+      "end_time": "2011-11-21T12:54:24.006000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0492546986390149,
+      "Q": 2.2619714416062005,
+      "n_p4": 152
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13003,
+      "pair_index": 13004,
+      "end_time": "2011-11-21T13:24:24.008000",
+      "qc_status": "VALID",
+      "active_fraction": 0.0379131561892417,
+      "Q": 4.283889993382017,
+      "n_p4": 117
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13004,
+      "pair_index": 13005,
+      "end_time": "2011-11-21T13:54:24.006000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.119248217757615,
+      "Q": 1.0497665873852842,
+      "n_p4": 368
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13005,
+      "pair_index": 13006,
+      "end_time": "2011-11-21T14:24:24.333000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.5418016850291639,
+      "Q": 0.4959343453842564,
+      "n_p4": 1672
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13006,
+      "pair_index": 13007,
+      "end_time": "2011-11-21T14:54:24.005000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.5994815294880104,
+      "Q": 0.425961862690616,
+      "n_p4": 1850
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13007,
+      "pair_index": 13008,
+      "end_time": "2011-11-21T15:24:24.005000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.6633182112767336,
+      "Q": 0.345535615004856,
+      "n_p4": 2047
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13008,
+      "pair_index": 13009,
+      "end_time": "2011-11-21T15:54:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.9173687621516526,
+      "Q": 0.1629278124999925,
+      "n_p4": 2831
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13009,
+      "pair_index": 13010,
+      "end_time": "2011-11-21T16:24:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.8752430330524952,
+      "Q": 0.1423044351091209,
+      "n_p4": 2701
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13010,
+      "pair_index": 13011,
+      "end_time": "2011-11-21T16:54:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.8162670123136747,
+      "Q": 0.2447218982916325,
+      "n_p4": 2519
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13011,
+      "pair_index": 13012,
+      "end_time": "2011-11-21T17:24:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.8289047310434219,
+      "Q": 0.2060657912413063,
+      "n_p4": 2558
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13012,
+      "pair_index": 13013,
+      "end_time": "2011-11-21T17:54:24.004000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.8347375243033053,
+      "Q": 0.2748516009680303,
+      "n_p4": 2576
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13013,
+      "pair_index": 13014,
+      "end_time": "2011-11-21T18:24:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.7896953985742061,
+      "Q": 0.3284973786301615,
+      "n_p4": 2437
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13014,
+      "pair_index": 13015,
+      "end_time": "2011-11-21T18:54:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.8587167854828257,
+      "Q": 0.2400150637216125,
+      "n_p4": 2650
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13015,
+      "pair_index": 13016,
+      "end_time": "2011-11-21T20:24:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.7145171743357096,
+      "Q": 0.2787669372315724,
+      "n_p4": 2205
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13016,
+      "pair_index": 13017,
+      "end_time": "2011-11-21T22:24:24.005000",
+      "qc_status": "GLOBAL_ACTIVATION",
+      "active_fraction": 0.7599611273080661,
+      "Q": 0.1746504276119683,
+      "n_p4": 2346
+    },
+    {
+      "day": "2011-11-21",
+      "array_index": 13017,
+      "pair_index": 13018,
+      "end_time": "2011-11-21T22:54:24.005000",
+      "qc_status": "SPATIAL_QC",
+      "active_fraction": 0.1499838030450275,
+      "Q": 0.934739514677868,
+      "n_p4": 463
+    }
+  ]
+}
