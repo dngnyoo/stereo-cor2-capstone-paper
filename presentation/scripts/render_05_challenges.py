@@ -74,8 +74,15 @@ def main():
             # N consecutive images of the run centered on the given time (cadence may vary)
             c = int(np.argmin(np.abs((t - pd.Timestamp(start)).dt.total_seconds().values)))
             assert abs((t.iloc[c] - pd.Timestamp(start)).total_seconds()) <= 120, (key, str(t.iloc[c]))
-            idx = list(range(c - N // 2, c - N // 2 + N))
-            assert idx[0] >= 0 and idx[-1] < len(man)
+            # keep the window free of data gaps (> 45 min): slide it while it still holds the center image
+            gap = np.diff(t.values).astype("timedelta64[m]").astype(int) > 45
+            best = None
+            for s0 in range(c - N + 1, c + 1):
+                if s0 >= 0 and s0 + N <= len(man) and not gap[s0:s0 + N - 1].any():
+                    if best is None or abs(s0 + N // 2 - c) < abs(best + N // 2 - c):
+                        best = s0
+            assert best is not None, (key, "no gap-free window around", str(t.iloc[c]))
+            idx = list(range(best, best + N))
             print(key, "window", str(t.iloc[idx[0]]), "->", str(t.iloc[idx[-1]]))
         else:
             want = [pd.Timestamp(start) + k * STEP for k in range(N)]
