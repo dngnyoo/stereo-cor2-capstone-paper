@@ -119,13 +119,6 @@
     "multiple": [
       {
         "run": "cpe_e08_e04_full_001",
-        "array_index": 454,
-        "pair_index": 455,
-        "end_time": "2010-12-12T00:54:24.005000",
-        "qc_status": "VALID"
-      },
-      {
-        "run": "cpe_e08_e04_full_001",
         "array_index": 455,
         "pair_index": 456,
         "end_time": "2010-12-12T05:24:24.006000",
@@ -206,6 +199,13 @@
         "array_index": 466,
         "pair_index": 467,
         "end_time": "2010-12-12T10:54:24.005000",
+        "qc_status": "VALID"
+      },
+      {
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 467,
+        "pair_index": 468,
+        "end_time": "2010-12-12T11:24:24.005000",
         "qc_status": "VALID"
       }
     ],
@@ -303,7 +303,7 @@
       }
     ]
   },
-  "gif_sha256": "a4c538eb3ee516f9d0a813b997decdf44aaba7efd3c5f5ac6afa8003a0dd5cdf",
+  "gif_sha256": "d64164a7c698cc6592ca31bddd494630955881e7fddeeee6dfb375a3f80f7665",
   "gif_size": [
     1224,
     400
