@@ -13,7 +13,7 @@ Sources (read only), as in scripts/render_e12_qualitative_cases.py:
         reference events at that image: catalog, cpa, width, height
   e12/full_catalog_002/global_scores_001/  period summary (frame-weighted means);
         any per-frame score file there is printed for this pair
-  RD, valid mask, WCS and rsun_px from the E12 2010 identity run.
+  RD, valid mask, WCS and rsun_px from the E12 2010 identity run (shared by r1).
 
 Definitions (thesis Ch. 5):
   angular IoU : union of [cpa - w/2, cpa + w/2] over the events of each set, IoU of the
@@ -75,7 +75,9 @@ def main():
     ap.add_argument("--method", choices=["identity", "r1"], default="identity",
                     help="identity: without recovery (slide 24); r1: with recovery (slide 25)")
     args = ap.parse_args()
-    RUN = RUNS / f"e12_2010_{args.method}_002"
+    # RD, valid mask, WCS and rsun_px come from the identity run for both methods: the r1
+    # run reuses its preprocessing/detection (as in scripts/render_e12_qualitative_cases.py)
+    RUN = RUNS / "e12_2010_identity_002"
     an = pd.read_csv(FULL / "global_anchors_001/eligible_rd_manifest.csv")
     an["stamp"] = times(an.stamp)
     row = an[(an.stamp - T).abs() < pd.Timedelta(seconds=90)]
