@@ -141,11 +141,31 @@ def main():
         ax.set_xlim(x0, x0 + side); ax.set_ylim(y0, y0 + side); ax.axis("off")
         fig.savefig(OUT / f"figures/16_recovery_{name}.png", facecolor="white"); plt.close(fig)
 
+    # "why recovery": the same crop without shading; RD alone, and the final pixel
+    # masks of this track without and with recovery (outlines)
+    expand = lambda mk: np.repeat(np.repeat(mk, 4, axis=0), 4, axis=1)
+    bp = np.asarray(np.load(unique(B, "final_pixel_segmentation_union.npy"), mmap_mode="r")[i]).astype(bool)
+    fp = np.asarray(np.load(unique(R, "final_pixel_segmentation_union.npy"), mmap_mode="r")[i]).astype(bool)
+    seg_wo = bp & expand(orig); seg_w = fp & expand(final)
+    assert not (seg_wo & ~seg_w).any(), "pixel mask shrank with recovery"
+    for name, mk, col in (("rd", None, None), ("seg_without", seg_wo, RED), ("seg_with", seg_w, GREEN)):
+        fig = plt.figure(figsize=(6, 6), dpi=150)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.imshow(img, cmap=cmap, vmin=-600, vmax=600, origin="lower", extent=(0, 256, 0, 256),
+                  interpolation="nearest")
+        if mk is not None and mk.any():
+            ax.contour(mk.astype(float), levels=[0.5], origin="lower", extent=(0, 256, 0, 256),
+                       colors=[col], linewidths=2.4, zorder=6)
+        ax.set_xlim(x0, x0 + side); ax.set_ylim(y0, y0 + side); ax.axis("off")
+        fig.savefig(OUT / f"figures/16_why_{name}.png", facecolor="white"); plt.close(fig)
+    print("pixels without / with recovery:", int(seg_wo.sum()), int(seg_w.sum()))
+
     meta = dict(date=DATE, baseline=str(B), recovery=str(R), pair=pair, end_time=str(t_all.iloc[i]), track_id=t,
                 n_seed=int(orig.sum()), n_added=int(added.sum()), n_final=int(final.sum()), n_gate=int(gate.sum()),
                 pa_start=float(row.bg_pa_s), pa_end=float(row.bg_pa_e), pa_span=span,
                 r_gate=[lo, hi], predicted_front=hi - float(cfg.get("radial_window_px", 13.35)),
                 crop_xy_side=[float(x0), float(y0), float(side)], shade_alpha=SHADE,
+                pixels_without=int(seg_wo.sum()), pixels_with=int(seg_w.sum()),
                 config=cfg, checks="gate/seed/final counts = r1_track_frames.csv; added inside gate; seeds kept")
     (OUT / "manifests/16_recovery_20101212.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps({k: meta[k] for k in ("pair", "end_time", "track_id", "n_seed", "n_added", "n_final",
