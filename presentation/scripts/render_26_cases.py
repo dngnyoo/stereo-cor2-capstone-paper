@@ -9,6 +9,7 @@ Cases (thesis Ch. 6, Qualitative Evaluation), all from the runs without recovery
              zoomed on its envelope, only our mask inside it, no reference sectors,
              date label in the corner (the only text; the point is the number of days)
   --only persistent re-renders just this GIF.
+  --only lineage --key YEAR:TRACK draws a GIF of all frames of one lineage (slide 26).
 
 Sources (read only), as in scripts/render_e12_qualitative_cases.py:
   ~/cor2_evaluation/e12/full_catalog_002/global_anchors_001/eligible_rd_manifest.csv
@@ -153,7 +154,8 @@ def gif(path, Y, items, refs, ms=450, focus=False, box=None, labels=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["all", "persistent"], default="all")
+    ap.add_argument("--only", choices=["all", "persistent", "lineage"], default="all")
+    ap.add_argument("--key", help="with --only lineage: draw a GIF of all frames of this lineage, e.g. 2026:2638")
     args = ap.parse_args()
     anchors = pd.read_csv(FULL / "global_anchors_001/eligible_rd_manifest.csv")
     anchors["stamp"] = times(anchors.stamp)
@@ -179,6 +181,14 @@ def main():
         print(key, "frames", len(f), f.stamp.iloc[0], "->", f.stamp.iloc[-1])
         return Y, f, out
 
+    if args.only == "lineage":
+        n = int(frames.reconciled_lineage_key.eq(args.key).sum())
+        assert n, args.key
+        Y, f, it = items_for(args.key, range(n))
+        gif(OUT / f"figures/slide26/26_works_{args.key.replace(':', '_')}.gif", Y, it, refs)
+        print(f[["stamp", "cpa_deg", "angular_width_deg", "front_rsun"]].to_string(index=False))
+        print("=== COMPLETE ===")
+        return
     if args.only == "all":
         others(frames, anchors, refs, man, Yr, items_for)
 
