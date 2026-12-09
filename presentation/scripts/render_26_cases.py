@@ -5,7 +5,10 @@ Cases (thesis Ch. 6, Qualitative Evaluation), all from the runs without recovery
   26 works   2023:880   matched to CACTus and SEEDS             -> GIF of all its frames
   26 works   2012:2983  no event match, but spatial agreement   -> 3 still panels
   27 fails   2011-03-14 missed: SEEDS geometry, no mask          -> 3 still panels
-  27 fails   2022:3800  tracking: nearly stationary feature kept for days -> GIF (sampled)
+  27 fails   2022:3800  tracking: nearly stationary feature kept for days -> GIF (sampled),
+             zoomed on its envelope, only our mask inside it, no reference sectors,
+             date label in the corner (the only text; the point is the number of days)
+  --only persistent re-renders just this GIF.
 
 Sources (read only), as in scripts/render_e12_qualitative_cases.py:
   ~/cor2_evaluation/e12/full_catalog_002/global_anchors_001/eligible_rd_manifest.csv
@@ -25,6 +28,7 @@ SEEDS geometry and empty masks in both configurations (thesis).
 Outputs (in ~/stereo_cor2_presentation): figures/slide26/*, figures/slide27/*,
 manifests/26_cases.json (the stamps drawn, for the slide labels).
 """
+import argparse
 import json
 from pathlib import Path
 
@@ -82,14 +86,14 @@ def sector(Y, i, cpa, width, top):
     return (np.abs((Y.pa - cpa + 180) % 360 - 180) <= width / 2) & (rad >= 2.7) & (rad <= min(top, 15.0))
 
 
-def panel(ax, Y, i, gid, refs, envelope=None):
+def panel(ax, Y, i, gid, refs, envelope=None, focus=False, box=None, label=None):
     cmap = plt.get_cmap("coolwarm").copy(); cmap.set_bad("black")
     img = np.where(Y.valid[i], Y.rd[i], np.nan)
     ax.imshow(img, origin="lower", cmap=cmap, vmin=-600, vmax=600)
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values():
         s.set_visible(False)
-    for e in refs[refs.pair_index.eq(gid)].itertuples():
+    for e in ([] if focus else refs[refs.pair_index.eq(gid)].itertuples()):
         if not (np.isfinite(e.cpa) and np.isfinite(e.width)):
             continue
         top = 15.0 if e.catalog == "CACTus" or not np.isfinite(e.height) else e.height
@@ -102,8 +106,16 @@ def panel(ax, Y, i, gid, refs, envelope=None):
         if m.any():
             ax.contour(m, levels=[.5], colors=["white"], linewidths=1.8, linestyles="dashed", origin="lower")
     mk = np.asarray(Y.masks["identity"][i], bool)
+    if focus and envelope is not None:
+        mk = mk & sector(Y, i, envelope[0], envelope[1] + 2, envelope[2] + 0.3)
     if mk.any():
         ax.contour(mk, levels=[.5], colors=[OURS], linewidths=2.0, origin="lower")
+    if box is not None:
+        x0, x1, y0, y1 = box
+        ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
+    if label:
+        ax.text(0.03, 0.97, label, transform=ax.transAxes, ha="left", va="top", fontsize=20,
+                color="white", fontweight="bold", bbox=dict(facecolor="black", alpha=0.55, lw=0, pad=3))
 
 
 def lineage_rows(frames, anchors, key):
@@ -125,11 +137,11 @@ def still(path, Y, items, refs):
     print("Saved", path)
 
 
-def gif(path, Y, items, refs, ms=450):
+def gif(path, Y, items, refs, ms=450, focus=False, box=None, labels=None):
     frames = []
-    for i, gid, env in items:
+    for k, (i, gid, env) in enumerate(items):
         fig, ax = plt.subplots(figsize=(4.2, 4.2), dpi=130)
-        panel(ax, Y, i, gid, refs, env)
+        panel(ax, Y, i, gid, refs, env, focus=focus, box=box, label=labels[k] if labels else None)
         fig.subplots_adjust(0, 0, 1, 1)
         fig.canvas.draw()
         frames.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3]))
@@ -140,6 +152,9 @@ def gif(path, Y, items, refs, ms=450):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", choices=["all", "persistent"], default="all")
+    args = ap.parse_args()
     anchors = pd.read_csv(FULL / "global_anchors_001/eligible_rd_manifest.csv")
     anchors["stamp"] = times(anchors.stamp)
     frames = pd.read_csv(FULL / "boundary_reconciled/identity_evaluation_frames.csv")
@@ -164,6 +179,36 @@ def main():
         print(key, "frames", len(f), f.stamp.iloc[0], "->", f.stamp.iloc[-1])
         return Y, f, out
 
+    if args.only == "all":
+        others(frames, anchors, refs, man, Yr, items_for)
+
+    # 27: 2022:3800 persistent track, GIF sampled to <= GIF_MAX frames, zoomed on the track's
+    # envelope; only our mask inside the envelope; date label (days matter here)
+    n = int(frames.reconciled_lineage_key.eq("2022:3800").sum())
+    idx = sorted(set(np.round(np.linspace(0, n - 1, min(n, GIF_MAX))).astype(int)))
+    Y, f, it = items_for("2022:3800", idx)
+    env = np.zeros(Y.pa.shape, bool)
+    for i, _, e in it:
+        env |= sector(Y, i, *e)
+    yy, xx = np.nonzero(env)
+    cx, cy = (xx.min() + xx.max()) / 2, (yy.min() + yy.max()) / 2
+    half = max(xx.max() - xx.min(), yy.max() - yy.min()) / 2 + 12
+    box = (cx - half, cx + half, cy - half, cy + half)
+    print("2022:3800 zoom box (px):", [round(v, 1) for v in box])
+    labels = [f.stamp[k].strftime("%m-%d %H:%M") for k in idx]
+    gif(OUT / "figures/slide27/27_fails_persistent_2022_3800.gif", Y, it, refs, ms=350,
+        focus=True, box=box, labels=labels)
+    man["2022:3800"] = dict(frames=n, drawn=[str(f.stamp[k]) for k in idx], zoom_box_px=[float(v) for v in box])
+
+    mp = OUT / "manifests/26_cases.json"
+    if args.only != "all" and mp.exists():
+        man = {**json.loads(mp.read_text()), **man}
+    (OUT / "manifests").mkdir(parents=True, exist_ok=True)
+    mp.write_text(json.dumps(man, indent=1) + "\n")
+    print("=== COMPLETE ===")
+
+
+def others(frames, anchors, refs, man, Yr, items_for):
     # 26: 2023:880 GIF (all frames)
     Y, f, it = items_for("2023:880", range(len(frames[frames.reconciled_lineage_key.eq("2023:880")])))
     gif(OUT / "figures/slide26/26_works_2023_880.gif", Y, it, refs)
@@ -199,17 +244,6 @@ def main():
     still(OUT / "figures/slide27/27_fails_missed_20110314.png", Y, [(i, g, None) for i, g in pick], refs)
     man["2011-03-14"] = dict(run=len(best), drawn=[str(Y.raw.stamp.iloc[i]) for i, _ in pick])
 
-    # 27: 2022:3800 persistent track, GIF sampled to <= GIF_MAX frames
-    n = int(frames.reconciled_lineage_key.eq("2022:3800").sum())
-    idx = sorted(set(np.round(np.linspace(0, n - 1, min(n, GIF_MAX))).astype(int)))
-    Y, f, it = items_for("2022:3800", idx)
-    gif(OUT / "figures/slide27/27_fails_persistent_2022_3800.gif", Y, it, refs, ms=350)
-    man["2022:3800"] = dict(frames=n, drawn=[str(f.stamp[k]) for k in idx])
-
-    (OUT / "manifests").mkdir(parents=True, exist_ok=True)
-    (OUT / "manifests/26_cases.json").write_text(json.dumps(man, indent=1) + "\n")
-    print(json.dumps({k: (v if isinstance(v, dict) else v[:3] + ["..."] + v[-2:]) for k, v in man.items()}, indent=1))
-    print("=== COMPLETE ===")
 
 
 if __name__ == "__main__":
