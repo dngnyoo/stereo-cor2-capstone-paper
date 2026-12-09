@@ -3,7 +3,7 @@
 
 (a) faint CME   : 2020-03-20 12:24-18:24 UTC (SEEDS-only window of the paper's
                   reference_only shortlist; annual run e12_2020_identity_002)
-(b) busy corona : 2011-10-05 08:24-14:24 UTC (streamer changes between the CMEs)
+(b) multiple CMEs: 2010-12-12 04:54-10:54 UTC (several CMEs in one frame; run cpe_e08_e04_full_001)
 (c) noise       : 2011-06-05 17:24-23:24 UTC (particle hits; noisiest day of 2011 by robust sigma, scan_05_candidates.py)
 
 Each window is 13 consecutive 30-min RD images; the panels play in step by frame number.
@@ -24,12 +24,13 @@ from PIL import Image
 
 HOME = Path.home()
 BASE = HOME / "stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs"
+BASE_2010 = HOME / "stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs"
 E12_2020 = HOME / "stereo_cor2_e12/runs/e12_2020_identity_002/stage_runs"
 PRE_REL = "01_02_preprocessing_detection/01_preprocessing/data/acquisition/preprocessed"
 QC_REL = "01_02_preprocessing_detection/02_detection/data/qc/normalized_qc_decisions.csv"
 OUT = HOME / "stereo_cor2_presentation"
 NAME = "05_challenges"
-WINDOWS = [("faint", "2020-03-20 12:24", E12_2020), ("busy", "2011-10-05 08:24", BASE),
+WINDOWS = [("faint", "2020-03-20 12:24", E12_2020), ("multiple", "2010-12-12 04:54", BASE_2010),
            ("noise", "2011-06-05 17:24", BASE)]
 N = 13
 STEP = pd.Timedelta(minutes=30)
