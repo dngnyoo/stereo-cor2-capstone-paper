@@ -1,5 +1,7 @@
 # Manuscript instructions
 
+- Communicate with the user in Korean only, in every reply; never switch to English.
+
 - Complete the GSU MS capstone first; adapt to ApJS later.
 - Write concise academic English. Preserve GSU formatting and original template history.
 - Advisor guidance: general background, specific topic, motivation, contributions, scope, outline; compare related methods and catalogs; separate data/preprocessing from methodology; define problems and algorithms mathematically; use figures for major methodological stages.
