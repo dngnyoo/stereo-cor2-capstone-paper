@@ -1,0 +1,23 @@
+{
+  "name": "12_threshold_hist_20111005",
+  "target": {
+    "array_index": 10987,
+    "pair_index": 10988,
+    "end_time": "2011-10-05 04:54:24.007000"
+  },
+  "pooling_rule": {
+    "start_open": false,
+    "end_inclusive": false,
+    "valid_only": false
+  },
+  "n_images": 39,
+  "n_patches": 7752,
+  "saved_T24_p16": 2.4756151757120097,
+  "replayed_T24_p16": 2.4756151757120097,
+  "median": 0.867796062548733,
+  "mean": 1.2480155366761283,
+  "sd": 1.571519838356605,
+  "mean_plus_3sd": 5.962575051745943,
+  "frac_above_mad_threshold": 0.08307533539731682,
+  "frac_above_sd_threshold": 0.017285861713106296
+}
