@@ -124,26 +124,49 @@ def main():
     (OUT / "figures").mkdir(parents=True, exist_ok=True)
     (OUT / "manifests").mkdir(parents=True, exist_ok=True)
 
-    # birth panel
+    # birth panel: one image of the day; tracked patches in track colors, untracked
+    # tracking-input components (could not start a track) in gray
+    from scipy.ndimage import label
+    tin = np.load(TRK / "arrays/tracking_input_activation_p04.npy", mmap_mode="r")
+    rd = np.load(PRE / "north_up_RD_DNs_per_second.npy", mmap_mode="r")
+    val = np.load(PRE / "north_up_pair_valid_masks.npy", mmap_mode="r")
+    yy, xx = np.mgrid[0:64, 0:64]
+    rad = np.hypot(yy * 4 + 2 - 128, xx * 4 + 2 - 128)
+    per_frame, violations = [], []
+    for i in day:
+        o = np.asarray(own[i]); un = (np.asarray(tin[i]) > 0) & (o == 0)
+        lab, n = label(un, structure=np.ones((3, 3), int))
+        rmins = [float(rad[lab == c].min()) for c in range(1, n + 1)]
+        violations += [(int(i), r) for r in rmins if r <= BIRTH_R]
+        per_frame.append((sum(r > BIRTH_R for r in rmins), int(i), rmins))
+    print("untracked components with r_min <= 30 px:", violations)
+    nbest, bi, brm = max(per_frame, key=lambda x: (x[0], -abs(x[1] - 10987)))
+    print("birth example:", str(man.iloc[bi]["end_time"]), "untracked components:", nbest,
+          "r_min:", [round(r, 1) for r in brm])
+    cmap = plt.get_cmap("coolwarm").copy(); cmap.set_bad("black")
     fig = plt.figure(figsize=(6, 6), dpi=150)
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.add_patch(Circle((128, 128), 124, facecolor="#e6e6e6", edgecolor="none"))
-    ax.add_patch(Circle((128, 128), 20, facecolor="black", edgecolor="none"))
-    ax.add_patch(Circle((128, 128), BIRTH_R, facecolor="none", edgecolor="#0e2841", lw=2.2, ls=(0, (4, 3))))
-    for tid in order:
-        i = births[tid]["first_index"]
-        m = np.asarray(own[i]) == tid
-        rr, cc = np.nonzero(m)
-        al = 1.0 if kept[tid] else FAINT
+    v = np.asarray(val[bi], bool)
+    ax.imshow(np.where(v, np.asarray(rd[bi], float), np.nan), cmap=cmap, vmin=-600, vmax=600,
+              origin="lower", extent=(0, 256, 0, 256), interpolation="nearest", alpha=0.55)
+    o = np.asarray(own[bi]); un = (np.asarray(tin[bi]) > 0) & (o == 0)
+    rr, cc = np.nonzero(un)
+    ax.add_collection(PatchCollection([Rectangle((c * 4, r * 4), 4, 4) for r, c in zip(rr, cc)],
+                                      facecolor="#8a8a8a", edgecolor="white", lw=0.3))
+    for tid in np.unique(o[o > 0]):
+        tid = int(tid); m = o == tid; rr, cc = np.nonzero(m)
         ax.add_collection(PatchCollection([Rectangle((c * 4, r * 4), 4, 4) for r, c in zip(rr, cc)],
-                                          facecolor=color[tid], edgecolor="white", lw=0.3, alpha=al))
+                                          facecolor=color[tid], edgecolor="white", lw=0.3))
         yc, xc = rr * 4 + 2 - 128, cc * 4 + 2 - 128
         j = int(np.argmax(yc ** 2 + xc ** 2)); r = float(np.hypot(yc[j], xc[j])) or 1.0
         x = min(max(128 + xc[j] * (r + 12) / r, 10), 246); y = min(max(128 + yc[j] * (r + 12) / r, 8), 248)
-        ax.text(x, y, f"T{short[tid]}", color=color[tid], alpha=al, fontsize=15, fontweight="bold",
+        ax.text(x, y, f"T{short[tid]}", color=color[tid], fontsize=15, fontweight="bold",
                 ha="center", va="center", path_effects=STROKE)
+    ax.add_patch(Circle((128, 128), BIRTH_R, facecolor="none", edgecolor="#0e2841", lw=2.4, ls=(0, (4, 3))))
     ax.set_xlim(0, 256); ax.set_ylim(0, 256); ax.set_aspect("equal"); ax.axis("off")
     fig.savefig(OUT / "figures/15_filter_birth_20111005.png", facecolor="white"); plt.close(fig)
+    birth_example = dict(array_index=bi, end_time=str(man.iloc[bi]["end_time"]),
+                         untracked_r_min=brm, violations_on_day=violations)
 
     # size panel
     n = len(day)
@@ -171,8 +194,8 @@ def main():
     meta = dict(date=DATE, birth_radius_px=BIRTH_R, min_patches=min_p, min_consecutive=min_run,
                 tracks={f"T{short[t_]}": dict(track_id=t_, color=color[t_], kept=kept[t_], **births[t_])
                         for t_ in order},
-                families=out_f, checks="size counts and longest run recomputed = table; birth radius <= 30 "
-                                       "agrees with is_solar_root_anchor")
+                birth_example=birth_example, families=out_f, checks="size counts and longest run recomputed = table; birth radius <= 30 "
+                                       "agrees with is_solar_root_anchor; untracked components listed with r_min")
     (OUT / "manifests/15_filtering_20111005.json").write_text(json.dumps(meta, indent=2, default=str))
     for f in out_f:
         print(f["family_id"], f["status"], f["reason"], f["members"], "qualified", f["n_size_qualified"],
