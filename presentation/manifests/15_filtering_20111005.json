@@ -101,6 +101,12 @@
     ],
     "violations_on_day": []
   },
+  "size_example": {
+    "array_index": 11018,
+    "end_time": "2011-10-05T20:24:24.006000",
+    "rejected_family": "FAM_T2882",
+    "patches": 11
+  },
   "families": [
     {
       "family_id": "FAM_T2872",
