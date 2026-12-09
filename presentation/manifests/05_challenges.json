@@ -5,9 +5,9 @@
       "start": "2020-03-20 12:24",
       "run": "/home/dyoo12/stereo_cor2_e12/runs/e12_2020_identity_002/stage_runs"
     },
-    "busy": {
-      "start": "2011-10-05 08:24",
-      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e09_2011_full_001/stage_runs"
+    "multiple": {
+      "start": "2010-12-12 07:54",
+      "run": "/home/dyoo12/stereo_cor2_scalability/runs/cpe_e08_e04_full_001/stage_runs"
     },
     "noise": {
       "start": "2011-06-05 17:24",
@@ -116,96 +116,96 @@
         "qc_status": "VALID"
       }
     ],
-    "busy": [
+    "multiple": [
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 10994,
-        "pair_index": 10995,
-        "end_time": "2011-10-05T08:24:24.005000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 454,
+        "pair_index": 455,
+        "end_time": "2010-12-12T00:54:24.005000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 10995,
-        "pair_index": 10996,
-        "end_time": "2011-10-05T08:54:24.006000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 455,
+        "pair_index": 456,
+        "end_time": "2010-12-12T05:24:24.006000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 10996,
-        "pair_index": 10997,
-        "end_time": "2011-10-05T09:24:24.006000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 456,
+        "pair_index": 457,
+        "end_time": "2010-12-12T05:54:24.018000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 10997,
-        "pair_index": 10998,
-        "end_time": "2011-10-05T09:54:24.005000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 457,
+        "pair_index": 458,
+        "end_time": "2010-12-12T06:24:24.004000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 10998,
-        "pair_index": 10999,
-        "end_time": "2011-10-05T10:24:24.005000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 458,
+        "pair_index": 459,
+        "end_time": "2010-12-12T06:54:24.009000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 10999,
-        "pair_index": 11000,
-        "end_time": "2011-10-05T10:54:24.005000",
-        "qc_status": "SPATIAL_QC"
-      },
-      {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 11000,
-        "pair_index": 11001,
-        "end_time": "2011-10-05T11:24:24.004000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 459,
+        "pair_index": 460,
+        "end_time": "2010-12-12T07:24:24.007000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 11001,
-        "pair_index": 11002,
-        "end_time": "2011-10-05T11:54:24.005000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 460,
+        "pair_index": 461,
+        "end_time": "2010-12-12T07:54:24.005000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 11002,
-        "pair_index": 11003,
-        "end_time": "2011-10-05T12:24:24.005000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 461,
+        "pair_index": 462,
+        "end_time": "2010-12-12T08:24:24.007000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 11003,
-        "pair_index": 11004,
-        "end_time": "2011-10-05T12:54:24.006000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 462,
+        "pair_index": 463,
+        "end_time": "2010-12-12T08:54:24.005000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 11004,
-        "pair_index": 11005,
-        "end_time": "2011-10-05T13:24:24.005000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 463,
+        "pair_index": 464,
+        "end_time": "2010-12-12T09:24:24.006000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 11005,
-        "pair_index": 11006,
-        "end_time": "2011-10-05T13:54:24.004000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 464,
+        "pair_index": 465,
+        "end_time": "2010-12-12T09:54:24.005000",
         "qc_status": "VALID"
       },
       {
-        "run": "cpe_e09_2011_full_001",
-        "array_index": 11006,
-        "pair_index": 11007,
-        "end_time": "2011-10-05T14:24:24.005000",
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 465,
+        "pair_index": 466,
+        "end_time": "2010-12-12T10:24:24.006000",
+        "qc_status": "VALID"
+      },
+      {
+        "run": "cpe_e08_e04_full_001",
+        "array_index": 466,
+        "pair_index": 467,
+        "end_time": "2010-12-12T10:54:24.005000",
         "qc_status": "VALID"
       }
     ],
@@ -303,7 +303,7 @@
       }
     ]
   },
-  "gif_sha256": "09ee3a7eb71bca6e0634552b9e6bdb2457b931ca99d2f1ee7cd07c82196ef448",
+  "gif_sha256": "a4c538eb3ee516f9d0a813b997decdf44aaba7efd3c5f5ac6afa8003a0dd5cdf",
   "gif_size": [
     1224,
     400
