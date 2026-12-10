@@ -17,6 +17,7 @@ from cme_pipeline.stages.segmentation.visualization import get_rd_cmap,VMIN_RD,V
 
 p=argparse.ArgumentParser(description=__doc__)
 for k in ("root","runs","shortlist","out"):p.add_argument("--"+k,type=Path,required=True)
+p.add_argument("--only",nargs="+",help="render only these case keys; their provenance records replace those in an existing contact_sheet_provenance.json in --out")
 a=p.parse_args()
 a.out.mkdir(parents=True,exist_ok=True)
 full=a.root/"full_catalog_002"
@@ -35,7 +36,11 @@ selection={
  "2012:2983": [88296,88301,88305],
  "2013:4222": [105483,105484,105487],
  "2024:1543": [255566,255569,255573],
+ # Added after v05: outward-moving candidate with no CACTus or SEEDS event within 19 h.
+ "2026:2638": [291897,291899,291901],
 }
+# Cases that are not in the review shortlist carry their category here.
+category_override={"64856":"C_reference_only","2026:2638":"B_no_eligible_counterpart"}
 review=read(a.shortlist/"event_case_shortlist.csv")
 # Recover exact global anchor IDs for the other two cases from review provenance.
 prov=json.loads((a.shortlist.parent/"e12_qualitative_review_v1/contact_sheet_provenance.json").read_text())
@@ -47,7 +52,8 @@ cases=[]
 for key,ids in selection.items():
     z=anchors.set_index("pair_index").loc[ids]
     assert len(z)==3 and z.run_year.nunique()==1
-    category="C_reference_only" if key=="64856" else review.loc[review.reconciled_lineage_key.eq(key),"category"].iloc[0]
+    if a.only and key not in a.only:continue
+    category=category_override.get(key) or review.loc[review.reconciled_lineage_key.eq(key),"category"].iloc[0]
     cases.append((category,key,int(z.run_year.iloc[0]),z.stamp.tolist()))
 records=[]
 assert (VMIN_RD,VMAX_RD)==(-600,600)
@@ -138,5 +144,7 @@ for year in sorted({c[2] for c in cases}):
         plt.close(fig)
         print("Rendered",name,flush=True)
     del masks,rd,valid
-(a.out/"contact_sheet_provenance.json").write_text(json.dumps(records,indent=2)+"\n")
+pf=a.out/"contact_sheet_provenance.json"
+if a.only and pf.exists():records=[r for r in json.loads(pf.read_text()) if r["case"] not in a.only]+records
+pf.write_text(json.dumps(records,indent=2)+"\n")
 print("QUALITATIVE CONTACT SHEETS: PASS")
