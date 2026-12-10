@@ -1,0 +1,72 @@
+[
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2026:2638",
+    "stamp": "2026-08-09 04:53:54.005000+00:00",
+    "global_pair_index": 291895,
+    "source_pair_index": 9498,
+    "f_idx": 9497,
+    "rd_limit": 146.9330596923828,
+    "reference_policies": {
+      "SEEDS": "UNKNOWN",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2026:2638",
+    "stamp": "2026-08-09 05:53:54.015000+00:00",
+    "global_pair_index": 291897,
+    "source_pair_index": 9500,
+    "f_idx": 9499,
+    "rd_limit": 146.9330596923828,
+    "reference_policies": {
+      "SEEDS": "UNKNOWN",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2026:2638",
+    "stamp": "2026-08-09 06:53:54.005000+00:00",
+    "global_pair_index": 291899,
+    "source_pair_index": 9502,
+    "f_idx": 9501,
+    "rd_limit": 146.9330596923828,
+    "reference_policies": {
+      "SEEDS": "UNKNOWN",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2026:2638",
+    "stamp": "2026-08-09 07:53:54.017000+00:00",
+    "global_pair_index": 291901,
+    "source_pair_index": 9504,
+    "f_idx": 9503,
+    "rd_limit": 146.9330596923828,
+    "reference_policies": {
+      "SEEDS": "UNKNOWN",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  },
+  {
+    "category": "B_no_eligible_counterpart",
+    "case": "2026:2638",
+    "stamp": "2026-08-09 08:53:54.008000+00:00",
+    "global_pair_index": 291903,
+    "source_pair_index": 9506,
+    "f_idx": 9505,
+    "rd_limit": 146.9330596923828,
+    "reference_policies": {
+      "SEEDS": "UNKNOWN",
+      "MVCC": "UNKNOWN",
+      "CACTus": "LIFTOFF_WINDOW_PROXY"
+    }
+  }
+]
