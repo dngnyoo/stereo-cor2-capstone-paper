@@ -77,10 +77,12 @@ for m,col,lab,shift in zip(counts,colors,labels,[-.19,.19]):
     ax.bar(years+shift,counts[m].to_numpy(),width=.38,color=col,label=lab)
 ax.set_ylabel("Candidate catalog records");timeaxis(ax);ax.legend(frameon=False)
 save(fig,"e12_annual_events")
-names=["Identity","R1","SEEDS","CACTus","MVCC"]
-display=["Without rec.","With rec.","SEEDS","CACTus","MVCC"]
+DISPLAY={"Identity":"Without rec.","R1":"With rec.","SEEDS":"SEEDS","CACTus":"CACTus","MVCC":"MVCC"}
+ORDERS={"angular":["Identity","R1","SEEDS","CACTus","MVCC"],
+        "region":["Identity","R1","SEEDS","MVCC","CACTus"]}  # CACTus has no area IoU: last row and column
 fig,axs=plt.subplots(1,2,figsize=(10,4.5),layout="constrained")
-for ax,metric,title in zip(axs,["angular","region"],["Angular IoU","Sector-envelope IoU"]):
+for ax,metric,title in zip(axs,["angular","region"],["Angular IoU","Area IoU"]):
+    names=ORDERS[metric];display=[DISPLAY[n] for n in names]
     mat=np.full((5,5),np.nan)
     for i,l in enumerate(names):
         for j,r in enumerate(names):
