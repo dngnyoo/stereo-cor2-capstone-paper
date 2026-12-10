@@ -16,13 +16,13 @@ The method produced 25,416 candidate events without recovery and 25,470 with rec
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_annual_events.pdf}
-\caption{Number of candidate events per year, by the year of their first mask. Both versions use the same tracking and filtering results.}
+\caption[Candidate events per year]{Number of candidate events per year, by the year of their first mask. Both versions use the same tracking and filtering results.}
 \label{fig:e12-events}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of the candidate catalog. Pixel-observations are the total number of mask pixels summed over all images of all events.}
+\caption[Summary of the candidate catalog]{Summary of the candidate catalog. Pixel-observations are the total number of mask pixels summed over all images of all events.}
 \label{tab:e12-catalog}
 \begin{tabular}{lrr}
 \hline
@@ -62,7 +62,7 @@ Figure~\ref{fig:e12-matrix} shows frame-level agreement for every pair of catalo
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_agreement_matrix.pdf}
-\caption{Angular IoU and area IoU for every pair of catalogs. Empty cells were not computed; CACTus does not report front heights, so it has no area IoU. The number of compared images differs between pairs.}
+\caption[Angular IoU and area IoU between catalogs]{Angular IoU and area IoU for every pair of catalogs. Empty cells were not computed; CACTus does not report front heights, so it has no area IoU. The number of compared images differs between pairs.}
 \label{fig:e12-matrix}
 \end{figure}
 
@@ -71,7 +71,7 @@ Figure~\ref{fig:e12-annual-angular} shows that agreement changed considerably fr
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_annual_angular.pdf}
-\caption{Angular IoU per year for both versions with SEEDS, CACTus, and MVCC. Years without catalog data are not shown.}
+\caption[Angular IoU per year]{Angular IoU per year for both versions with SEEDS, CACTus, and MVCC. Years without catalog data are not shown.}
 \label{fig:e12-annual-angular}
 \end{figure}
 
@@ -82,7 +82,7 @@ Table~\ref{tab:profile-results} compares our front heights with MVCC front heigh
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison with MVCC front heights at one-degree resolution. Errors are in solar radii and are computed at angles where both report a front.}
+\caption[Comparison with MVCC front heights]{Comparison with MVCC front heights at one-degree resolution. Errors are in solar radii and are computed at angles where both report a front.}
 \label{tab:profile-results}
 \begin{tabular}{lrr}
 \hline
@@ -104,7 +104,7 @@ Recovery added only 54 candidates (0.21 percent). However, it increased the tota
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_recovery_effects.pdf}
-\caption{Effect of recovery on the number of candidates, event images, and mask pixels (left), and on agreement with the catalogs (right).}
+\caption[Effect of recovery]{Effect of recovery on the number of candidates, event images, and mask pixels (left), and on agreement with the catalogs (right).}
 \label{fig:e12-recovery}
 \end{figure}
 
@@ -114,7 +114,7 @@ Six cases show typical results of the pipeline: a candidate that matches both ca
 
 \begin{table}[htbp]
 \centering
-\caption{Catalog measurements of the selected cases without recovery. Width is the angular width in degrees. Front is the first and largest front height in solar radii. Speed is the fitted apparent speed in km/s.}
+\caption[Measurements of the selected cases]{Catalog measurements of the selected cases without recovery. Width is the angular width in degrees. Front is the first and largest front height in solar radii. Speed is the fitted apparent speed in km/s.}
 \label{tab:qualitative-cases}
 \begin{tabular}{llrrrcr}
 \hline
@@ -133,7 +133,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/A_2023_880.pdf}
-\caption{March 7--8, 2023: candidate 2023:880, matched by CACTus and SEEDS. Three images show the bright structure, our masks, and the catalog angular ranges.}
+\caption[Matched candidate 2023:880]{March 7--8, 2023: candidate 2023:880, matched by CACTus and SEEDS. Three images show the bright structure, our masks, and the catalog angular ranges.}
 \label{fig:e12-case-matched}
 \end{figure}
 
@@ -142,7 +142,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2026_2638.pdf}
-\caption{August 9, 2026: candidate 2026:2638, which neither CACTus nor SEEDS lists. The mask follows a bright structure that moves outward in the upper left.}
+\caption[Candidate 2026:2638, not in the catalogs]{August 9, 2026: candidate 2026:2638, which neither CACTus nor SEEDS lists. The mask follows a bright structure that moves outward in the upper left.}
 \label{fig:e12-case-uncataloged}
 \end{figure}
 
@@ -151,7 +151,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2012_2983.pdf}
-\caption{September 17, 2012: candidate 2012:2983. The catalog angular ranges overlap the candidate although no event match is found.}
+\caption[Candidate 2012:2983 without an event match]{September 17, 2012: candidate 2012:2983. The catalog angular ranges overlap the candidate although no event match is found.}
 \label{fig:e12-case-correspondence}
 \end{figure}
 
@@ -160,7 +160,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2024_1543.pdf}
-\caption{April 26--27, 2024: candidate 2024:1543. With recovery, the mask covers more of the expanding arc.}
+\caption[Candidate 2024:1543 with recovery]{April 26--27, 2024: candidate 2024:1543. With recovery, the mask covers more of the expanding arc.}
 \label{fig:e12-case-recovery}
 \end{figure}
 
@@ -169,7 +169,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/C_64856.pdf}
-\caption{March 14, 2011: images with visible bright structures reported by SEEDS but not detected by either version of our method.}
+\caption[Missed CME on March 14, 2011]{March 14, 2011: images with visible bright structures reported by SEEDS but not detected by either version of our method.}
 \label{fig:e12-case-missed}
 \end{figure}
 
@@ -178,7 +178,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/E_2022_3800.pdf}
-\caption{October 4, 6, and 10, 2022: images of candidate 2022:3800, which lasts unusually long. The event outline repeatedly includes the same nearly stationary feature.}
+\caption[Persistent candidate 2022:3800]{October 4, 6, and 10, 2022: images of candidate 2022:3800, which lasts unusually long. The event outline repeatedly includes the same nearly stationary feature.}
 \label{fig:e12-case-persistent}
 \end{figure}
 

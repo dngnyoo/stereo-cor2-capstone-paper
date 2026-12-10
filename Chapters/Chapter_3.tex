@@ -65,7 +65,7 @@ All images were then reduced to $256\times256$ pixels by summing blocks of pixel
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/preprocessing_v2/e12_preprocessing_steps.pdf}
-\caption{Preprocessing of the COR2-A Science image taken at 00:42 UTC on March 2, 2007. (a) Original $512\times512$ image. (b) After trimming. No pixels are removed for this image. (c) After the SEBIP correction, which increases the counts by a median factor of 32 for this image. (d) After bias subtraction and division by the exposure time (Equation~\ref{eq:preprocessing}). (e) After reduction to $256\times256$ pixels by summing $2\times2$ blocks, which makes each value about four times larger. (f) After rotation to solar north up. The input image was rotated by $5.6^\circ$.}
+\caption[Preprocessing of a COR2-A Science image]{Preprocessing of the COR2-A Science image taken at 00:42 UTC on March 2, 2007. (a) Original $512\times512$ image. (b) After trimming. No pixels are removed for this image. (c) After the SEBIP correction, which increases the counts by a median factor of 32 for this image. (d) After bias subtraction and division by the exposure time (Equation~\ref{eq:preprocessing}). (e) After reduction to $256\times256$ pixels by summing $2\times2$ blocks, which makes each value about four times larger. (f) After rotation to solar north up. The input image was rotated by $5.6^\circ$.}
 \label{fig:e12-preprocessing}
 \end{figure}
 
@@ -83,6 +83,6 @@ For display, we show RD images with a fixed range of $-600$ to $+600$ DN/s, in r
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{Figures/running_difference_v2/e12_running_difference.pdf}
-\caption{Running difference for the images taken at 04:24 and 04:54 UTC on October 5, 2011. The same pair is used in Chapter~\ref{chap:methods}. (a) Current image after north-up alignment. (b) Validity mask. White pixels are valid in both images. The occulter and detector edges are excluded. (c) Running difference shown over its full range, in which the CME is hard to see. (d) The same running difference shown with the fixed display range of $-600$ to $+600$ DN/s. Red shows brightening, and blue shows dimming.}
+\caption[Running difference and validity mask]{Running difference for the images taken at 04:24 and 04:54 UTC on October 5, 2011. The same pair is used in Chapter~\ref{chap:methods}. (a) Current image after north-up alignment. (b) Validity mask. White pixels are valid in both images. The occulter and detector edges are excluded. (c) Running difference shown over its full range, in which the CME is hard to see. (d) The same running difference shown with the fixed display range of $-600$ to $+600$ DN/s. Red shows brightening, and blue shows dimming.}
 \label{fig:e12-rd-validity}
 \end{figure}

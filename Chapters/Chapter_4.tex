@@ -105,7 +105,7 @@ Each patch is expanded to its $4\times4$ pixels, and only valid pixels between t
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.96\textwidth]{Figures/annual_pipeline_v1/observed_pixel_segmentation.pdf}
+\includegraphics[width=.84\textwidth]{Figures/annual_pipeline_v1/observed_pixel_segmentation.pdf}
 \caption[Pixel segmentation]{Island-first segmentation on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, recovered patches, eligible pixel ROI, positive standardized core, retained islands, and final support. Panels (c)--(e) show the combined mask of all tracks in black. In the last panel, outlines use the track colors and yellow marks filled pixels.}
 \label{fig:observed-pixel-segmentation}
 \end{figure}
@@ -113,5 +113,3 @@ Each patch is expanded to its $4\times4$ pixels, and only valid pixels between t
 \section{CME Measurements}
 \label{chap:catalog}
 Each family with at least one mask becomes a catalog event. For each image, the catalog records the number of mask pixels, the front height, and the CPA and angular width of the smallest arc that contains the mask. The front height is the largest distance of any mask pixel from the Sun center, converted to solar radii using the apparent solar radius in the FITS header. The CPA and width of an event are taken from its image with the most pixels, and the event height is its largest front height. The apparent speed is the slope of a straight line fitted to the front height over time, computed for events observed in at least three images. A speed is labeled EXPLORATORY if the front moves outward (positive slope) and the line fits the data reasonably well ($R^2\ge0.5$). All other speeds are labeled LOW CONFIDENCE. These speeds are measured in the image plane. They are not corrected to the true 3D speed and have no uncertainty estimate.
-
-Table~\ref{tab:pipeline-parameters} lists the main settings. They are fixed and were not systematically tuned.
