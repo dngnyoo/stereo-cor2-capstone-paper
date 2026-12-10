@@ -60,7 +60,7 @@ Here, $D_i$ is the trimmed detector image of observation $i$, $S_i[\cdot]$ is th
 
 \noindent\textbf{Exposure normalization.}\enspace Images with longer exposures collect more counts. Dividing by the exposure time $t_i$ (header keyword \texttt{EXPTIME}) converts the counts to digital numbers per second (DN/s), so that images with different exposures can be compared directly. We did not convert the images to physical brightness units or subtract a background.
 
-All images were then reduced to $256\times256$ pixels by summing blocks of pixels. We excluded 47 images of $1024\times1024$ pixels from 2014 whose brightness scale was inconsistent. Figure~\ref{fig:e12-preprocessing} shows each step for one Science image of $512\times512$ pixels.
+Most images are already $256\times256$ pixels; larger images were reduced to this size by summing blocks of pixels. We excluded 47 images of $1024\times1024$ pixels from 2014 whose brightness scale was inconsistent. Figure~\ref{fig:e12-preprocessing} shows each step for one Science image of $512\times512$ pixels.
 
 \begin{figure}[htbp]
 \centering
