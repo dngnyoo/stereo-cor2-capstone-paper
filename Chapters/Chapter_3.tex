@@ -1,94 +1,88 @@
 \chapter{DATA AND PREPROCESSING}
 \label{chap:data}
 \section{Observation Archive}
-The input consists of total-brightness D7 FITS images from the STEREO-A COR2 Science and Beacon archives. FITS files contain both the detector image and header information describing the observation time, exposure, instrument processing, and image geometry. We downloaded the available archives from October 26, 2006, through November 28, 2026, and defined the evaluation period as January 1, 2007, through November 28, 2026.
+STEREO consists of two spacecraft, STEREO-A and STEREO-B. Each carries the SECCHI instruments, which include the COR2 coronagraph. This study uses only STEREO-A COR2, because contact with STEREO-B was lost in 2014 and only STEREO-A covers the full period from 2007 to 2026. We used total-brightness D7 images in FITS format from both the Science and Beacon archives. Science images are full-quality images downloaded after observation. Beacon images are low-resolution, highly compressed images sent continuously for near-real-time monitoring. Each FITS file contains the image and a header that records the observation time, exposure, onboard processing, and image geometry. The evaluation period is January 1, 2007, through November 28, 2026.
 
-The downloaded Science archive contains 1,042,672 FITS files, including products other than D7, while the Beacon archive contains 317,927 files. For duplicate D7 observations, we prefer the Science product when it is valid and use the Beacon product otherwise. This selection increases coverage but does not establish radiometric equivalence between the two products. Observation times are read from the FITS \texttt{DATE-OBS} field and checked against the timestamps in the filenames. The archive audit and subsequent selection are summarized in Table~\ref{tab:e12-input}.
+When an observation existed in both archives, we used the Science image if it is valid and the Beacon image otherwise. This gives more complete coverage, although the brightness values of the two image types are not identical. We read the observation times from the FITS \texttt{DATE-OBS} field. Table~\ref{tab:e12-input} summarizes the selected data.
 
 \begin{table}[htbp]
 \centering
-\caption{Full-period archive inventory and input selection. The downloaded archive includes acquisition context outside the evaluation period.}
+\caption{Archive inventory and input selection.}
 \label{tab:e12-input}
 \begin{tabular}{lr}
 \hline
 \textbf{Quantity} & \textbf{Count}\\ \hline
 Science D7 files & 410,862\\
 Beacon D7 files & 317,927\\
-Shared observations & 294,688\\
-Science-only observations & 116,174\\
-Beacon-only observations & 23,239\\
-Unique observations before header validation & 434,101\\
-Unique observations after header validation & 434,096\\ \hline
+Unique observations & 434,096\\ \hline
 Final selected images & 300,029\\
 Running-difference pairs & 296,807\\
-Recorded pairing gaps and exclusions & 3,667\\ \hline
+\hline
 \end{tabular}
 \end{table}
 
 \section{Observation Selection}
-Running differences compare images acquired at approximately the same time interval. A consistent interval is important because the apparent displacement and brightness changes of a moving structure depend on the time between observations. We use a nominal cadence of 30 minutes with a tolerance of two seconds.
-
-The phase describes the position of an observation time within a repeating 30-minute cycle. For example, observations near 00:24 and 00:54 UTC have approximately the same phase. Selecting a phase avoids mixing observations from different sampling schedules. In the earlier benchmark experiments, a phase was inferred for each acquisition interval by maximizing the number of valid consecutive pairs, then the number of selected observations, with the earliest phase resolving ties. In the full-period experiment, the phase is selected separately for each UTC date to accommodate changes in the observation schedule. Observations within two seconds of the selected phase are retained.
-
-The selected images are sorted by their observation times. Two consecutive images form a pair only if their separation is within two seconds of 30 minutes. Duplicate timestamps are not permitted, and gaps are not bridged. Pairs may cross midnight when the time interval satisfies this rule. The phase selection uses observations from the entire day and is therefore retrospective, even though the subsequent detection threshold uses only preceding observations.
+A running difference is the difference between two consecutive images. The time between the two images must be the same for all pairs, because how much a moving structure changes depends on this time. For each day, we selected the images taken on a common 30-minute schedule (for example, 00:24, 00:54, \ldots). Two consecutive images formed a pair only if they were 30 minutes apart, within two seconds. Images separated by a gap were not paired.
 
 \section{Detector Corrections and Resolution}
-The preprocessing steps are summarized in Table~\ref{tab:preprocessing-steps}. The earlier benchmark experiments used the original No-MSB implementation; the full-period experiment uses partial corrections derived from SolarSoft SECCHI IDL routines. The latter reverses supported onboard processing before exposure normalization and is not a complete implementation of SECCHI\_PREP.
+Table~\ref{tab:preprocessing-steps} lists the preprocessing steps. The detector corrections followed the SolarSoft SECCHI IDL routines \texttt{scc\_img\_trim}, \texttt{scc\_sebip}, \texttt{get\_biasmean}, and \texttt{get\_exptime}. They include only part of the standard SECCHI\_PREP calibration.
 
 \begin{table}[htbp]
 \centering
-\caption{Preprocessing operations in the full-period experiment.}
+\caption{Preprocessing steps.}
 \label{tab:preprocessing-steps}
 \begin{tabular}{p{.28\textwidth}p{.63\textwidth}}
 \hline
 \textbf{Operation} & \textbf{Purpose}\\ \hline
-Detector trimming & Remove margins outside the usable detector region.\\
-SEBIP correction & Reverse supported onboard intensity transformations.\\
-Bias subtraction & Remove the electronic detector offset.\\
-Exposure normalization & Divide by exposure duration to obtain DN/s.\\
-Resolution reduction & Convert images to a common $256\times256$ grid.\\
-North-up alignment & Align images in a common coordinate system.\\
-Validity masking & Exclude unsupported and occulted pixels.\\
-Running difference & Highlight intensity changes between observations.\\ \hline
+Detector trimming & Remove detector edges that receive no light.\\
+SEBIP correction & Undo onboard changes to the count scale.\\
+Bias subtraction & Remove the constant electronic offset.\\
+Exposure normalization & Divide by exposure time to obtain DN/s.\\
+Resolution reduction & Reduce images to $256\times256$ pixels.\\
+North-up alignment & Align images on a common grid.\\
+Validity masking & Exclude the occulter and invalid pixels.\\
+Running difference & Show brightness changes between images.\\ \hline
 \end{tabular}
 \end{table}
 
-Trimming uses the detector bounds in the FITS header (\texttt{DSTART1}, \texttt{DSTOP1}, \texttt{DSTART2}, and \texttt{DSTOP2}). The onboard correction uses \texttt{IP\_00\_19} and associated processing flags. After correcting the original detector counts, we subtract the bias derived from \texttt{BIASMEAN} and divide by the exposure duration in \texttt{EXPTIME}. The result is expressed in digital numbers per second (DN/s), without conversion to mean solar brightness or additional background subtraction.
+The first four steps convert the raw detector counts into brightness per second, so that different images can be compared:
+\begin{equation}
+I_i=\frac{S_i\!\left[D_i\right]-b_i}{t_i}.
+\label{eq:preprocessing}
+\end{equation}
+Here, $D_i$ is the trimmed detector image of observation $i$, $S_i[\cdot]$ is the SEBIP correction, $b_i$ is the detector bias, $t_i$ is the exposure time, and $I_i$ is the corrected image. All of these values come from the image and its FITS header, so the correction can be reproduced from the archived files. Each term is described below.
 
-Images are then standardized to $256\times256$ pixels. Native $256\times256$ images are retained, while calibrated $512\times512$ and $2048\times2048$ images are reduced by summing nonoverlapping $2\times2$ and $8\times8$ blocks, respectively. The coordinate metadata is updated to preserve the block centers and angular scale. Reduced pixels require all contributing native pixels to be valid and finite. In 2014, 47 selected $1024\times1024$ observations exhibited inconsistent intensity scaling. We excluded these images and their 48 associated pairs without bridging the resulting gaps.
+\noindent\textbf{Detector trimming.}\enspace The stored image can include detector edges that receive no light. These are removed using the detector bounds in the header (\texttt{DSTART1}, \texttt{DSTOP1}, \texttt{DSTART2}, and \texttt{DSTOP2}).
 
-Detector trimming follows \texttt{scc\_img\_trim.pro} (v2.4). Onboard correction follows \texttt{scc\_sebip.pro} (v1.16). The bias and exposure routines are \texttt{get\_biasmean.pro} (v1.8) and \texttt{get\_exptime.pro} (v1.3), respectively. The full-period implementation is preserved in the pipeline repository at revision \texttt{a705fb8}.
+\noindent\textbf{SEBIP correction.}\enspace Before sending an image to Earth, the SECCHI Electronics Box Image Processor (SEBIP) can sum neighboring pixels or divide the counts by a constant to reduce the data size. These operations change the scale of the counts. The header keyword \texttt{IP\_00\_19} records which operations were applied, and the correction $S_i$ undoes them so that all images have the same scale.
 
-Figure~\ref{fig:e12-preprocessing} illustrates the detector corrections and alignment using the current image of a Beacon observation pair acquired on December 12, 2010. The example uses a native $256\times256$ product, so trimming and resolution standardization do not change its dimensions.
+\noindent\textbf{Bias subtraction.}\enspace The detector electronics add a constant value, the bias, to every pixel even when no light arrives. The bias $b_i$ is taken from the header keyword \texttt{BIASMEAN} and subtracted.
+
+\noindent\textbf{Exposure normalization.}\enspace Images with longer exposures collect more counts. Dividing by the exposure time $t_i$ (header keyword \texttt{EXPTIME}) converts the counts to digital numbers per second (DN/s), so that images with different exposures can be compared directly. We did not convert the images to physical brightness units or subtract a background.
+
+All images were then reduced to $256\times256$ pixels by summing blocks of pixels. We excluded 47 images of $1024\times1024$ pixels from 2014 whose brightness scale was inconsistent. Figure~\ref{fig:e12-preprocessing} shows each step for one Science image of $512\times512$ pixels.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/e12_preprocessing_steps.pdf}
-\caption{Preprocessing of the COR2-A Beacon observation acquired at 22:54:24 UTC on December 12, 2010: original detector image, trimming, onboard processing correction, bias and exposure correction, resolution standardization, and north-up alignment. Each panel uses its own intensity display range, defined by the second and 98th percentiles, to reveal spatial structure. The colorbars indicate the corresponding intensity scales and units. This native $256\times256$ example does not require a change in image dimensions.}
+\includegraphics[width=\textwidth]{Figures/preprocessing_v2/e12_preprocessing_steps.pdf}
+\caption{Preprocessing of the COR2-A Science image taken at 00:42 UTC on March 2, 2007. (a) Original $512\times512$ image. (b) After trimming. No pixels are removed for this image. (c) After the SEBIP correction, which increases the counts by a median factor of 32 for this image. (d) After bias subtraction and division by the exposure time (Equation~\ref{eq:preprocessing}). (e) After reduction to $256\times256$ pixels by summing $2\times2$ blocks, which makes each value about four times larger. (f) After rotation to solar north up. The input image was rotated by $5.6^\circ$.}
 \label{fig:e12-preprocessing}
 \end{figure}
 
-\section{Image Alignment and Validity Masks}
-The corrected images are reprojected onto a common north-up grid using their world coordinate system (WCS) metadata. The target grid is defined by median solar-origin pixel coordinates and median absolute source scales, with zero world origin and identity rotation. Bilinear interpolation is used for intensity images.
+\section{Alignment, Validity Masks, and Running Differences}
+We rotated the corrected images so that solar north points up and shifted them so that the Sun center is at the same pixel in every image, using the coordinate information (WCS) in their headers (Figure~\ref{fig:e12-rd-validity}a). We used the official COR2-A instrument mask to exclude pixels that cannot be used, such as those behind the occulter or outside the detector (Figure~\ref{fig:e12-rd-validity}b).
 
-The official COR2-A instrument mask identifies usable detector regions. At $256\times256$ resolution, an original $8\times8$ mask block is considered valid when its mean is at least 0.95. Higher-resolution images use the corresponding native-resolution mask before reduction. The central eight-connected invalid region identifies the occulter that blocks direct sunlight. Masks are aligned using nearest-neighbor interpolation.
-
-Each aligned image has a binary validity mask marking finite, supported pixels inside the usable detector region and outside the occulter. This prevents missing or obstructed measurements from contributing to running differences.
-
-\section{Running Differences}
-For each accepted 30-minute pair, the earlier aligned image is subtracted from the later image only where both validity masks permit the calculation:
+The running-difference (RD) image of a pair is obtained by subtracting the earlier image from the later one, pixel by pixel:
 \[
-R_k(x)=J_i(x)-J_{i-1}(x).
+\text{RD image} = \text{current image} - \text{previous image}.
 \]
-Here, $J_i$ and $J_{i-1}$ are the current and previous aligned images, and $k$ identifies their pair. Pixels invalid in either image are stored as zero and excluded using the common validity mask. Pairs with no common valid pixels are rejected.
+A pixel is excluded if it is invalid in either of the two images, because the difference is meaningless there. The RD image is in DN/s (Figure~\ref{fig:e12-rd-validity}c). A moving bright structure appears as a positive front followed by a negative region. Changing streamers and artifacts can produce similar patterns.
 
-The difference retains units of DN/s without further time normalization. Moving bright structures can produce positive advancing fronts and negative trailing regions, although evolving streamers and artifacts can produce similar changes. The signed differences, validity masks, target WCS, and observation manifests are retained for downstream analysis.
-
-Figure~\ref{fig:e12-rd-validity} illustrates the subtraction and the construction of the common validity mask. The pair was selected from December 12, 2010, by the highest 99th percentile of absolute running-difference intensity over valid pixels, to illustrate a high-contrast difference. Reconstructing these two observations using the saved annual target WCS reproduced the archived running-difference array exactly, with a maximum absolute difference of zero, and reproduced the archived validity mask exactly. This is a preprocessing consistency check for this pair, not an assessment of CME detection accuracy.
+For display, we show RD images with a fixed range of $-600$ to $+600$ DN/s, in red for brightening and blue for dimming (Figure~\ref{fig:e12-rd-validity}d). Values outside this range are shown with the end colors. A fixed range makes images taken at different times directly comparable. This setting is used only for display and does not affect detection.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/e12_running_difference.pdf}
-\caption{Running-difference construction for the COR2-A Beacon observations at 22:24:24 and 22:54:24 UTC on December 12, 2010. The upper panels show the two aligned images over their common valid region and the signed difference. The aligned images share an intensity display range; the difference uses symmetric limits determined by the 99th percentile of absolute valid differences. The lower panels show the previous, current, and common validity masks, with white indicating valid pixels and black indicating excluded pixels.}
+\includegraphics[width=\textwidth]{Figures/running_difference_v2/e12_running_difference.pdf}
+\caption{Running difference for the images taken at 04:24 and 04:54 UTC on October 5, 2011. The same pair is used in Chapter~\ref{chap:methods}. (a) Current image after north-up alignment. (b) Validity mask. White pixels are valid in both images. The occulter and detector edges are excluded. (c) Running difference shown over its full range, in which the CME is hard to see. (d) The same running difference shown with the fixed display range of $-600$ to $+600$ DN/s. Red shows brightening, and blue shows dimming.}
 \label{fig:e12-rd-validity}
 \end{figure}

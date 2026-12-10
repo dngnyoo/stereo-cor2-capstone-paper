@@ -1,52 +1,49 @@
 \chapter{RESULTS AND DISCUSSION}
 \label{chap:results}
 
-\section{Observation Coverage and Quality Control}
-The full-period evaluation covers January 1, 2007, through November 28, 2026. Of the 296,807 running-difference pairs, 289,878 (97.67 percent) are eligible for detection after quality control, and 6,929 are excluded. The annual runs also contain 1,449 preceding-context pairs that are not counted as additional evaluation observations. Figure~\ref{fig:e12-coverage} shows annual coverage. In particular, the number of available observations is substantially lower in 2014 and 2015. Counts in 2026 represent an incomplete calendar year. QC eligibility indicates that an observation satisfies the algorithm's input and activity criteria, not that its detections are correct.
+\section{Observation Coverage and Candidate Catalog}
+Of the 296,807 image pairs in the evaluation period, 289,878 (97.67 percent) passed quality control and 6,929 were excluded. Figure~\ref{fig:e12-coverage} shows the number of images per year. Fewer images were available in 2014 and 2015, and 2026 is an incomplete year.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_annual_coverage.pdf}
-\caption[Annual observation coverage]{Annual running-difference coverage and quality-control eligibility. Counts exclude preceding annual acquisition context; 2026 ends on November 28.}
+\caption[Annual observation coverage]{Number of image pairs per year and the number that pass quality control. The 2026 data end on November 28.}
 \label{fig:e12-coverage}
 \end{figure}
 
-\section{CME Candidate Catalog Generation}
-The two configurations produce 25,416 and 25,470 reconciled nonempty candidate records, respectively. Annual boundary reconciliation removes seven duplicate event records per configuration. These are algorithmically identified candidates rather than independently confirmed physical CMEs. Figure~\ref{fig:e12-events} assigns each reconciled record to the UTC year of its first observed mask. The annual counts depend on observing coverage as well as the observed activity and algorithm behavior.
+The method produced 25,416 candidate events without recovery and 25,470 with recovery (Table~\ref{tab:e12-catalog} and Figure~\ref{fig:e12-events}). These are candidates found by the algorithm, not confirmed CMEs. The number per year depends on the number of available images as well as on solar activity. About 26 percent of the candidates without recovery and 35 percent with recovery had an EXPLORATORY speed.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_annual_events.pdf}
-\caption{Annual reconciled candidate counts grouped by the year of first observed mask. The two configurations share the same upstream tracking and admission decisions.}
+\caption{Number of candidate events per year, by the year of their first mask. Both versions use the same tracking and filtering results.}
 \label{fig:e12-events}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Full-period candidate catalog and evaluation-frame support. Pixel-observations count pixels across event-frame records, not distinct spatial locations.}
+\caption{Summary of the candidate catalog. Pixel-observations are the total number of mask pixels summed over all images of all events.}
 \label{tab:e12-catalog}
 \begin{tabular}{lrr}
 \hline
 \textbf{Quantity} & \textbf{Without recovery} & \textbf{With recovery}\\ \hline
 Candidate records & 25,416 & 25,470\\
-Event-frame records & 230,979 & 249,504\\
+Event images & 230,979 & 249,504\\
 Pixel-observations & 104,740,801 & 338,914,513\\
 Median width ($^\circ$) & 82.61 & 99.96\\
 Median duration (min) & 150 & 150\\ \hline
 Exploratory speed & 6,643 & 8,917\\
 Low-confidence speed & 15,133 & 14,427\\
-Insufficient speed frames & 3,640 & 2,126\\ \hline
+Too few images for speed & 3,640 & 2,126\\ \hline
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:e12-catalog} summarizes the resulting catalogs. The speed-quality categories describe the availability and consistency of the fitted apparent motion, not independently validated speed accuracy. Approximately 26 percent of candidates without recovery and 35 percent with recovery satisfy the exploratory speed criterion. The median observed duration is 150 minutes in both configurations; it is not an estimate of physical CME lifetime.
-
-\section{Event-Level Catalog Agreement}
-The primary event comparison uses the 6,524 dates with RD coverage, parsed CACTus and SEEDS sources, and positive SEEDS image counts. Within this scope there are 13,387 CACTus records, 42,643 SEEDS records, and 24,763 and 24,814 eligible records from our two configurations. The matching tolerance is 120 minutes and 30 degrees in circular CPA.
+\section{Event-Level Agreement}
+The event comparison used the 6,524 days covered by our images, CACTus, and SEEDS (Table~\ref{tab:e12-event-agreement}). The Dice between CACTus and SEEDS was 0.2382. This is the reference value from Step 1 in Chapter~\ref{chap:experiments}. Our Dice with CACTus was 0.2276 without recovery, slightly lower than, but close to, this value. Our method therefore agreed with CACTus almost as well as SEEDS did. Our Dice with SEEDS was lower, at 0.2023. When only days with regular SEEDS data were used, all Dice values increased, but their order did not change. With MVCC, our Dice (0.1300) was lower than that of CACTus (0.2439) and SEEDS (0.1759). Recovery slightly lowered the Dice in every comparison.
 
 \begin{table}[htbp]
 \centering
-\caption{Event-level agreement on the common 6,524 dates. Matching is independently optimized for each catalog pair.}
+\caption{Event-level agreement on the 6,524 common days.}
 \label{tab:e12-event-agreement}
 \begin{tabular}{lrr}
 \hline
@@ -59,95 +56,33 @@ With recovery--SEEDS & 6,667 & 0.1977\\ \hline
 \end{tabular}
 \end{table}
 
-The CACTus--SEEDS Dice of 0.2382 provides a useful reference-to-reference comparison. Agreement between our method and CACTus is relatively close to this value, while agreement with SEEDS is lower. The markedly different catalog populations contribute to the asymmetric matched fractions: without recovery, 17.5 percent of our eligible candidates and 32.4 percent of CACTus records are matched to each other; the corresponding fractions for SEEDS are 27.5 and 16.0 percent. These are catalog correspondence fractions, not physical-event precision or recall. Recovery slightly reduces the number of matches with both references.
-
-\subsection{Reference Sampling and Supplementary Comparisons}
-The SEEDS sampling restriction of 25--60 reported images per day retains 5,636 of the common evaluation dates. Under the same 120-minute and 30-degree matching policy, the restricted comparison yields higher event Dice than the unrestricted comparison (Table~\ref{tab:e12-regular}). However, the relative ordering of the primary comparisons remains unchanged, and recovery does not improve either of our reference comparisons. This restriction changes the evaluated event population; the difference cannot be attributed solely to image cadence.
-
-\begin{table}[htbp]
-\centering
-\caption{Event agreement on the SEEDS regular-cadence subset (5,636 dates).}
-\label{tab:e12-regular}
-\begin{tabular}{lrr}
-\hline
-\textbf{Comparison} & \textbf{Matches} & \textbf{Dice}\\ \hline
-CACTus--SEEDS & 6,119 & 0.2690\\
-Without recovery--CACTus & 3,979 & 0.2344\\
-With recovery--CACTus & 3,914 & 0.2302\\
-Without recovery--SEEDS & 6,136 & 0.2226\\
-With recovery--SEEDS & 5,992 & 0.2172\\ \hline
-\end{tabular}
-\end{table}
-
-The supplementary event comparisons use MVCC CORSET and the G\"ottingen selected-event collection on their respective common available dates. These populations are smaller and are not directly interchangeable with the primary CACTus--SEEDS scope. Table~\ref{tab:e12-supplementary} reports the same time--PA matching policy. The G\"ottingen comparisons use reported PA as CPA and do not imply angular-width agreement.
-
-\begin{table}[htbp]
-\centering
-\caption{Supplementary event agreement. Coverage and eligible populations differ by comparison.}
-\label{tab:e12-supplementary}
-\begin{tabular}{lrr}
-\hline
-\textbf{Comparison} & \textbf{Matches} & \textbf{Dice}\\ \hline
-CACTus--MVCC & 830 & 0.2439\\
-SEEDS--MVCC & 852 & 0.1759\\
-Without recovery--MVCC & 614 & 0.1300\\
-With recovery--MVCC & 595 & 0.1258\\
-CACTus--G\"ottingen & 104 & 0.0876\\
-SEEDS--G\"ottingen & 142 & 0.0855\\
-MVCC--G\"ottingen & 110 & 0.3001\\
-Without recovery--G\"ottingen & 88 & 0.0413\\
-With recovery--G\"ottingen & 82 & 0.0385\\ \hline
-\end{tabular}
-\end{table}
-
-The supplementary results likewise show lower event Dice after recovery. The relatively high MVCC--G\"ottingen agreement compared with other G\"ottingen comparisons may reflect their selected-event populations and coverage differences; these results do not establish relative catalog accuracy.
-
-\section{Frame-Level Spatial Agreement}
-Figure~\ref{fig:e12-matrix} compares frame-weighted angular and sector-envelope agreement. The external catalogs also exhibit limited mutual agreement. Without recovery, angular IoU against SEEDS is 0.1692, close to the SEEDS--CACTus value of 0.1695, while angular agreement against CACTus is 0.1506. Comparisons involving MVCC have lower angular IoU for both our method and the other references. CACTus comparisons use a liftoff-window proxy rather than observed frame geometry. Sector-envelope IoU is not pixel-mask IoU.
+\section{Frame-Level Agreement}
+Figure~\ref{fig:e12-matrix} shows frame-level agreement for every pair of catalogs. Without recovery, our angular IoU with SEEDS was 0.1692, almost the same as the 0.1695 between SEEDS and CACTus. Our angular IoU with CACTus was 0.1506. At the frame level, our agreement with the catalogs was therefore similar to their agreement with each other. Agreement with MVCC was lower for all methods.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_agreement_matrix.pdf}
-\caption{Frame-weighted angular and sector-envelope IoU for the full-period evaluation. Missing entries are not evaluated. CACTus provides only a liftoff-based angular proxy. Comparison-specific coverage and scored populations differ.}
+\caption{Angular IoU and sector-envelope IoU for every pair of catalogs. Empty cells were not computed. The number of compared images differs between pairs.}
 \label{fig:e12-matrix}
 \end{figure}
 
-\begin{table}[htbp]
-\centering
-\caption{Angular IoU with frame-weighted and day-weighted means, and scored observation counts.}
-\label{tab:global-angular}
-\begin{tabular}{lrrr}
-\hline
-\textbf{Comparison} & \textbf{Frame mean} & \textbf{Day mean} & \textbf{Scored}\\ \hline
-Without recovery--SEEDS & 0.1692 & 0.1465 & 198,881\\
-With recovery--SEEDS & 0.1693 & 0.1486 & 205,186\\
-Without recovery--CACTus & 0.1506 & 0.1267 & 181,819\\
-With recovery--CACTus & 0.1367 & 0.1173 & 190,083\\
-Without recovery--MVCC & 0.0684 & 0.0622 & 60,249\\
-With recovery--MVCC & 0.0568 & 0.0529 & 62,380\\
-SEEDS--CACTus & 0.1695 & 0.1414 & 136,404\\
-SEEDS--MVCC & 0.1037 & 0.0889 & 33,190\\
-MVCC--CACTus & 0.1087 & 0.0944 & 29,187\\ \hline
-\end{tabular}
-\end{table}
-
-The day-weighted summaries in Table~\ref{tab:global-angular} show similar broad patterns to the frame-weighted means but differ in magnitude. The denominators vary because unknown and both-empty observations are excluded. Reference-to-reference scores therefore provide contextual comparisons rather than a universal accuracy baseline.
-
-Figure~\ref{fig:e12-annual-angular} shows pronounced temporal variation. Agreement with SEEDS and CACTus is relatively low in 2007--2008 and 2018--2020, and higher during 2010--2013 and 2022--2025. This pattern motivates further examination of the relationship with solar activity, observation coverage, and detection behavior; it does not establish a causal explanation. MVCC comparisons are restricted to the available earlier reference period.
+Figure~\ref{fig:e12-annual-angular} shows that agreement changed considerably from year to year. Agreement with SEEDS and CACTus was lower in 2007--2008 and 2018--2020 and higher in 2010--2013 and 2022--2025. Although this variation may be related to solar activity or data coverage, testing this relationship was beyond the scope of this study.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_annual_angular.pdf}
-\caption{Annual frame-weighted angular IoU for both configurations against SEEDS, CACTus, and MVCC. Missing reference years are not plotted as zero. CACTus uses the liftoff-window proxy.}
+\caption{Angular IoU per year for both versions with SEEDS, CACTus, and MVCC. Years without catalog data are not shown.}
 \label{fig:e12-annual-angular}
 \end{figure}
 
+
+
 \section{Leading-Front Agreement}
-MVCC leading-edge comparisons cover the 2007--2014 reference period, with 111,774 candidate evaluation anchors before metric-specific exclusions. Table~\ref{tab:profile-results} summarizes the one-degree representation. Without recovery, global envelope IoU is 0.0565, whereas common-PA envelope IoU is 0.7005. The conditional overlap on shared angles is therefore substantially larger than the global agreement. However, the low front-band overlap and radial errors indicate that agreement of filled envelopes does not establish precise localization of leading fronts.
+Table~\ref{tab:profile-results} compares our front heights with MVCC front heights for 2007--2014. Without recovery, the common-PA envelope IoU was 0.7005, but the global envelope IoU was only 0.0565 and the front-band IoU was 0.0133. The MAE was 1.25 solar radii. At angles where both methods reported a front, the areas inside the fronts overlapped well. However, the two methods often reported fronts at different angles, and the front positions differed by more than one solar radius on average. With recovery, all IoU values decreased and the errors increased. The bias also changed from positive to negative, which means that the recovered fronts tend to extend farther from the Sun than the MVCC fronts.
 
 \begin{table}[htbp]
 \centering
-\caption{Full-period MVCC profile comparison at one-degree resolution. Errors are in solar radii and conditional on shared PA.}
+\caption{Comparison with MVCC front heights at one-degree resolution. Errors are in solar radii and are computed at angles where both report a front.}
 \label{tab:profile-results}
 \begin{tabular}{lrr}
 \hline
@@ -155,156 +90,95 @@ MVCC leading-edge comparisons cover the 2007--2014 reference period, with 111,77
 Global envelope IoU & 0.0565 & 0.0421\\
 Common-PA envelope IoU & 0.7005 & 0.6216\\
 Front-band IoU & 0.0133 & 0.0061\\
-Angular support IoU & 0.0637 & 0.0528\\
 Radial MAE & 1.2488 & 1.6097\\
 Radial RMSE & 1.4726 & 1.8450\\
 Radial bias & 0.5890 & $-0.7298$\\
-Global scored observations & 58,745 & 60,876\\
-Common-PA scored observations & 7,321 & 7,521\\ \hline
+\hline
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:e12-front} compares angular bin sizes of one, two, four, and eight degrees. Across these representations, recovery has lower global, common-PA, and front-band overlap and higher radial errors. The signed bias reverses from positive to negative. Because the reference-minus-estimate convention is used, this is consistent with radial overextension relative to MVCC after recovery. The scored populations differ, so the aggregate reversal is not a paired estimate of individual front displacements.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_front_agreement.pdf}
-\caption{Sensitivity of MVCC leading-front agreement to PA bin size. Radial errors are frame-weighted means of conditional per-frame errors. Bias is reference minus estimated height.}
-\label{fig:e12-front}
-\end{figure}
-
 \section{Patch Recovery Ablation}
 \label{sec:recovery-results}
-The recovery configuration adds 54 nonempty catalog records (0.21 percent) and increases event-frame records by 8.02 percent. Evaluation pixel-observations increase from 104,740,801 to 338,914,513, approximately 224 percent. The median angular width increases by approximately 17.35 degrees. These changes result from expansion of the admitted patch support and downstream segmentation, not additional upstream track births.
+Recovery added only 54 candidates (0.21 percent). However, it increased the total number of mask pixels by approximately 224 percent, from 104,740,801 to 338,914,513, and the median angular width by 17 degrees. Figure~\ref{fig:e12-recovery} shows that these larger masks do not improve agreement with the catalogs. Angular IoU with SEEDS hardly changed, and angular IoU with CACTus and MVCC decreased by approximately 9 and 17 percent. Sector-envelope IoU decreased from 0.1132 to 0.0955 with SEEDS and from 0.0515 to 0.0343 with MVCC. Dice decreased in all comparisons, and the MAE with MVCC increased from 1.25 to 1.61 solar radii. In its current form, recovery made the masks larger without improving agreement.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth,height=.65\textheight,keepaspectratio]{Figures/e12_quantitative_v1/e12_recovery_effects.pdf}
-\caption{Changes in candidate counts, event-frame counts, and evaluation pixel-observations (left), and external spatial agreement before and after recovery (right). Scored populations can differ between configurations.}
+\caption{Effect of recovery on the number of candidates, event images, and mask pixels (left), and on agreement with the catalogs (right).}
 \label{fig:e12-recovery}
 \end{figure}
 
-Figure~\ref{fig:e12-recovery} shows that support expansion does not translate into a general improvement in catalog agreement. SEEDS angular IoU remains nearly unchanged, while CACTus and MVCC angular agreement decline by approximately 9 and 17 percent, respectively. SEEDS sector-envelope IoU decreases from 0.1132 to 0.0955, and MVCC sector-envelope IoU decreases from 0.0515 to 0.0343. Event Dice also decreases for both primary event comparisons. The leading-front results indicate additional radial disagreement. These results motivate selective recovery based on stronger evidence of coherent CME motion rather than expansion alone.
-
 \section{Qualitative Evaluation}
-The selected cases illustrate the behavior of the evaluated pipeline, rather than estimate the prevalence of particular successes or failures. Candidates were screened using existing event assignments, observed duration, radial progression, recovery expansion, and reference-only observations. The images were then inspected to select informative cases and observation times. Each comparison uses archived RD images and saved segmentation products. Green and orange contours indicate the full frame-level union masks without and with recovery, respectively; dashed black contours indicate the selected event's geometric envelope, not its individual pixel mask. Reference contours are reported geometric sectors, not manual segmentation masks. CACTus sectors represent angular liftoff-window proxies. Empty reference panels distinguish unavailable data from the absence of aligned reported geometry.
+\label{sec:qualitative}
+Five cases show typical results of the pipeline: a candidate that matches both catalogs, a candidate without a catalog match, a case in which recovery helps, a CME the pipeline missed, and a candidate that lasts much too long. Each of Figures~\ref{fig:e12-case-matched}--\ref{fig:e12-case-persistent} shows the RD image, the masks without recovery (green) and with recovery (orange), the outline of the selected event (dashed black), and the catalog angular ranges (SEEDS purple, MVCC brown, CACTus yellow). Table~\ref{tab:qualitative-cases} lists the measurements of these candidates.
 
-\noindent\textbf{Detection and temporal association.}\enspace The March 7--8, 2023 candidate (lineage 2023:880) matches both CACTus and SEEDS under the primary event assignment policy. Figure~\ref{fig:e12-case-matched} shows bright material appearing and extending outward in the upper-right part of the image. The segmentation follows substantial portions of this structure, although later support becomes fragmented as the signal weakens. Other simultaneous structures appear in the union masks. This example illustrates successful association of portions of an evolving feature without implying complete front coverage.
+\begin{table}[htbp]
+\centering
+\caption{Catalog measurements of the selected cases without recovery. Width is the angular width in degrees. Front is the first and largest front height in solar radii. Speed is the fitted apparent speed in km/s.}
+\label{tab:qualitative-cases}
+\begin{tabular}{llrrrcr}
+\hline
+\textbf{Candidate} & \textbf{Category} & \textbf{Images} & \textbf{Hours} & \textbf{Width} & \textbf{Front} & \textbf{Speed}\\ \hline
+2023:880 & Matched & 19 & 9.0 & 53 & 3.0--14.3 & 217\\
+2012:2983 & No match & 20 & 9.5 & 51 & 3.7--14.1 & 243\\
+2024:1543 & No match & 14 & 6.5 & 102 & 3.8--14.3 & 331\\
+Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
+2022:3800 & Persistent & 362 & 184.0 & 12 & 5.0--14.3 & 5\\ \hline
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Matched candidate.}\enspace The candidate of March 7--8, 2023 (2023:880) matches both CACTus and SEEDS. Figure~\ref{fig:e12-case-matched} shows bright material moving outward in the upper right of the image. The mask covers large parts of this structure but breaks into pieces as the signal becomes weaker.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/A_2023_880.pdf}
-\caption{March 7--8, 2023: matched candidate 2023:880. Three selected observations show the evolving bright structure and the corresponding segmentation and reported sectors.}
+\caption{March 7--8, 2023: candidate 2023:880, matched by CACTus and SEEDS. Three images show the bright structure, our masks, and the catalog angular ranges.}
 \label{fig:e12-case-matched}
 \end{figure}
 
-\noindent\textbf{Event matching versus spatial correspondence.}\enspace The September 17, 2012 candidate (2012:2983) has no eligible CACTus or SEEDS counterpart under the primary time--PA matching policy. Nevertheless, Figure~\ref{fig:e12-case-correspondence} shows a bright outward-moving arc in the upper-left quadrant, with spatially corresponding SEEDS and MVCC geometry at selected times. The difference between event-level assignment and frame-level spatial correspondence illustrates the sensitivity of matching to event boundaries and representative parameters.
+\noindent\textbf{Candidate without an event match.}\enspace The candidate of September 17, 2012 (2012:2983) has no matching CACTus or SEEDS event. However, Figure~\ref{fig:e12-case-correspondence} shows a bright arc in the upper left, and the SEEDS and MVCC angular ranges overlap it in the displayed images. Event matching can therefore fail even when the catalogs and our mask cover the same structure.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2012_2983.pdf}
-\caption{September 17, 2012: candidate 2012:2983 illustrates spatial correspondence despite the absence of an eligible primary event match.}
+\caption{September 17, 2012: candidate 2012:2983. The catalog angular ranges overlap the candidate although no event match is found.}
 \label{fig:e12-case-correspondence}
 \end{figure}
 
-\noindent\textbf{Candidate without a primary reference counterpart.}\enspace Figure~\ref{fig:e12-case-unmatched} shows a bright, evolving structure on December 5, 2013 (2013:4222). Neither CACTus nor SEEDS has an eligible event counterpart. Inspection of their normalized primary records between December 5, 14:00 UTC and December 6, 06:00 UTC finds that their latest reported event times in this interval are 17:54 UTC on December 5, whereas the candidate's first mask is at 20:54 UTC. MVCC contains a record at 20:54 UTC with unavailable geometry. Thus this is a candidate not matched to CACTus or SEEDS, not evidence that every external catalog omitted a physical CME. At the three displayed times, SEEDS and MVCC have no aligned geometry under the report-union policy, and no CACTus proxy sector is shown. Recovery also expands into areas with comparatively weak visible structure, illustrating the potential for overextension.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2013_4222.pdf}
-\caption{December 5, 2013: candidate 2013:4222, without an eligible CACTus or SEEDS event counterpart. MVCC has a nearby event record with unavailable geometry. The recovery union expands substantially beyond the bright structures.}
-\label{fig:e12-case-unmatched}
-\end{figure}
-
-\noindent\textbf{Local benefit of recovery.}\enspace The April 26--27, 2024 candidate (2024:1543) exhibits a distinct expanding bright arc in the lower-left quadrant (Figure~\ref{fig:e12-case-recovery}). Recovery outlines more of the visibly bright arc than the configuration without recovery, despite the overall decline in aggregate reference agreement. The SEEDS frame sectors overlap parts of the structure, even though the candidate has no eligible primary event counterpart. This visual example suggests that selective recovery can be useful; it does not provide an independently measured pixel-accuracy improvement.
+\noindent\textbf{Local benefit of recovery.}\enspace The candidate of April 26--27, 2024 (2024:1543) shows an expanding bright arc in the lower left (Figure~\ref{fig:e12-case-recovery}). With recovery, the mask covers more of the visible arc, and the SEEDS angular ranges overlap parts of it. Recovery lowered agreement overall but can help in individual cases.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2024_1543.pdf}
-\caption{April 26--27, 2024: candidate 2024:1543 illustrates additional segmented support along a visible expanding arc after recovery.}
+\caption{April 26--27, 2024: candidate 2024:1543. With recovery, the mask covers more of the expanding arc.}
 \label{fig:e12-case-recovery}
 \end{figure}
 
-\noindent\textbf{Missed structures.}\enspace On March 14, 2011, fifteen consecutive QC-eligible observations contain aligned SEEDS geometry but no nonempty candidate mask without recovery. Figure~\ref{fig:e12-case-missed} shows three observations with visible bright structures and empty segmentation unions in both configurations. The reference geometry and visible evolution provide evidence of a missed structure in the final output. Recovery cannot introduce a new track when no admitted seed is available. The precise stage responsible for the omission has not been isolated in this example.
+\noindent\textbf{Missed structure.}\enspace On March 14, 2011, SEEDS reported a CME in fifteen consecutive images, but our method produced no mask. Figure~\ref{fig:e12-case-missed} shows bright structures that neither version detects. Recovery cannot help here because it only enlarges existing tracks.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/C_64856.pdf}
-\caption{March 14, 2011: reference-only observations with visible bright structures but no final segmented support in either configuration at the displayed times.}
+\caption{March 14, 2011: images with visible bright structures reported by SEEDS but not detected by either version of our method.}
 \label{fig:e12-case-missed}
 \end{figure}
 
-\noindent\textbf{Excessive temporal persistence.}\enspace The October 2022 candidate (2022:3800) contains 362 nonempty evaluation-frame records without recovery and 370 with recovery. Figure~\ref{fig:e12-case-persistent} shows a small, nearly stationary feature repeatedly enclosed by the target envelope over several days. Its appearance is consistent with an artifact-like structure, although its instrumental origin has not been independently verified. Recovery substantially extends the surrounding support. This example demonstrates that temporal persistence and a positive fitted front speed alone are insufficient to establish coherent outward propagation.
+\noindent\textbf{Excessive persistence.}\enspace The October 2022 candidate (2022:3800) lasts for 362 images over 184 hours. Figure~\ref{fig:e12-case-persistent} shows a small feature that barely moves and looks like an artifact. The event outline repeatedly includes this feature, and recovery enlarges the mask around it. Its fitted speed is only 5 km/s, but it is still labeled EXPLORATORY.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/E_2022_3800.pdf}
-\caption{October 4, 6, and 10, 2022: selected observations from the unusually persistent candidate 2022:3800. The target envelope repeatedly includes a similar nearly stationary feature.}
+\caption{October 4, 6, and 10, 2022: images of candidate 2022:3800, which lasts unusually long. The event outline repeatedly includes the same nearly stationary feature.}
 \label{fig:e12-case-persistent}
 \end{figure}
 
-\section{Illustrative Benchmark Cases}
-The following examples come from the earlier December 2010 development benchmark, rather than the full-period E12 outputs. They illustrate the interpretation of the evaluation metrics and known tracking limitations.
-
-The December 12, 2010 development case (family \texttt{20101212\_FAM\_T95}) is retained for analysis of apparent front evolution.
-
-The selected family's front retreats after its peak (Figure~\ref{fig:observed-height-time}), illustrating potential loss of outer-front support rather than necessarily physical inward motion. Development diagnostics on December 10 and 12 also suggest detection omissions and fragmented identities. Tracking cannot recover undetected evidence, and pixel refinement may further limit coverage.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.68\textwidth]{Figures/observed_height_time.pdf}
-\caption[Observed CME front radius]{Observed front radii for \texttt{20101212\_FAM\_T95}, measured from its first evaluation mask.}
-\label{fig:observed-height-time}
-\end{figure}
-
-Two contrasting frames with at least ten degrees of common support were selected: pair 462 maximizes conditional minus global IoU, and pair 288 maximizes global IoU among remaining candidates (earliest pair breaks ties). These cases are illustrative rather than representative (Table~\ref{tab:mvcc-profile-cases}, Figure~\ref{fig:mvcc-profile-overlay}).
-
-Pair 462 shares only $10^\circ$ despite our and MVCC supports of $38^\circ$ and $92^\circ$. Pair 288 shares the entire $74^\circ$ reference support. The contrast illustrates the distinction between angular coverage and radial localization, without establishing which catalog is physically correct.
-
-\begin{table}[!htbp]
-\centering
-\caption{Contrasting December profile comparisons (global frame unions).}
-\label{tab:mvcc-profile-cases}
-{
-\begin{tabular}{lrr}
-\hline
-\textbf{Measure} & \textbf{Pair 462} & \textbf{Pair 288}\\
-\hline
-Global profile region IoU & 0.0375 & 0.9035\\
-Common-PA region IoU & 0.7817 & 0.9481\\
-Front-band IoU & 0.0176 & 0.4736\\
-Angular support IoU & 0.0833 & 0.8810\\
-Our method support ($^\circ$) & 38 & 84\\
-MVCC support ($^\circ$) & 92 & 74\\
-Shared support ($^\circ$) & 10 & 74\\
-Radial MAE ($R_\odot$) & 0.6341 & 0.1931\\
-Radial RMSE ($R_\odot$) & 0.8813 & 0.2658\\
-Radial bias ($R_\odot$) & 0.5284 & 0.1427\\
-\hline
-\end{tabular}}
-\end{table}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.90\textwidth,height=.48\textheight,keepaspectratio]{Figures/mvcc_profile_overlay.pdf}
-\caption[MVCC profile comparison]{Pairs 462 (Dec. 12, 08:24 UTC; MVCC \texttt{1508.6938\_0Ac}) and 288 (Dec. 6, 21:24 UTC; \texttt{1503.2667\_0Ac}). Left: masks and HT points; middle: global envelopes; right: common-PA envelopes. Green: our; magenta: MVCC; yellow: overlap. HT display uses a north-up radial approximation.}
-\label{fig:mvcc-profile-overlay}
-\end{figure}
-
-
 \section{Discussion}
 
-\noindent\textbf{RQ1: Automated segmentation and temporal association.}\enspace The full-period experiment demonstrates that a rule-based pipeline can generate event-associated pixel masks and candidate catalogs from a long coronagraph archive without annotated training masks. The 289,878 QC-eligible observations and 25,416 nonempty reconciled candidates without recovery demonstrate retrospective processing at archive scale. These counts establish output generation rather than physical-event detection accuracy. The March 2023 example (Fig.~\ref{fig:e12-case-matched}) illustrates the association of visible outward-moving structures across observations. In contrast, the missed March 2011 structures (Fig.~\ref{fig:e12-case-missed}) and persistent October 2022 candidate (Fig.~\ref{fig:e12-case-persistent}) reveal complementary limitations: the pipeline can fail to admit visible activity, and it can also maintain an identity around nearly stationary evidence. Temporal continuity should therefore be complemented by stronger evidence of coherent outward motion.
+\noindent\textbf{RQ1.}\enspace The pipeline processed 289,878 image pairs from twenty years into 25,416 candidate events with pixel masks, without labeled training data. This shows that the method can process the full archive. It does not show that every candidate is a CME. The examples show that the pipeline can follow a moving structure over several images (Figure~\ref{fig:e12-case-matched}). They also show that it can miss a visible CME (Figure~\ref{fig:e12-case-missed}) and keep tracking a feature that does not move (Figure~\ref{fig:e12-case-persistent}). A track that lasts a long time is therefore not necessarily a CME.
 
-\noindent\textbf{RQ2: Agreement with external measurements.}\enspace The primary event and frame comparisons show limited agreement, including between the external catalogs themselves. For example, without recovery, event Dice against CACTus is 0.2276 compared with 0.2382 between CACTus and SEEDS. These values are contextual comparisons, not accuracy estimates. The regular-cadence restriction does not remove the observed differences, and supplementary comparisons also show substantial variation. The September 2012 case (Fig.~\ref{fig:e12-case-correspondence}) demonstrates that spatially corresponding structures may exist despite an absent eligible event match. The December 2013 example (Fig.~\ref{fig:e12-case-unmatched}) illustrates a visible candidate without a primary CACTus or SEEDS counterpart, while a geometry-unavailable MVCC record prevents a claim of absence from all references.
+\noindent\textbf{RQ2.}\enspace Our agreement with the catalogs was similar to their agreement with each other. Our Dice with CACTus (0.2276) was slightly lower than, but close to, the Dice between CACTus and SEEDS (0.2382). Our angular IoU with SEEDS (0.1692) was almost the same as that between SEEDS and CACTus (0.1695). Agreement with MVCC was lower, and our front positions were not precise. The September 2012 case (Figure~\ref{fig:e12-case-correspondence}) shows that event matching can fail even when the catalogs and our mask cover the same structure. The Dice values may therefore underestimate the actual agreement.
 
-Leading-front comparisons further distinguish angular coverage from radial localization. Without recovery, one-degree common-PA envelope IoU is 0.7005, but global envelope IoU is 0.0565 and front-band IoU is 0.0133. The conditional result therefore does not establish precise front location or complete morphology. These distinctions are important for future uses of the masks in kinematic estimation and three-dimensional reconstruction. Neither application is validated by the present study.
-
-\noindent\textbf{RQ3: Effect of patch recovery.}\enspace The controlled comparison holds upstream detection, tracking, and admission fixed. Recovery increases evaluation pixel-observations by approximately 224 percent while candidate counts increase by only 0.21 percent. Although the April 2024 example (Fig.~\ref{fig:e12-case-recovery}) suggests that expansion can capture more of a visible bright arc, aggregate event agreement, sector-envelope agreement, and leading-front agreement generally decline. The reversal of radial bias is consistent with overextension relative to MVCC. The December 2013 and October 2022 examples also show the incorporation of weak or potentially unrelated regions. These observations motivate selective recovery conditioned on outward-motion evidence, rather than simply relaxing local detection criteria. No independent ground truth establishes which individual recovered pixels are correct.
-
-Overall, the pipeline provides a reproducible basis for generating image-based candidate event products and diagnosing the limitations of automatic segmentation. The next methodological priority is to discriminate physically coherent moving structures from persistent or unrelated image evidence before improving the recovery and kinematic stages.
+\noindent\textbf{RQ3.}\enspace Recovery more than tripled the number of mask pixels but lowered agreement in almost every comparison. In some cases, such as the April 2024 arc (Figure~\ref{fig:e12-case-recovery}), the mask with recovery covers more of a visible CME structure than the mask without recovery. Recovery also added weak or unrelated regions, as in the October 2022 candidate. Recovery should therefore be applied only to selected tracks.
 
 \section{Limitations}
-Independent pixel-level ground truth is unavailable. Differences in catalog conventions, coverage, observation cadence, event definitions, and geometry limit interpretation. Monthly source availability and report absence are proxies rather than verified physical observing coverage. CACTus liftoff intervals do not directly measure visibility. MVCC profile units and origin follow the assumed interpretation used in the evaluation. Different scoring populations and temporal dependence preclude interpreting descriptive differences as paired statistical tests.
-
-Development observations overlap the evaluation period, and fixed heuristic settings have not undergone comprehensive sensitivity analysis. The annual boundary reconciliation is not equivalent to a proven uninterrupted full-period execution. The combined Science and Beacon archive and retrospective cadence selection do not establish operational Beacon-only performance. These limitations motivate further validation and improvements in detection, tracking, and selective recovery.
+Although this study provides a CME candidate catalog for twenty years of data, it has several limitations. First, no pixel-level ground truth is available, and the catalogs differ in coverage, event definitions, and geometry. The agreement values therefore allow comparison between methods but do not measure accuracy. Second, the images used to develop the method are part of the evaluation period, and the settings were not systematically tuned. Finally, the evaluation used archived Science and Beacon images, so it does not show how the method would perform in real time with Beacon images alone.

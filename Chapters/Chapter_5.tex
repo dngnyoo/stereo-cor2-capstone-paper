@@ -2,39 +2,36 @@
 \label{chap:experiments}
 
 \section{Evaluation Protocol}
-The experiments address the three research questions introduced in Chapter~\ref{chap:introduction}. Table~\ref{tab:rq-evaluation} connects each question to its evaluation procedure. Because independent pixel-level ground truth is unavailable for the full archive, these experiments examine algorithm behavior and agreement with published measurements rather than estimating absolute detection accuracy.
+The experiments test whether the method meets the objectives in Chapter~\ref{chap:introduction}. Table~\ref{tab:rq-evaluation} shows how each research question is evaluated.
+
+No pixel-level ground truth exists for the full archive. The existing catalogs are also imperfect. Each catalog uses its own method, and the catalogs agree with one another only partly. If they agreed completely, a new method would add little. Agreement with one catalog therefore does not measure accuracy. We evaluated the method in two steps.
+
+\noindent\textbf{Step 1: Comparison with catalog agreement (RQ2).}\enspace We measured how well the existing catalogs agree with each other and how well our method agrees with each of them, using the same matching rules and the same dates. If our agreement with the catalogs was similar to their agreement with each other, we interpreted this as evidence that our method performs about as well as the existing methods.
+
+\noindent\textbf{Step 2: Visual examination (RQ1 and RQ2).}\enspace Average agreement does not show where a method succeeds or fails. We therefore examined selected cases: candidates that the catalogs also report, candidates that they do not report, CMEs that our method misses, and typical errors.
+
+Patch recovery (RQ3) was evaluated in the same way. Recovery is useful only if it increases agreement with the catalogs. Larger masks alone do not count as an improvement.
 
 \begin{table}[htbp]
 \centering
-\caption{Relationship between research questions and evaluation procedures.}
+\caption{Research questions and how they are evaluated.}
 \label{tab:rq-evaluation}
 \begin{tabular}{p{.10\textwidth}p{.35\textwidth}p{.43\textwidth}}
 \hline
 \textbf{RQ} & \textbf{Objective} & \textbf{Evaluation}\\ \hline
-RQ1 & Generate temporally associated pixel masks & Stage-level examples, long-term processing, and candidate catalog generation.\\
-RQ2 & Assess external agreement & Event matching, frame geometry, leading-front comparisons, and reference-to-reference agreement.\\
-RQ3 & Assess patch recovery & Controlled comparison of identical upstream tracks with and without recovery.\\ \hline
+RQ1 & Produce pixel masks linked over time & Examples of each step, and processing of the twenty-year archive.\\
+RQ2 & Compare with existing catalogs & Event matching, angular overlap, front height, and agreement among the catalogs.\\
+RQ3 & Test patch recovery & The same tracks compared with and without recovery.\\ \hline
 \end{tabular}
 \end{table}
 
-Development observations included December 12, 2010, and May 3 and 10, 2024. Earlier three-month and calendar-year 2011 benchmarks provided retrospective checks and the stage-level examples in Chapter~\ref{chap:methods}. The three-month period is contained within the annual benchmark. These periods and the development observations are also contained within the full-period evaluation; they are not independent held-out test sets.
+The evaluation covers January 1, 2007, through November 28, 2026. We processed the data one year at a time. Each year also included up to two days of images from the previous year, so that the detection threshold and the tracks are not reset at the start of each year. Events that crossed a year boundary were merged. The method was developed using images from December 12, 2010, and May 3 and 10, 2024. The examples in Chapter~\ref{chap:methods} come from earlier tests on 2011 data. These periods are part of the evaluation period, so they are not independent test data.
 
-The primary evaluation spans January 1, 2007, through November 28, 2026. The observations and detector corrections follow Chapter~\ref{chap:data}, and detection, tracking, filtering, segmentation, and catalog generation follow Chapter~\ref{chap:methods}. Processing is divided into calendar-year runs with up to two preceding days of acquisition context. The causal detection history and tracking state can extend across midnight. Evaluation observations are assigned by their RD end time, and overlapping preceding context is not counted as additional evaluation observations. Event records at annual boundaries are reconciled using their recorded lineage and cross-boundary ownership evidence. This procedure reduces duplicate boundary records but does not guarantee equivalence to a single uninterrupted twenty-year run.
-
-We refer to the two configurations as \emph{Ours (without recovery)} and \emph{Ours (with recovery)}. Both use identical upstream observations, thresholds, tracking decisions, and admitted patch ownership. The former passes the admitted patches through unchanged, while the latter applies ownership-aware recovery. Only recovery and downstream segmentation and catalog stages differ. Consequently, changes in the output can be examined without changing the original track births or detection decisions.
-
-\section{Reference Catalogs and Coverage}
-CACTus provides event timing and angular measurements; SEEDS provides event records and time-resolved geometry; MVCC provides native event records and CORSET morphology for a subset, together with leading-edge measurements where available. The G\"ottingen selected-event collection provides an additional event-level comparison. Its reported PA is treated as CPA when used for matching, not as an angular-width measurement.
-
-Coverage differs by catalog and date. Evaluation therefore uses the available overlap for each comparison rather than treating the complete archive as equally observed by all references. Parsed monthly files provide a coverage proxy for CACTus and MVCC; SEEDS availability also requires a positive daily image count. Known incomplete or ambiguous reference observations are excluded where appropriate. The SEEDS event-level analysis includes a separate subset of days reporting 25--60 images to examine the effect of varying reference sampling. This range is a descriptive coverage restriction, not a validated quality threshold. The 2026 evaluation ends on November 28.
-
-Reference timestamps, position angles, widths, and heights are normalized before comparison. Position angles are circular, with 360 degrees equivalent to zero; invalid or missing geometry is not synthesized. Exact duplicate records are removed where applicable, and conflicting duplicate frame geometry is marked ambiguous. The reference catalogs differ in event definitions and measurement procedures, so agreement between them provides context for interpreting agreement with our method.
-
-The principal settings used in the evaluated pipeline are summarized in Table~\ref{tab:pipeline-parameters}; recovery-specific settings apply only to Ours (with recovery).
+We compared two versions, \emph{Ours (without recovery)} and \emph{Ours (with recovery)}. They use the same detection, tracking, and filtering results and differ only in the recovery step, so any difference between them is caused by recovery. Table~\ref{tab:pipeline-parameters} lists the main settings.
 
 \begin{table}[htbp]
 \centering
-\caption{Principal settings of the evaluated pipeline. Recovery settings apply only to Ours (with recovery).}
+\caption{Main settings of the pipeline. The recovery setting applies only to Ours (with recovery).}
 \label{tab:pipeline-parameters}
 {
 \begin{tabular}{>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}}
@@ -42,52 +39,34 @@ The principal settings used in the evaluated pipeline are summarized in Table~\r
 \textbf{Stage} & \textbf{Parameter} & \textbf{Value}\\
 \hline
 Detection & Patch side lengths & 16, 8, 4 pixels\\
-Detection & Gaussian standard deviation & 1 pixel\\
-Detection & Minimum valid fraction & 0.5\\
-Detection & Threshold history; scaled MAD multiplier & 24 h; 3\\
-Detection & Outer annulus; absolute P04 floor & 88--116 pixels; 0.5\\
-QC & Global activation; spatial variance & 0.70; 1.5\\
-Pre-tracking & Minimum component size & 8 patches\\
+Detection & Threshold history, MAD multiplier & 24 h, 3\\
+Detection & Outer ring, minimum P04 threshold & 88--116 pixels, 0.5\\
+QC & Global activation, spatial check ($Q$) & 0.70, 1.5\\
+Tracking & Minimum component size & 8 patches\\
 Tracking & Maximum birth radius & 30 pixels\\
-Tracking & Radial scale (history): $(\sigma_{\min},\alpha)$ & 8 px, 0.15\\
-Tracking & Radial scale (no history) & 12 px, 0.25\\
-Tracking & Score floor $\epsilon$ & $10^{-4}$\\
-Filtering & Minimum size; persistence & 10 patches; 3 observations\\
+Filtering & Minimum size, persistence & 10 patches, 3 images\\
 Patch recovery & PA margin per side & $5^\circ$\\
-Patch recovery & Inner radius; front margin & 16.326; 13.35 pixels\\
-Segmentation & Radial ROI & 22--122.5 pixels\\
-Segmentation & Minimum island; maximum hole & 16; 16 pixels\\
+Segmentation & Radial range & Occulter edge to field edge\\
+Segmentation & Minimum group, maximum hole & 16, 16 pixels\\
 \hline
 \end{tabular}}
 \end{table}
 
+\section{Reference Catalogs}
+CACTus reports the time and angular range of each event. SEEDS reports events and their angular range in each image. MVCC reports events, the shape of some events, and front heights. The catalogs cover different periods, so each comparison used only the dates covered by both catalogs. Missing catalog values were not filled in.
+
 \section{Agreement Metrics}
 
-\noindent\textbf{Event agreement.}\enspace The primary full-period comparison matches reported events one to one when their first reported times differ by at most 120 minutes and their circular CPA difference is at most 30 degrees. First reported time is not necessarily physical onset. Among eligible pairs, matching maximizes the number of matches and then minimizes the summed normalized time and angular discrepancy. Sensitivity comparisons vary the time tolerance to 60 or 240 minutes and the angular tolerance to 15 or 45 degrees, changing one tolerance at a time. Earlier benchmark results may additionally use time-only or angular-overlap matching; these are distinct from the primary full-period policy.
-
-For $m$ matched pairs among $n_a$ and $n_b$ evaluable events, event Dice is
+\noindent\textbf{Event agreement.}\enspace Two events from different catalogs are matched if their first reported times differ by at most 120 minutes and their CPAs by at most 30 degrees. Each event can be matched only once. For $m$ matched pairs among $n_a$ and $n_b$ events, event agreement is measured by the Dice coefficient,
 \[
 D=\frac{2m}{n_a+n_b}.
 \]
-We also retain the matched fraction of each catalog separately. A match is evidence of correspondence under the chosen policy, not proof of a shared physical identity. Unmatched candidates are not automatically false positives or missed CMEs.
+The matching first maximizes the number of matches and then minimizes the total time and angle differences. Because matching uses only the first reported time and the CPA, two different CMEs that occur close in time and direction can be matched. Conversely, the same CME can fail to match if the catalogs report its first appearance or direction differently. A match therefore does not prove that two records describe the same CME, and an unmatched record is not necessarily a false detection or a missed CME.
 
-\noindent\textbf{Frame agreement.}\enspace QC-eligible RD pair-end times define the common observation timeline. SEEDS and MVCC frame reports are aligned within 60 seconds without reusing reference timestamps. On available dates, the report-union policy treats an unmatched report as absent from the reference record, not as a verified absence of a physical CME. Unknown and ambiguous observations remain unavailable. CACTus uses its reported liftoff interval padded by 60 seconds as an angular proxy, not a measured visibility interval.
+\noindent\textbf{Frame agreement.}\enspace Frame-level comparisons were made at the time of each quality-controlled image. SEEDS and MVCC reports are matched to an image if their times differ by at most 60 seconds. If a catalog has no report for an image, it is treated as reporting no event at that time. At each image, the angular ranges of all reported events are combined. The angular intersection over union (IoU) is the angular range covered by both catalogs divided by the range covered by either. For catalogs that report heights, the same measure is computed for the area from 2.7 solar radii to the reported front (sector-envelope IoU). CACTus does not report values for each image, so its event angle is applied to all images during the reported event time. Images in which neither catalog reports an event are not scored, and images in which only one catalog reports an event receive an IoU of zero. The results were averaged over all scored images.
 
-At each observation, the angular sectors of all reported events are combined into a circular union. Angular intersection over union (IoU) measures the shared angular coverage divided by the combined angular coverage:
-\[
-\mathrm{IoU}=\frac{|\mathrm{intersection}|}{|\mathrm{union}|}.
-\]
-The same principle is applied to polar sector envelopes for catalogs with radial measurements. Each envelope extends from 2.7 solar radii to its reported front, clipped at 15 solar radii; overlapping sectors use the maximum front. This region IoU measures agreement of geometric envelopes, not agreement of actual pixel masks. CACTus is excluded from radial-region comparisons. Observations with unknown or invalid geometry and observations in which both sets are empty are excluded; a valid one-sided nonempty set receives zero overlap.
+\noindent\textbf{Front agreement.}\enspace For each one-degree position angle, our front height (the outermost mask pixel) is compared with the MVCC front height. The global envelope IoU compares the areas inside the two fronts over all angles. The common-PA envelope IoU compares them only at angles where both report a front. The front-band IoU compares narrow bands of 0.5 solar radii around each front. The mean absolute error (MAE), root mean squared error (RMSE), and bias (MVCC height minus our height) measure the differences in front height.
 
-\noindent\textbf{Leading-front profiles.}\enspace Our front height is the outermost segmented radius in each PA bin, evaluated at angular resolutions of 1, 2, 4, and 8 degrees within 2.7--15 solar radii. MVCC height--time points are interpolated to bin centers across gaps no larger than ten degrees. Their coordinate units and solar-center origin are assumed according to the interpretation used in the evaluation; this interpretation has not been independently verified. The maximum height across aligned reference events defines the reference profile. Missing exact leading-edge observations are not filled.
+\noindent\textbf{Visual examination.}\enspace We examined selected image sequences to check how candidates are tracked, how wide they are, and how recovery changes them.
 
-Global envelope IoU includes angular disagreement, whereas common-PA envelope IoU is restricted to bins supported by both profiles. Front-band IoU compares bands with a total radial width of 0.5 solar radii centered on each front. On commonly supported bins, mean absolute error (MAE), root mean squared error (RMSE), and mean signed error (bias) quantify radial disagreement. Bias is defined as reference height minus our height; a positive value means our front is lower on average. Undefined measurements remain missing.
-
-\noindent\textbf{Qualitative evaluation.}\enspace Intermediate masks and observation sequences support visual examination of candidate identity, angular extent, front position, and recovery behavior. Agreement cases, unmatched candidates, and failures are useful for understanding the limitations of the automated procedure. An unmatched example requires visual interpretation and cannot by itself establish that a reference catalog missed a real CME.
-
-\section{Aggregation and Reproducibility}
-Frame-weighted means pool scored observations, whereas day-weighted means first average scores within each date and then average the defined daily means. Event comparisons use the available common onset-date coverage. Annual summaries show temporal variation across the evaluation period. Scored denominators differ across catalog pairs and may differ between recovery configurations; aggregate differences are therefore descriptive rather than paired statistical tests.
-
-The full-period annual runs use the frozen pipeline revision \texttt{a705fb8}. Frame-sparse family-mask storage and indexed processing support extended observation periods. Saved input manifests, stage products, observation geometry, and event lineage permit reproducible comparisons without rerunning upstream stages. Boundary-control checks and selected single-frame replays test consistency on the examined cases, not all possible inputs. Processing is retrospective and uses archived observations, so runtime measurements do not establish operational Beacon latency.
-
-The principal evaluation results are reported in the following chapter. Reference-to-reference agreement provides context for interpreting our comparisons, not a ground-truth accuracy ceiling.
+All results use pipeline version \texttt{a705fb8}. The output of every step is saved, so the comparisons can be repeated without running the pipeline again.

@@ -3,9 +3,7 @@
 
 \section{Pipeline Overview}
 
-The pipeline converts north-up running-difference (RD) images into candidate CME masks with persistent identities. Each observation retains its timestamp and valid-pixel mask. A global segmentation is the union of all admitted event masks; unavailable observations are distinct from empty masks.
-
-Figure~\ref{fig:processing-pipeline} summarizes the image-based stages using a single observed frame. Observation preprocessing precedes detection; catalog measurements and external validation follow segmentation.
+The pipeline converts running-difference (RD) images into pixel masks of CME candidates and links the masks of the same candidate over time. First, it detects active regions as square patches at several scales (Section~\ref{sec:detection}) and removes unreliable images (Section~\ref{sec:frame-qc}). Next, it links the patches into tracks over time and keeps only the tracks that persist (Sections~\ref{sec:tracking} and~\ref{sec:filtering}). Patch recovery can then enlarge the tracked regions (Section~\ref{sec:patch-recovery}). Finally, the patches are converted into pixel masks (Section~\ref{sec:segmentation}). Figure~\ref{fig:processing-pipeline} shows these steps for one image. Missing images are recorded separately from images in which nothing is detected.
 
 \begin{figure}[!htbp]
 \centering
@@ -14,168 +12,106 @@ Figure~\ref{fig:processing-pipeline} summarizes the image-based stages using a s
 \label{fig:processing-pipeline}
 \end{figure}
 
-\section{Hierarchical Patch Representation}
+\section{Hierarchical Patch Detection}
+\label{sec:detection}
 
-The image is divided into aligned, non-overlapping square patches of side length $s\in\{16,8,4\}$ pixels. These coarse, intermediate, and fine levels are denoted P16, P08, and P04, respectively, where the number indicates patch side length in pixels. They form grids of $16\times16$, $32\times32$, and $64\times64$ patches, respectively. Each parent patch contains four children at the next finer level. Fine-scale ($4\times4$ pixel) patches are the operational units of tracking and ownership. Pixel masks are reconstructed only after temporal association.
+The image is divided into square patches of 16, 8, and 4 pixels per side, called P16, P08, and P04. Each patch contains four smaller patches at the next level. The P04 patches are used for tracking. A patch is used only if at least half of its pixels are valid.
 
-Patches require at least 50 percent valid pixels and a finite activity score.
-
-\section{Adaptive Patch Detection}
-
-\noindent\textbf{Smoothing and standardization.}\enspace A Gaussian filter with a one-pixel standard deviation reduces small-scale noise. The smoothing is normalized by the filtered validity mask so that invalid pixels do not artificially lower the intensity near mask boundaries. The valid smoothed pixels are then centered by their mean and divided by their population standard deviation. Frames with insufficient data or nonpositive standard deviation are unavailable.
-
-\noindent\textbf{Adaptive threshold.}\enspace Each eligible patch receives an activity score equal to the 95th percentile of the absolute standardized intensities among its valid pixels. Both brightening and dimming contribute to detection. At each scale, the threshold is estimated from all eligible raw patch scores in the preceding 24 hours:
+Each image is smoothed with a Gaussian filter of one pixel and standardized using the mean and standard deviation of its valid pixels. The activity score of a patch is the 95th percentile of the absolute standardized values of its pixels in the RD image. Because absolute values are used, a patch receives a high score whether it appears bright (positive) or dark (negative) in the RD image. A moving CME produces both a bright front and a dark region behind it, so using both signs helps to detect the whole disturbance and to track it from image to image. At each scale, the detection threshold is computed from all patch scores of the previous 24 hours:
 \begin{equation}
 T=\mathrm{median}+3\times1.4826\times\mathrm{MAD},
 \label{eq:t24}
 \end{equation}
-where MAD is the median absolute deviation from the historical median. This robust estimate adapts to recent activity without including the current frame. Raw scores enter the history after processing, even for frames later rejected by activity-based QC. Detection requires 24 hours of elapsed acquisition context and a nonempty finite history at each scale.
+where the median and the median absolute deviation (MAD) are computed over these 24 hours. The threshold therefore follows recent activity and does not use the current image. Detection starts only after 24 hours of images are available.
 
-\noindent\textbf{Coarse-to-fine detection.}\enspace A patch activates only when its score exceeds the threshold at its own scale and its immediate parent is active. Detection proceeds from P16 to P08 to P04 without expansion into neighboring parents.
-
-For frames passing the preliminary global activation check described below, a frame-specific background floor is calculated from the eligible P04 scores in an outer annulus. The annulus uses patch centers measured relative to the fixed raster center $(128,128)$, with radii from 88 to 116 pixels. If at least three eligible samples are available, their 95th percentile defines $F_k$. The effective P04 threshold is the largest of the historical threshold, the available outer-annulus percentile, and 0.5. A fine patch must exceed this threshold and have an active P08 parent. The annulus provides an empirical background proxy rather than an independent noise measurement.
-
-Figure~\ref{fig:observed-patch-detection} illustrates coarse-to-fine detection and the removal of small components before tracking. P16, P08, and preliminary P04 activation are replayed using the original detector functions and archived thresholds. The replay reproduces the archived preliminary activation fraction and final P04 mask. In this observation, the hierarchy yields 14 P16, 40 P08, and 124 P04 patches. The final P04 mask retains 124 patches, of which 117 enter tracking.
+Detection goes from large to small patches. A patch is detected only if its score exceeds the 24-hour threshold and the larger patch that contains it is also detected. This gives a preliminary set of P04 patches (Figure~\ref{fig:observed-patch-detection}d), which is used for the first quality check in Section~\ref{sec:frame-qc}. In images that pass this check, the P04 threshold is then raised to the largest of three values: the 24-hour threshold, the background level of the current image, and 0.5. The background level is the 95th percentile of the P04 scores in a ring 88--116 pixels from the image center, near the outer edge of the field of view. This prevents noise from being detected when the current image is noisier than the previous 24 hours (Figure~\ref{fig:observed-patch-detection}e). Finally, groups of fewer than eight connected P04 patches are removed (Figure~\ref{fig:observed-patch-detection}f). In the image of Figure~\ref{fig:observed-patch-detection}, 14 P16, 40 P08, and 124 P04 patches are detected.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=1.0\textwidth]{Figures/empirical_v7/observed_patch_detection.pdf}
-\caption[Adaptive patch detection]{Patch detection on October 5, 2011, 04:54 UTC (three-month evaluation, pair 1617). Red boxes mark active patches at each scale. Panels (b)--(d) show the replayed hierarchy before the P04 background floor, panel (e) shows the verified final detection, and panel (f) shows the tracking input. The fixed RD range is $\pm600$ DN/s.}
+\includegraphics[width=1.0\textwidth]{Figures/patch_detection_v2/observed_patch_detection.pdf}
+\caption[Adaptive patch detection]{Patch detection for the image at 04:54 UTC on October 5, 2011. (a) RD image. (b) P16 and (c) P08 patches detected with the 24-hour threshold. (d) Preliminary P04 patches, used for the first quality check. (e) Background ring 88--116 pixels from the image center. The P04 threshold is the largest of the 24-hour threshold, the ring background level, and 0.5. In this image, the 24-hour threshold is the largest, so no patches are removed at this step. (f) Tracking input. Gray boxes mark small groups of fewer than eight patches that are removed.}
 \label{fig:observed-patch-detection}
 \end{figure}
 
 \section{Frame Quality Control}
+\label{sec:frame-qc}
 
-\noindent\textbf{Global activation.}\enspace Before applying the P04 background floor, the detector measures $g_k$, the fraction of eligible P04 patches activated by the preliminary hierarchy. If $g_k\ge0.70$, the observation is rejected as global activation. This prevents the background floor from concealing a widespread response.
-
-\noindent\textbf{Spatial QC.}\enspace The second check distinguishes concentrated activity from a nearly uniform response. For each eligible P16 patch, retain the positive difference between its activity score and threshold, clipping positive excesses at their 95th percentile. Divide the P16 grid into nonoverlapping $4\times4$ tiles and average the clipped excesses, including zeros, in tiles with at least four eligible patches. Divide the variance of these tile averages by the square of their mean. This statistic, denoted $Q$, is small for spatially uniform activity. If it is defined and below 1.5, the frame is rejected. It requires at least two contributing tiles and a mean above $10^{-10}$; undefined values do not trigger rejection. Diffuse physical events may also be rejected.
-
-Unavailable observations are stored with explicit status and sentinel values rather than interpreted as valid empty detections. Before tracking, eight-connected components containing fewer than eight P04 patches are removed from valid frames. The remaining components are relabeled without changing their patch scores.
-
-Figure~\ref{fig:observed-frame-qc} illustrates both rejection rules. The accepted observation has preliminary activation of 4.0 percent and $Q=5.592$. The global-activation example has 82.7 percent preliminary activation, so spatial QC is not applied. The spatial-rejection example has only 6.7 percent preliminary activation but $Q=1.340$, below the 1.5 threshold. The heatmaps show tile excess divided by the mean tile excess, using a common color scale; the variance of these relative tile weights equals $Q$. The replayed activation fractions and evaluated spatial statistics agree with the archived diagnostics.
+Two checks remove whole images in which activity covers the entire image. First, an image is rejected if at least 70 percent of its preliminary P04 patches are detected. Second, a spatial check measures whether activity is concentrated in some areas or spread evenly. For each P16 patch, we take the amount by which its score exceeds the threshold, or zero if it does not. A patch with a stronger signal therefore counts more than a patch that only just exceeds the threshold. To keep a few very strong patches from dominating, these amounts are capped at their 95th percentile. The amounts are then averaged within blocks of $4\times4$ P16 patches. $Q$ is the variance of these block averages divided by the square of their mean. When signals of similar strength are spread evenly over the whole image, the block averages are similar and $Q$ is small. Such images, which usually reflect image-wide brightness changes or noise, are rejected if $Q<1.5$. This check can also reject some wide CMEs. Figure~\ref{fig:observed-frame-qc} shows an accepted image ($Q=5.592$), an image rejected because 82.7 percent of its patches are detected, and an image rejected because $Q=1.340$ although only 6.7 percent of its patches are detected.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.90\textwidth,height=.64\textheight,keepaspectratio]{Figures/empirical_v7/observed_frame_qc.pdf}
-\caption[Frame quality control]{Frame quality control in the three-month evaluation. Columns show the accepted October 5 observation, global rejection on November 21, and spatial rejection on November 8, 2011. Rows show RD, preliminary P04 activation, and relative tile weights where spatial QC is applied. All RD panels use $\pm600$ DN/s.}
+\caption[Frame quality control]{Frame quality control in the three-month evaluation. Columns show the accepted October 5 observation, global rejection on November 21, and spatial rejection on November 8, 2011. Rows show the RD image, preliminary P04 patches, and the block averages of the capped excess, divided by their mean, where the spatial check is applied. All RD panels use $\pm600$ DN/s.}
 \label{fig:observed-frame-qc}
 \end{figure}
 
-
-\newpage
 \section{Patch Tracking}
+\label{sec:tracking}
 
-\noindent\textbf{Candidate selection.}\enspace Patch tracking links eight-connected P04 components across observations. A component is described by its minimum and maximum patch-center radii, circular mean position angle (CPA), and smallest enclosing angular span. Let $U$ be the previous observed track mask and $V$ the current component. Angular differences use the shortest signed circular difference $\delta(a,b)$.
-
-A candidate must overlap $U$, touch its eight-neighbor dilation, or satisfy all three geometry checks: its CPA lies within the track's angular ROI plus $5^\circ$; its minimum radius is no more than 30 pixels beyond the previous front; and its maximum radius is no more than 8 pixels inside the previous minimum radius.
-
-\noindent\textbf{Tracking score.}\enspace The candidate score combines spatial continuity $C$, angular consistency $A$, kinematic consistency $K$, and detection confidence $D$:
+Tracking links groups of connected P04 patches, called components, from one image to the next. Each component is described by its central position angle (CPA), angular width, and inner and outer radii. A component can continue a track if it overlaps or touches the track's mask in the previous image. It can also continue a track if its CPA is within the track's angular range plus $5^\circ$, its inner edge is at most 30 pixels beyond the track's previous front, and its outer edge is at most 8 pixels inside the track's previous inner edge. Each possible continuation receives a score that combines spatial continuity $C$, angular consistency $A$, motion consistency $K$, and detection strength $D$ (Table~\ref{tab:tracking-score}):
 \begin{equation}
 S=(CAKD)^{1/4}.
 \label{eq:nr-score}
 \end{equation}
-The implementation evaluates this geometric mean in log space. The terms are bounded positive quantities, not calibrated probabilities.
+The four terms are positive values between 0 and 1, not probabilities. The motion term predicts the front position from the track's last two images.
 
-Table~\ref{tab:tracking-score} summarizes the four score terms.
 \begin{table}[htbp]
 \centering
-\caption[Tracking score terms]{Tracking score terms and their calculation.}
+\caption[Tracking score terms]{Tracking score terms.}
 \label{tab:tracking-score}
 {
 \begin{tabular}{>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.67\textwidth}}
 \hline
-\textbf{Term} & \textbf{Calculation}\\ \hline
-Spatial continuity ($C$) & Highest for direct overlap (Dice-based); lower for adjacent patches; decreases with patch-grid distance otherwise.\\
-Angular consistency ($A$) & Gaussian decay with circular CPA difference. Angular scale is half the ROI half-width, bounded to $12^\circ$--$30^\circ$.\\
-Kinematic consistency ($K$) & Gaussian decay with error from predicted front radius. Velocity uses the last two observed states, bounded to 0--0.025 pixels/s; default 0.005 pixels/s.\\
-Detection confidence ($D$) & Increases from 0.5 toward 1 with median patch activity above the effective threshold.\\ \hline
+\textbf{Term} & \textbf{Meaning}\\ \hline
+Spatial continuity ($C$) & Highest for overlap, lower for touching patches, and decreasing with distance.\\
+Angular consistency ($A$) & Decreases as the CPA difference between the component and the track increases.\\
+Motion consistency ($K$) & Decreases as the difference between the observed and predicted front increases.\\
+Detection strength ($D$) & Increases with patch activity above the threshold.\\ \hline
 \end{tabular}}
 \end{table}
 
-Kinematic consistency decreases with the squared error between the predicted and observed front radii, using a Gaussian kernel. The radial tolerance increases with predicted radius and is relaxed for tracks without velocity history. Angular and kinematic terms and the non-contact spatial score use a positive floor of $10^{-4}$. Tracking confidence uses the order statistic at index 14 of the 16 absolute standardized pixel entries, rather than the detector's interpolated valid-only percentile. Missing confidence defaults to 0.5. The tolerance and floor settings are heuristic, not calibrated uncertainties.
+Each detected patch belongs to at most one track. Tracks with higher scores choose their components first. If several tracks claim the same component, a track that overlaps it has priority. If several tracks overlap it, each patch of the component goes to the track that is closest in position angle, adjusted for the track's angular width and score. A component that no track claims starts a new track if its innermost patch is within 30 pixels of the image center.
 
-\noindent\textbf{Patch assignment.}\enspace When multiple tracks claim one component, direct temporal overlap takes priority over non-overlapping claims. If exactly one claimant has direct overlap, it wins. If none has direct overlap, the highest normalized score wins, with smaller track ID resolving ties. If multiple claimants directly overlap, the component is partitioned patch by patch.
-
-When several tracks directly overlap the same component, each patch is assigned to the track with the smallest circular angular distance to its tracked CPA, divided by the product of its previous angular span (with a configured lower bound) and component score. This favors angular proximity and stronger track evidence. Ties favor higher scores and then smaller track IDs. Disconnected fragments are reduced to the subcomponent with greatest previous-mask overlap, and its evidence score is recomputed.
-
-Tracks are processed in descending order of their best remaining candidate score, and candidates within each track are likewise processed in score order. Already assigned patches cannot be assigned again. Continuity checks require temporal contact or compatible angular and radial geometry. Multiple accepted components may belong to a single track. The resulting integer ownership raster assigns at most one track ID to each active patch, distinguishing spatial connected-component labels from persistent event identities.
-
-Figure~\ref{fig:observed-patch-assignment} illustrates persistent ownership for two simultaneously observed tracks over three consecutive observations. Their patch counts increase from 75 to 106 (T405) and from 11 to 26 (T406). This illustrates temporal identity maintenance, not a verified shared-component contest or independently established physical event identities.
+After each image, the track's CPA is updated by exponential smoothing, and its angular range is centered on the new CPA. A track ends when it receives no component in a usable image, when an image is rejected by quality control, or when the time gap between usable images exceeds 75 minutes. Figure~\ref{fig:observed-patch-assignment} shows the tracks in three consecutive images.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{Figures/empirical_v7/observed_patch_tracking.pdf}
-\caption[Patch tracking]{Two persistent tracks on October 5, 2011, 04:24--05:24 UTC (three-month evaluation). Columns show RD, tracked patches, and final pixels without recovery expansion. Track labels and colors identify the same tracked regions across observations.}
+\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{Figures/patch_tracking_v2/observed_patch_tracking.pdf}
+\caption[Patch tracking]{Tracking in three consecutive images on October 5, 2011. (a)--(c) Patches assigned to tracks T2872 (orange), T2877 (green), and T2878 (magenta). Each structure keeps the same track ID. T2877 grows from 75 to 106 patches and T2878 from 11 to 26 patches. T2872 has no patches at 05:24 UTC, so its track ends. (d) Track footprints at the three times, from light (04:24 UTC) to dark (05:24 UTC), drawn on the 05:24 UTC RD image.}
 \label{fig:observed-patch-assignment}
 \end{figure}
 
-\noindent\textbf{Track updates.}\enspace After continuation assignments, unclaimed patches are relabeled into eight-connected components. A new track is initialized only when its minimum patch-center radius is at most 30 pixels. Its initial CPA and angular span determine the adaptive region of interest.
-
-After an observed update, the ROI is centered on the observed CPA, with half-width equal to the larger of the configured minimum and half the observed span plus padding. The tracked CPA is updated by circular exponential smoothing. The observed front is accepted if its displacement is at least $-4$ pixels; otherwise the previous front is retained as a prediction, without removing the assigned patches.
-
-The evaluated configuration terminates tracks on global-activation or spatial-QC boundaries. Other unavailable observations do not increment the missed-frame count; a sufficiently long gap between usable observations terminates active tracks. A usable observation without accepted components increments the missed-frame count, with termination at the configured limit of one in the evaluated configuration. Such a state carries no observed ownership.
-
 \section{Track Filtering}
+\label{sec:filtering}
 
-The tracker already permits multiple components per identity. The evaluated association stage therefore maps each track to one candidate family, without merging separate tracks. The birth-radius filter requires the first observed minimum radius to be at most 30 pixels. This image-plane criterion does not locate the physical solar source.
-
-Let $U_{f,k}$ denote the observed patches of family $f$ at manifest position $k$. Admission requires a qualifying birth and at least ten patches in each of three consecutive manifest positions. Predicted-only states do not count. Missing cadence slots are not inserted; termination rules separately govern gaps.
-
-Once admitted, a family retains its observed ownership history, including observations that do not individually meet the ten-patch criterion. The persistence filter selects family identities rather than trimming their masks to only size-qualified frames.
-
-The distinction between the eight-patch pre-tracking component filter and the ten-patch family persistence rule is intentional. The former operates on spatial components independently, whereas the latter evaluates the observed union of an associated identity over time.
+A track is kept as a candidate event, called a family, only if it starts within 30 pixels of the image center and has at least ten patches in each of three consecutive images. This test decides which tracks are kept. It does not remove individual images from a kept track, so images in which the track has fewer than ten patches, such as when the CME first appears or fades, are also kept in the catalog.
 
 \section{Patch Recovery}
 \label{sec:patch-recovery}
 
-Two configurations share the same detection, tracking, and filtering stages. The full pipeline uses patch recovery to expand the observed support of admitted tracks using local evidence. The ablation without recovery retains the admitted patch masks unchanged. Recovery does not initiate new tracks or generate predicted-only observations.
-
-\noindent\textbf{Local evidence and search region.}\enspace For an observed admitted track, its original owned P04 patches are immutable seeds. The angular search sector is the smallest enclosing PA arc of the preceding finalized recovered support, expanded by $5^\circ$ at each end. At the first observation the current observed PA bounds initialize the sector. The radial search interval extends from 16.326 pixels to the predicted front plus 13.35 pixels. With two preceding observed fronts, prediction extrapolates the last displacement at nonnegative velocity; with one preceding observation it uses that front, and otherwise it uses the current tracked front. The implementation uses pair-index differences at nominal half-hour cadence rather than actual elapsed timestamps for this recovery prediction.
-
-Within the angular sector, the cached smoothed intensities are standardized using their median and $1.4826$ times the median absolute deviation. When the deviation is zero, the sample standard deviation is used instead; a scale floor of $10^{-4}$ is imposed. With fewer than two finite samples the location and scale default to zero and one. Local standardized values outside the sector are zero.
-
-A candidate P04 patch must lie within the search region by its center, have at least half of its pixels valid, exceed the original causal P04 threshold $T_{k,4}$ in its valid-pixel absolute local 95th percentile, and have a strictly positive mean cached global standardized value across its pixel block. The recovery score uses the causal threshold rather than the final outer-annulus floor. Any patch originally owned by another track, including a non-admitted track, is excluded. Eight-connected propagation from the original seeds through the eligible candidate mask produces a provisional proposal.
-
-\noindent\textbf{Joint ownership allocation.}\enspace All admitted observed tracks propose their expansions before any contested patch is assigned. A patch with only one claimant is assigned to that claimant. For an unowned patch with multiple claimants, the selected track minimizes the circular distance from its patch PA to the preceding tracked CPA divided by the preceding observed angular span, with a minimum span of $8^\circ$. The current tracked CPA and minimum span are used when prior observations are unavailable. Ties favor the smaller track ID. Unlike tracking allocation, this recovery allocation does not include the component tracking score.
-
-After allocation, eight-connected propagation from each track's original seeds removes any newly disconnected fragments without reassignment. The smallest enclosing PA arc of the finalized valid pixel support updates the angular history. Thus the recovered masks preserve original admitted ownership and have no inter-track overlap. The global recovered support $E_k$ is the union of these finalized family masks $E_{f,k}$. In the configuration without recovery $E_{f,k}=U_{f,k}$ instead.
-
-Figure~\ref{fig:observed-recovery} illustrates recovery at the annual evaluation observation used in Fig.~\ref{fig:processing-pipeline}. The original 117 patches are preserved and 111 are added; final pixel support increases from 1,254 to 2,782 pixels. The additional support is an algorithmic proposal, not independently verified CME material. Expansion can incorporate weak or unrelated structures and propagate angular overestimation into subsequent frames.
+Patch recovery enlarges the families by adding nearby patches. A track keeps all of its own patches and gains neighboring P04 patches that meet four conditions. First, they lie within the track's angular range in the previous image, widened by $5^\circ$ on each side, and inside its predicted front plus a margin. Second, they exceed the detection threshold when brightness is standardized within this angular range. Third, their average standardized brightness change is positive. Fourth, they do not belong to another track. If two or more tracks try to add the same patch, the patch goes to the track whose central position angle (CPA) is closest to that of the patch, measured relative to the track's angular width. Added pieces that are not connected to the track's original patches are removed. Recovery does not create new tracks, and tracks do not overlap. We evaluated the pipeline with and without this step. Figure~\ref{fig:observed-recovery} shows recovery for the image in Figure~\ref{fig:processing-pipeline}. The 117 original patches are kept, 111 are added, and the mask grows from 1,254 to 2,782 pixels. The added patches are not verified and may include weak or unrelated structures.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/recovery_v2/observed_recovery.pdf}
-\caption[Patch recovery]{Recovery on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Red outlines identify original support; green outlines identify additions. Panels compare the filtered, added, and combined patch masks and the corresponding pixel masks without and with recovery.}
+\includegraphics[width=\textwidth]{Figures/recovery_v3/observed_recovery.pdf}
+\caption[Patch recovery]{Patch recovery for the image at 04:54 UTC on October 5, 2011. (a) RD image. (b) Patches of the three tracks without recovery (117 patches). (c) Recovery search region of each track (dashed), with its position-angle range, and the patches added by recovery (light fill). (d) Patches with recovery (228 patches). (e) Segmentation without recovery (1,254 pixels). (f) Segmentation with recovery (2,782 pixels). T2872 has no positive pixels and therefore no segmented mask.}
 \label{fig:observed-recovery}
 \end{figure}
 
 \section{Pixel Segmentation}
+\label{sec:segmentation}
 
-Each recovered P04 patch expands to its $4\times4$ pixel block. The pixel region of interest retains only valid pixels within the WCS-derived radial range of 22--122.5 pixels. Within this region, pixels with positive cached standardized running differences form the initial core. The tracking cache uses the same conceptual smoothing and standardization as detection but its own numerical precision.
-
-Eight-connected islands smaller than 16 pixels are discarded. Binary hole filling identifies enclosed holes, and only eight-connected holes of at most 16 pixels are filled. The result is restricted again to the original pixel region of interest. Each family mask is obtained by intersecting the final global mask with that family's expanded patch support.
-
-Island filtering is thus performed globally before assigning pixels to individual families, not independently for each family. The final masks represent positive difference structures associated with admitted patch regions; they are not filled physical CME envelopes and may omit faint or negative-difference structures. Apparent morphology and kinematics are derived separately from these masks as described in the catalog measurement section.
-
-Figure~\ref{fig:observed-pixel-segmentation} shows each intermediate operation for the same annual observation. The 228 recovered patches yield 3,607 eligible pixels, of which 2,779 have positive cached standardized values. Island filtering removes nine pixels and hole filling adds twelve, leaving 2,782 pixels. The single-frame replay uses the original float32 tracking-cache computation and WCS geometry; its final mask is exactly equal to the archived segmentation.
+Each patch is expanded to its $4\times4$ pixels, and only valid pixels between the occulter edge and the outer edge of the field of view are kept. Among these, pixels whose standardized running difference is positive form the mask. Isolated groups of fewer than 16 pixels are removed, and holes of up to 16 pixels are filled. These steps are applied to the combined mask of all tracks, which is then divided among the tracks according to their patches. Pixel segmentation keeps only positive values because, in an RD image, positive values mark material that is present in the current image but not in the previous one, which is where the CME is now. The mask therefore gives the current front position and position angle of the CME, which are used for the catalog measurements. Negative values mostly mark where material was in the previous image, so including them would place the front behind its current position. As a result, the masks show the brightening part of a CME and can miss faint or darkening parts. Figure~\ref{fig:observed-pixel-segmentation} shows each step for the same image. The 228 patches contain 3,607 valid pixels, and 2,779 of them are positive. Removing small groups deletes 9 pixels and filling holes adds 12, which gives 2,782 pixels.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.96\textwidth]{Figures/annual_pipeline_v1/observed_pixel_segmentation.pdf}
-\caption[Pixel segmentation]{Island-first segmentation on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, recovered patches, eligible pixel ROI, positive standardized core, retained islands, and final support. Black outlines in panels (c)--(e) mark the combined pixel masks before track-level attribution. In the last panel, track-colored outlines mark final support and yellow outlines mark the 12 filled pixels.}
+\caption[Pixel segmentation]{Island-first segmentation on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, recovered patches, eligible pixel ROI, positive standardized core, retained islands, and final support. Panels (c)--(e) show the combined mask of all tracks in black. In the last panel, outlines use the track colors and yellow marks filled pixels.}
 \label{fig:observed-pixel-segmentation}
 \end{figure}
 
-
-
 \section{CME Measurements}
 \label{chap:catalog}
-Each admitted family with nonempty masks yields an event ID comprising its first-mask UTC date and family identity. Its first/last timestamps and observed-frame count describe observed support, not physical lifetime. For end-image apparent solar radius $\alpha_k$ (arcsec) and mean isotropic target WCS pixel scale $s$ (arcsec/pixel), $q_k=\alpha_k/s$. The scales must agree within relative tolerance $10^{-5}$ and FITS timestamps within one second of the manifest.
+Each family with at least one mask becomes a catalog event. For each image, the catalog records the number of mask pixels, the front height, and the CPA and angular width of the smallest arc that contains the mask. The front height is the largest distance of any mask pixel from the Sun center, converted to solar radii using the apparent solar radius in the FITS header. The CPA and width of an event are taken from its image with the most pixels, and the event height is its largest front height. The apparent speed is the slope of a straight line fitted to the front height over time, computed for events observed in at least three images. A speed is labeled EXPLORATORY if the front moves outward (positive slope) and the line fits the data reasonably well ($R^2\ge0.5$). All other speeds are labeled LOW CONFIDENCE. These speeds are measured in the image plane. They are not corrected to the true 3D speed and have no uncertainty estimate.
 
-For nonempty pixel support $P_{f,k}$, count $N_{f,k}=|P_{f,k}|$ and height $h_{f,k}=\max_{p\in P_{f,k}}r(p)/q_k$. The shortest circular arc enclosing pixel PAs determines midpoint CPA and width. A single PA has zero width. Representative event CPA and width come from the largest-pixel frame (earliest tie); maximum height and cumulative pixel-observations summarize full history. Validation instead uses the union of frame sectors.
-
-Apparent speed is the ordinary least-squares slope of front height (converted using 695,700 km per solar radius) against elapsed seconds. Fits require at least three distinct observed timestamps. Positive slopes with finite $R^2\ge0.5$ are flagged EXPLORATORY; other available fits are LOW CONFIDENCE. No acceleration, deprojection, or calibrated uncertainty is provided.
-
-The output catalog contains event-level and frame-level measurements, apparent kinematics, and observation geometry. Source provenance and boundary flags are retained to support reproducibility and identify potentially incomplete event histories.
-
-Table~\ref{tab:pipeline-parameters} summarizes principal settings. Patch dimensions, activity thresholds, QC cutoffs, tracking tolerances, persistence requirements and morphological size limits are fixed algorithmic design choices. The adaptive threshold is computed from preceding observations, but its multiplier and history duration are fixed. No comprehensive parameter sensitivity analysis establishes an optimal configuration.
+Table~\ref{tab:pipeline-parameters} lists the main settings. They are fixed and were not systematically tuned.
