@@ -1,4 +1,6 @@
 # Manuscript instructions
+- Communicate with the user in Korean only, in every reply; never switch to English.
+
 
 - Complete the GSU MS capstone first; adapt to ApJS later.
 - Write concise academic English. Preserve GSU formatting and original template history.
