@@ -136,7 +136,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \label{fig:e12-case-matched}
 \end{figure}
 
-\noindent\textbf{Candidate without an event match.}\enspace The candidate of September 17, 2012 (2012:2983) has no matching CACTus or SEEDS event. However, Figure~\ref{fig:e12-case-correspondence} shows a bright arc in the upper left, and the SEEDS and MVCC angular ranges overlap it in the displayed images. Event matching can therefore fail even when the catalogs and our mask cover the same structure.
+\noindent\textbf{Candidate without an event match.}\enspace The candidate of September 17, 2012 (2012:2983) has no matching CACTus or SEEDS event. However, Figure~\ref{fig:e12-case-correspondence} shows a bright arc in the upper left, and the SEEDS and MVCC angular ranges overlap it in the displayed images. Both catalogs report an event in almost the same direction (CACTus $45^\circ$, SEEDS $49^\circ$, within $3^\circ$ of our CPA), but at 02:54 UTC, 150 minutes after our first mask at 00:24 UTC. The pair fails only the 120-minute time limit. Event matching can therefore fail even when the catalogs and our mask cover the same structure, because the catalogs define the event time differently.
 
 \begin{figure}[!htbp]
 \centering
@@ -154,7 +154,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \label{fig:e12-case-recovery}
 \end{figure}
 
-\noindent\textbf{Missed structure.}\enspace On March 14, 2011, SEEDS reported a CME in fifteen consecutive images, but our method produced no mask. Figure~\ref{fig:e12-case-missed} shows bright structures that neither version detects. Recovery cannot help here because it only enlarges existing tracks.
+\noindent\textbf{Missed structure.}\enspace On March 14, 2011, SEEDS reported a CME in fifteen consecutive images, but our method produced no mask. Figure~\ref{fig:e12-case-missed} shows bright structures that neither version detects. We replayed the detection step to find the cause. From 05:24 UTC, a small, very bright spot appears near PA $281^\circ$ and 14.5 solar radii. Because each image is standardized by its own mean and standard deviation, this spot raises the standard deviation to about 17 times a robust estimate based on the MAD, compared with about 1.5 times on the previous day. From 06:54 UTC, the highest P16 score inside the SEEDS angular range is only 0.60--1.31, below the thresholds of 2.6--4.0. When the images are standardized with the median and MAD instead, the CME exceeds the threshold in all 18 images with SEEDS ranges between 05:24 and 14:24 UTC. We did not test this change on the full archive. Recovery cannot help here because it only enlarges existing tracks.
 
 \begin{figure}[!htbp]
 \centering
@@ -163,7 +163,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \label{fig:e12-case-missed}
 \end{figure}
 
-\noindent\textbf{Excessive persistence.}\enspace The October 2022 candidate (2022:3800) lasts for 362 images over 184 hours. Figure~\ref{fig:e12-case-persistent} shows a small feature that barely moves and looks like an artifact. The event outline repeatedly includes this feature, and recovery enlarges the mask around it. Its fitted speed is only 5 km/s, but it is still labeled EXPLORATORY.
+\noindent\textbf{Excessive persistence.}\enspace The October 2022 candidate (2022:3800) lasts for 362 images over 184 hours. Figure~\ref{fig:e12-case-persistent} shows a small feature that barely moves and looks like an artifact. The event outline repeatedly includes this feature, and recovery enlarges the mask around it. Its fitted speed is only 5 km/s, but it is still labeled EXPLORATORY. The tracking records show why the track did not end. In 78 percent of its images, the front moved by less than one pixel. The motion term $K$ compares the observed front with the predicted front, and the predicted speed cannot be negative, so a front that does not move matches its prediction. $K$ was 1 for 70 percent of the accepted links.
 
 \begin{figure}[!htbp]
 \centering
