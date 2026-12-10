@@ -110,7 +110,7 @@ Recovery added only 54 candidates (0.21 percent). However, it increased the tota
 
 \section{Qualitative Evaluation}
 \label{sec:qualitative}
-Five cases show typical results of the pipeline: a candidate that matches both catalogs, a candidate without a catalog match, a case in which recovery helps, a CME the pipeline missed, and a candidate that lasts much too long. Each of Figures~\ref{fig:e12-case-matched}--\ref{fig:e12-case-persistent} shows the RD image, the masks without recovery (green) and with recovery (orange), the outline of the selected event (dashed black), and the catalog angular ranges (SEEDS purple, MVCC brown, CACTus yellow). Table~\ref{tab:qualitative-cases} lists the measurements of these candidates.
+Six cases show typical results of the pipeline: a candidate that matches both catalogs, a candidate without a catalog match, a candidate that the catalogs do not list, a case in which recovery helps, a CME the pipeline missed, and a candidate that lasts much too long. Each of Figures~\ref{fig:e12-case-matched}--\ref{fig:e12-case-persistent} shows the RD image, the masks without recovery (green) and with recovery (orange), the outline of the selected event (dashed black), and the catalog angular ranges (SEEDS purple, MVCC brown, CACTus yellow). Table~\ref{tab:qualitative-cases} lists the measurements of these candidates.
 
 \begin{table}[htbp]
 \centering
@@ -122,6 +122,7 @@ Five cases show typical results of the pipeline: a candidate that matches both c
 2023:880 & Matched & 19 & 9.0 & 53 & 3.0--14.3 & 217\\
 2012:2983 & No match & 20 & 9.5 & 51 & 3.7--14.1 & 243\\
 2024:1543 & No match & 14 & 6.5 & 102 & 3.8--14.3 & 331\\
+2026:2638 & Not in catalogs & 9 & 4.0 & 85 & 4.2--12.9 & 441\\
 Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 2022:3800 & Persistent & 362 & 184.0 & 12 & 5.0--14.3 & 5\\ \hline
 \end{tabular}
@@ -143,6 +144,15 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2012_2983.pdf}
 \caption{September 17, 2012: candidate 2012:2983. The catalog angular ranges overlap the candidate although no event match is found.}
 \label{fig:e12-case-correspondence}
+\end{figure}
+
+\noindent\textbf{Candidate not in the catalogs.}\enspace On August 9, 2026, a bright structure moves outward in the upper left over four hours (2026:2638, Figure~\ref{fig:e12-case-uncataloged}). Its front rises from 4.2 to 12.9 solar radii and moves farther out in each of its nine images. Neither CACTus nor SEEDS lists any event within 19 hours of our first mask, although both list other events within two days. MVCC does not cover 2026. The structure looks like an outward-moving CME, but we did not confirm this independently.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=.69\textheight,keepaspectratio]{Figures/e12_qualitative_final_v1/B_2026_2638.pdf}
+\caption{August 9, 2026: candidate 2026:2638, which neither CACTus nor SEEDS lists. The mask follows a bright structure that moves outward in the upper left.}
+\label{fig:e12-case-uncataloged}
 \end{figure}
 
 \noindent\textbf{Local benefit of recovery.}\enspace The candidate of April 26--27, 2024 (2024:1543) shows an expanding bright arc in the lower left (Figure~\ref{fig:e12-case-recovery}). With recovery, the mask covers more of the visible arc, and the SEEDS angular ranges overlap parts of it. Recovery lowered agreement overall but can help in individual cases.
