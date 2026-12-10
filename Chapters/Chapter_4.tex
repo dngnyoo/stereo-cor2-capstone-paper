@@ -8,7 +8,7 @@ The pipeline converts running-difference (RD) images into pixel masks of CME can
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=1.0\textwidth]{Figures/annual_pipeline_v1/processing_pipeline.pdf}
-\caption[Processing pipeline]{Processing pipeline on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, detection, tracking, filtering, patch recovery, and pixel segmentation. Track colors are preserved after assignment and recovery. The 117 filtered patches expand to 228 recovered patches and 2,782 final pixels.}
+\caption[Processing pipeline]{Processing pipeline on October 5, 2011, 04:54 UTC. Panels show RD, detection, tracking, filtering, patch recovery, and pixel segmentation. Track colors are preserved after assignment and recovery. The 117 filtered patches expand to 228 recovered patches and 2,782 final pixels.}
 \label{fig:processing-pipeline}
 \end{figure}
 
@@ -41,7 +41,7 @@ Two checks remove whole images in which activity covers the entire image. First,
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.90\textwidth,height=.64\textheight,keepaspectratio]{Figures/empirical_v7/observed_frame_qc.pdf}
-\caption[Frame quality control]{Frame quality control in the three-month evaluation. Columns show the accepted October 5 observation, global rejection on November 21, and spatial rejection on November 8, 2011. Rows show the RD image, preliminary P04 patches, and the block averages of the capped excess, divided by their mean, where the spatial check is applied. All RD panels use $\pm600$ DN/s.}
+\caption[Frame quality control]{Frame quality control on three days in 2011. Columns show an accepted image (October 5), an image rejected because activity covers it (November 21), and an image rejected because activity is spread evenly (November 8). Rows show the RD image, the preliminary P04 patches, and the block averages used to compute $Q$, divided by their mean. All RD panels use $\pm600$ DN/s.}
 \label{fig:observed-frame-qc}
 \end{figure}
 
@@ -84,12 +84,12 @@ After each image, the track's CPA is updated by exponential smoothing, and its a
 \section{Track Filtering}
 \label{sec:filtering}
 
-A track is kept as a candidate event, called a family, only if it starts within 30 pixels of the image center and has at least ten patches in each of three consecutive images. This test decides which tracks are kept. It does not remove individual images from a kept track, so images in which the track has fewer than ten patches, such as when the CME first appears or fades, are also kept in the catalog.
+A track is kept as a candidate event only if it starts within 30 pixels of the image center and has at least ten patches in each of three consecutive images. This test decides which tracks are kept. It does not remove individual images from a kept track, so images in which the track has fewer than ten patches, such as when the CME first appears or fades, are also kept in the catalog.
 
 \section{Patch Recovery}
 \label{sec:patch-recovery}
 
-Patch recovery enlarges the families by adding nearby patches. A track keeps all of its own patches and gains neighboring P04 patches that meet four conditions. First, they lie within the track's angular range in the previous image, widened by $5^\circ$ on each side, and inside its predicted front plus a margin. Second, they exceed the detection threshold when brightness is standardized within this angular range. Third, their average standardized brightness change is positive. Fourth, they do not belong to another track. If two or more tracks try to add the same patch, the patch goes to the track whose central position angle (CPA) is closest to that of the patch, measured relative to the track's angular width. Added pieces that are not connected to the track's original patches are removed. Recovery does not create new tracks, and tracks do not overlap. We evaluated the pipeline with and without this step. Figure~\ref{fig:observed-recovery} shows recovery for the image in Figure~\ref{fig:processing-pipeline}. The 117 original patches are kept, 111 are added, and the mask grows from 1,254 to 2,782 pixels. The added patches are not verified and may include weak or unrelated structures.
+Patch recovery enlarges the kept tracks by adding nearby patches. A track keeps all of its own patches and gains neighboring P04 patches that meet four conditions. First, they lie within the track's angular range in the previous image, widened by $5^\circ$ on each side, and inside its predicted front plus a margin. Second, they exceed the detection threshold when brightness is standardized within this angular range. Third, their average standardized brightness change is positive. Fourth, they do not belong to another track. If two or more tracks try to add the same patch, the patch goes to the track whose central position angle (CPA) is closest to that of the patch, measured relative to the track's angular width. Added pieces that are not connected to the track's original patches are removed. Recovery does not create new tracks, and tracks do not overlap. We evaluated the pipeline with and without this step. Figure~\ref{fig:observed-recovery} shows recovery for the image in Figure~\ref{fig:processing-pipeline}. The 117 original patches are kept, 111 are added, and the mask grows from 1,254 to 2,782 pixels. The added patches are not verified and may include weak or unrelated structures.
 
 \begin{figure}[!htbp]
 \centering
@@ -106,10 +106,10 @@ Each patch is expanded to its $4\times4$ pixels, and only valid pixels between t
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.84\textwidth]{Figures/annual_pipeline_v1/observed_pixel_segmentation.pdf}
-\caption[Pixel segmentation]{Island-first segmentation on October 5, 2011, 04:54 UTC (annual evaluation, pair 10988). Panels show RD, recovered patches, eligible pixel ROI, positive standardized core, retained islands, and final support. Panels (c)--(e) show the combined mask of all tracks in black. In the last panel, outlines use the track colors and yellow marks filled pixels.}
+\caption[Pixel segmentation]{Pixel segmentation on October 5, 2011, 04:54 UTC. (a) RD image. (b) Recovered patches. (c) Valid pixels inside the patches. (d) Positive pixels only. (e) Small islands removed. (f) Final mask. Panels (c)--(e) show the combined mask of all tracks in black. In the last panel, outlines use the track colors and yellow marks filled pixels.}
 \label{fig:observed-pixel-segmentation}
 \end{figure}
 
 \section{CME Measurements}
 \label{chap:catalog}
-Each family with at least one mask becomes a catalog event. For each image, the catalog records the number of mask pixels, the front height, and the CPA and angular width of the smallest arc that contains the mask. The front height is the largest distance of any mask pixel from the Sun center, converted to solar radii using the apparent solar radius in the FITS header. The CPA and width of an event are taken from its image with the most pixels, and the event height is its largest front height. The apparent speed is the slope of a straight line fitted to the front height over time, computed for events observed in at least three images. A speed is labeled EXPLORATORY if the front moves outward (positive slope) and the line fits the data reasonably well ($R^2\ge0.5$). All other speeds are labeled LOW CONFIDENCE. These speeds are measured in the image plane. They are not corrected to the true 3D speed and have no uncertainty estimate.
+Each kept track with at least one mask becomes a catalog event. For each image, the catalog records the number of mask pixels, the front height, and the CPA and angular width of the smallest arc that contains the mask. The front height is the largest distance of any mask pixel from the Sun center, converted to solar radii using the apparent solar radius in the FITS header. The CPA and width of an event are taken from its image with the most pixels, and the event height is its largest front height. The apparent speed is the slope of a straight line fitted to the front height over time, computed for events observed in at least three images. A speed is labeled \emph{exploratory} if the front moves outward (positive slope) and the line fits the data reasonably well ($R^2\ge0.5$). All other speeds are labeled \emph{low-confidence}. These speeds are measured in the image plane. They are not corrected to the true 3D speed and have no uncertainty estimate.

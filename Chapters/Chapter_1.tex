@@ -13,12 +13,12 @@ This project develops a rule-based method that detects, tracks, and segments CME
 \section{Objectives and Contributions}
 This study addresses three research questions (RQs):
 \begin{enumerate}
-\item How can hierarchical patch detection with adaptive thresholds and patch tracking produce pixel masks of CME candidates without labeled training data?
+\item Can hierarchical patch detection and tracking produce pixel masks of CME candidates without labeled training data?
 \item How closely do the resulting event, angular, and radial measurements agree with existing catalogs, and how does this compare with the agreement among the catalogs themselves?
 \item Does enlarging the masks of tracked regions through patch recovery improve agreement with existing catalogs?
 \end{enumerate}
 
-The study makes three contributions. First, it presents a multiscale detection and tracking method that combines adaptive thresholds, frame quality control, exclusive patch ownership, and persistence filtering to produce pixel masks and apparent motion measurements. Second, it applies the method to approximately twenty years of COR2-A observations, producing a long-term candidate catalog, and compares this catalog with several existing catalogs. The agreement among the existing catalogs is used as a reference for judging our agreement with them. Third, it tests whether patch recovery, which enlarges the detected regions, improves agreement with the catalogs.
+The study makes three contributions. First, it presents a multiscale detection and tracking method that combines adaptive thresholds, frame quality control, patch tracking in which each patch belongs to at most one track, and track filtering to produce pixel masks and apparent motion measurements. Second, it applies the method to approximately twenty years of COR2-A observations, producing a long-term candidate catalog, and compares this catalog with several existing catalogs. The agreement among the existing catalogs is used as a reference for judging our agreement with them. Third, it tests whether patch recovery, which enlarges the detected regions, improves agreement with the catalogs.
 
 The study is limited to the apparent 2D shape and motion of CMEs. The existing catalogs are used for comparison, not as pixel-level ground truth. 3D reconstruction, arrival-time prediction, and operational detection are outside the scope of this study.
 

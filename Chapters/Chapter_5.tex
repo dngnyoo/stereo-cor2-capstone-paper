@@ -4,11 +4,11 @@
 \section{Evaluation Protocol}
 The experiments test whether the method meets the objectives in Chapter~\ref{chap:introduction}. Table~\ref{tab:rq-evaluation} shows how each research question is evaluated.
 
-No pixel-level ground truth exists for the full archive. The existing catalogs are also imperfect. Each catalog uses its own method, and the catalogs agree with one another only partly. If they agreed completely, a new method would add little. Agreement with one catalog therefore does not measure accuracy. We evaluated the method in two steps.
+No pixel-level ground truth exists for the full archive. The existing catalogs are also imperfect. Each catalog uses its own method, and the catalogs agree with one another only partly. Agreement with one catalog therefore does not measure accuracy. We evaluated the method in two steps.
 
-\noindent\textbf{Step 1: Comparison with catalog agreement (RQ2).}\enspace We measured how well the existing catalogs agree with each other and how well our method agrees with each of them, using the same matching rules and the same dates. If our agreement with the catalogs was similar to their agreement with each other, we interpreted this as evidence that our method performs about as well as the existing methods.
+\noindent\textbf{Step 1: Comparison with catalog agreement (RQ2).}\enspace We measured how well the existing catalogs agree with each other and how well our method agrees with each of them, using the same matching rules and the same dates. If our agreement with the catalogs was similar to their agreement with each other, we took this as evidence that our results are about as consistent with the catalogs as the catalogs are with each other.
 
-\noindent\textbf{Step 2: Visual examination (RQ1 and RQ2).}\enspace Average agreement does not show where a method succeeds or fails. We therefore examined selected cases: candidates that the catalogs also report, candidates that they do not report, CMEs that our method misses, and typical errors.
+\noindent\textbf{Step 2: Qualitative evaluation (RQ1 and RQ2).}\enspace Average agreement does not show where a method succeeds or fails. We therefore examined selected cases: candidates that the catalogs also report, candidates that they do not report, CMEs that our method misses, and candidates that are tracked for too long.
 
 Patch recovery (RQ3) was evaluated in the same way. Recovery is useful only if it increases agreement with the catalogs. Larger masks alone do not count as an improvement.
 
@@ -57,16 +57,14 @@ CACTus reports the time and angular range of each event. SEEDS reports events an
 
 \section{Agreement Metrics}
 
-\noindent\textbf{Event agreement.}\enspace Two events from different catalogs are matched if their first reported times differ by at most 120 minutes and their CPAs by at most 30 degrees. Each event can be matched only once. For $m$ matched pairs among $n_a$ and $n_b$ events, event agreement is measured by the Dice coefficient,
+\noindent\textbf{Event agreement.}\enspace Two events from different catalogs are matched if their first reported times differ by at most 120 minutes and their CPAs by at most 30 degrees. Each event can be matched only once. The matching first maximizes the number of matches and then minimizes the total time and angle differences. For $m$ matched pairs among $n_a$ and $n_b$ events, event agreement is measured by the Dice coefficient,
 \[
 D=\frac{2m}{n_a+n_b}.
 \]
-The matching first maximizes the number of matches and then minimizes the total time and angle differences. Because matching uses only the first reported time and the CPA, two different CMEs that occur close in time and direction can be matched. Conversely, the same CME can fail to match if the catalogs report its first appearance or direction differently. A match therefore does not prove that two records describe the same CME, and an unmatched record is not necessarily a false detection or a missed CME.
+Because matching uses only the first reported time and the CPA, two different CMEs that occur close in time and direction can be matched. Conversely, the same CME can fail to match if the catalogs report its first appearance or direction differently. A match therefore does not prove that two records describe the same CME, and an unmatched record is not necessarily a false detection or a missed CME.
 
 \noindent\textbf{Frame agreement.}\enspace Frame-level comparisons were made at the time of each quality-controlled image. SEEDS and MVCC reports are matched to an image if their times differ by at most 60 seconds. If a catalog has no report for an image, it is treated as reporting no event at that time. At each image, the angular ranges of all reported events are combined. The angular intersection over union (IoU) is the angular range covered by both catalogs divided by the range covered by either. For catalogs that report heights, the same measure is computed for the area from 2.7 solar radii to the reported front (area IoU). CACTus does not report values for each image, so its event angle is applied to all images during the reported event time. Images in which neither catalog reports an event are not scored, and images in which only one catalog reports an event receive an IoU of zero. The results were averaged over all scored images.
 
-\noindent\textbf{Front agreement.}\enspace For each one-degree position angle, our front height (the outermost mask pixel) is compared with the MVCC front height. The global envelope IoU compares the areas inside the two fronts over all angles. The common-PA envelope IoU compares them only at angles where both report a front. The front-band IoU compares narrow bands of 0.5 solar radii around each front. The mean absolute error (MAE), root mean squared error (RMSE), and bias (MVCC height minus our height) measure the differences in front height.
-
-\noindent\textbf{Visual examination.}\enspace We examined selected image sequences to check how candidates are tracked, how wide they are, and how recovery changes them.
+\noindent\textbf{Front-height agreement.}\enspace For each one-degree position angle, our front height (the outermost mask pixel) is compared with the MVCC front height. The global envelope IoU compares the areas inside the two fronts over all angles. The common-PA envelope IoU compares them only at angles where both report a front. The front-band IoU compares narrow bands of 0.5 solar radii around each front. The mean absolute error (MAE), root mean squared error (RMSE), and bias (MVCC height minus our height) measure the differences in front height.
 
 All results use pipeline version \texttt{a705fb8}. The output of every step is saved, so the comparisons can be repeated without running the pipeline again.

@@ -11,7 +11,7 @@ Of the 296,807 image pairs in the evaluation period, 289,878 (97.67 percent) pas
 \label{fig:e12-coverage}
 \end{figure}
 
-The method produced 25,416 candidate events without recovery and 25,470 with recovery (Table~\ref{tab:e12-catalog} and Figure~\ref{fig:e12-events}). These are candidates found by the algorithm, not confirmed CMEs. The number per year depends on the number of available images as well as on solar activity. About 26 percent of the candidates without recovery and 35 percent with recovery had an EXPLORATORY speed.
+The method produced 25,416 candidate events without recovery and 25,470 with recovery (Table~\ref{tab:e12-catalog} and Figure~\ref{fig:e12-events}). These are candidates found by the algorithm, not confirmed CMEs. The number per year depends on the number of available images as well as on solar activity. About 26 percent of the candidates without recovery and 35 percent with recovery had an exploratory speed.
 
 \begin{figure}[!htbp]
 \centering
@@ -22,14 +22,14 @@ The method produced 25,416 candidate events without recovery and 25,470 with rec
 
 \begin{table}[htbp]
 \centering
-\caption[Summary of the candidate catalog]{Summary of the candidate catalog. Pixel-observations are the total number of mask pixels summed over all images of all events.}
+\caption[Summary of the candidate catalog]{Summary of the candidate catalog. Mask pixels are summed over all images of all events.}
 \label{tab:e12-catalog}
 \begin{tabular}{lrr}
 \hline
 \textbf{Quantity} & \textbf{Without recovery} & \textbf{With recovery}\\ \hline
 Candidate records & 25,416 & 25,470\\
 Event images & 230,979 & 249,504\\
-Pixel-observations & 104,740,801 & 338,914,513\\
+Mask pixels (all images) & 104,740,801 & 338,914,513\\
 Median width ($^\circ$) & 82.61 & 99.96\\
 Median duration (min) & 150 & 150\\ \hline
 Exploratory speed & 6,643 & 8,917\\
@@ -66,7 +66,7 @@ Figure~\ref{fig:e12-matrix} shows frame-level agreement for every pair of catalo
 \label{fig:e12-matrix}
 \end{figure}
 
-Figure~\ref{fig:e12-annual-angular} shows that agreement changed considerably from year to year. Agreement with SEEDS and CACTus was lower in 2007--2008 and 2018--2020 and higher in 2010--2013 and 2022--2025. Although this variation may be related to solar activity or data coverage, testing this relationship was beyond the scope of this study.
+Figure~\ref{fig:e12-annual-angular} shows that agreement changed considerably from year to year. Agreement with SEEDS and CACTus was lower in 2007--2008 and 2018--2020 and higher in 2010--2013 and 2022--2025. It may be related to solar activity or data coverage, but we did not test this.
 
 \begin{figure}[!htbp]
 \centering
@@ -77,8 +77,8 @@ Figure~\ref{fig:e12-annual-angular} shows that agreement changed considerably fr
 
 
 
-\section{Leading-Front Agreement}
-Table~\ref{tab:profile-results} compares our front heights with MVCC front heights for 2007--2014. Without recovery, the common-PA envelope IoU was 0.7005, but the global envelope IoU was only 0.0565 and the front-band IoU was 0.0133. The MAE was 1.25 solar radii. At angles where both methods reported a front, the areas inside the fronts overlapped well. However, the two methods often reported fronts at different angles, and the front positions differed by more than one solar radius on average. With recovery, all IoU values decreased and the errors increased. The bias also changed from positive to negative, which means that the recovered fronts tend to extend farther from the Sun than the MVCC fronts.
+\section{Front-Height Agreement}
+Table~\ref{tab:profile-results} compares our front heights with MVCC front heights for 2007--2014. Without recovery, the common-PA envelope IoU (computed only at angles where both report a front) was 0.7005, but the global envelope IoU (over all angles) was only 0.0565 and the front-band IoU (narrow bands around each front) was 0.0133. The MAE was 1.25 solar radii. At angles where both methods reported a front, the areas inside the fronts overlapped well. However, the two methods often reported fronts at different angles, and the front positions differed by more than one solar radius on average. With recovery, all IoU values decreased and the errors increased. The bias also changed from positive to negative, which means that the recovered fronts tend to extend farther from the Sun than the MVCC fronts.
 
 \begin{table}[htbp]
 \centering
@@ -99,7 +99,7 @@ Radial bias & 0.5890 & $-0.7298$\\
 
 \section{Patch Recovery Ablation}
 \label{sec:recovery-results}
-Recovery added only 54 candidates (0.21 percent). However, it increased the total number of mask pixels by approximately 224 percent, from 104,740,801 to 338,914,513, and the median angular width by 17 degrees. Figure~\ref{fig:e12-recovery} shows that these larger masks do not improve agreement with the catalogs. Angular IoU with SEEDS hardly changed, and angular IoU with CACTus and MVCC decreased by approximately 9 and 17 percent. Area IoU decreased from 0.1132 to 0.0955 with SEEDS and from 0.0515 to 0.0343 with MVCC. Dice decreased in all comparisons, and the MAE with MVCC increased from 1.25 to 1.61 solar radii. In its current form, recovery made the masks larger without improving agreement.
+Recovery added only 54 candidates (0.21 percent). However, it increased the total number of mask pixels about 3.2 times, from 104,740,801 to 338,914,513, and the median angular width by 17 degrees. Figure~\ref{fig:e12-recovery} shows that these larger masks do not improve agreement with the catalogs. Angular IoU with SEEDS hardly changed, and angular IoU with CACTus and MVCC decreased by approximately 9 and 17 percent. Area IoU decreased from 0.1132 to 0.0955 with SEEDS and from 0.0515 to 0.0343 with MVCC. Dice decreased in all comparisons, and the MAE with MVCC increased from 1.25 to 1.61 solar radii. In its current form, recovery made the masks larger without improving agreement.
 
 \begin{figure}[!htbp]
 \centering
@@ -110,7 +110,7 @@ Recovery added only 54 candidates (0.21 percent). However, it increased the tota
 
 \section{Qualitative Evaluation}
 \label{sec:qualitative}
-Six cases show typical results of the pipeline: a candidate that matches both catalogs, a candidate that the catalogs do not list, a candidate without a catalog match, a case in which recovery helps, a CME the pipeline missed, and a candidate that lasts much too long. Each of Figures~\ref{fig:e12-case-matched}--\ref{fig:e12-case-persistent} shows the RD image, the masks without recovery (green) and with recovery (orange), the outline of the selected event (dashed black), and the catalog angular ranges (SEEDS purple, MVCC brown, CACTus yellow). Table~\ref{tab:qualitative-cases} lists the measurements of these candidates.
+Six selected cases illustrate the results of the pipeline: a candidate that matches both catalogs, a candidate that the catalogs do not list, a candidate without a catalog match, a case in which recovery helps, a CME the pipeline missed, and a candidate that is tracked for too long. Each of Figures~\ref{fig:e12-case-matched}--\ref{fig:e12-case-persistent} shows the RD image, the masks without recovery (green) and with recovery (orange), the outline of the selected event (dashed black), and the catalog angular ranges (SEEDS purple, MVCC brown, CACTus yellow). Table~\ref{tab:qualitative-cases} lists the measurements of these candidates.
 
 \begin{table}[htbp]
 \centering
@@ -173,7 +173,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 \label{fig:e12-case-missed}
 \end{figure}
 
-\noindent\textbf{Excessive persistence.}\enspace The October 2022 candidate (2022:3800) lasts for 362 images over 184 hours. Figure~\ref{fig:e12-case-persistent} shows a small feature that barely moves and looks like an artifact. The event outline repeatedly includes this feature, and recovery enlarges the mask around it. Its fitted speed is only 5 km/s, but it is still labeled EXPLORATORY. The tracking records show why the track did not end. In 78 percent of its images, the front moved by less than one pixel. The motion term $K$ compares the observed front with the predicted front, and the predicted speed cannot be negative, so a front that does not move matches its prediction. $K$ was 1 for 70 percent of the accepted links.
+\noindent\textbf{Excessive persistence.}\enspace The October 2022 candidate (2022:3800) lasts for 362 images over 184 hours. Figure~\ref{fig:e12-case-persistent} shows a small feature that barely moves and looks like an artifact. The event outline repeatedly includes this feature, and recovery enlarges the mask around it. Its fitted speed is only 5 km/s, but it is still labeled exploratory. The tracking records show why the track did not end. In 78 percent of its images, the front moved by less than one pixel. The motion term $K$ compares the observed front with the predicted front, and the predicted speed cannot be negative, so a front that does not move matches its prediction. $K$ was 1 for 70 percent of the accepted links.
 
 \begin{figure}[!htbp]
 \centering
@@ -188,7 +188,7 @@ Mar.\ 14, 2011 & Missed & -- & -- & -- & -- & --\\
 
 \noindent\textbf{RQ2.}\enspace Our agreement with the catalogs was similar to their agreement with each other. Our Dice with CACTus (0.2276) was slightly lower than, but close to, the Dice between CACTus and SEEDS (0.2382). Our angular IoU with SEEDS (0.1692) was almost the same as that between SEEDS and CACTus (0.1695). Agreement with MVCC was lower, and our front positions were not precise. The September 2012 case (Figure~\ref{fig:e12-case-correspondence}) shows that event matching can fail even when the catalogs and our mask cover the same structure. The Dice values may therefore underestimate the actual agreement.
 
-\noindent\textbf{RQ3.}\enspace Recovery more than tripled the number of mask pixels but lowered agreement in almost every comparison. In some cases, such as the April 2024 arc (Figure~\ref{fig:e12-case-recovery}), the mask with recovery covers more of a visible CME structure than the mask without recovery. Recovery also added weak or unrelated regions, as in the October 2022 candidate. Recovery should therefore be applied only to selected tracks.
+\noindent\textbf{RQ3.}\enspace Recovery increased the number of mask pixels about 3.2 times but lowered agreement in almost every comparison. In some cases, such as the April 2024 arc (Figure~\ref{fig:e12-case-recovery}), the mask with recovery covers more of a visible CME structure than the mask without recovery. Recovery also added weak or unrelated regions, as in the October 2022 candidate. Recovery should therefore be applied only to selected tracks.
 
 \section{Limitations}
-Although this study provides a CME candidate catalog for twenty years of data, it has several limitations. First, no pixel-level ground truth is available, and the catalogs differ in coverage, event definitions, and geometry. The agreement values therefore allow comparison between methods but do not measure accuracy. The qualitative cases also show two failure modes: a few very bright pixels can hide a faint CME, and stationary features can be tracked for days. Second, the images used to develop the method are part of the evaluation period, and the settings were not systematically tuned. Finally, the evaluation used archived Science and Beacon images, so it does not show how the method would perform in real time with Beacon images alone.
+Although this study provides a CME candidate catalog for twenty years of data, it has several limitations. First, no pixel-level ground truth is available, and the catalogs differ in coverage, event definitions, and geometry. The agreement values therefore allow comparison between methods but do not measure accuracy. Second, the qualitative cases show two failure modes: a few very bright pixels can hide a faint CME, and stationary features can be tracked for days. Third, the images used to develop the method are part of the evaluation period, and the settings were not systematically tuned. Finally, the evaluation used archived Science and Beacon images, so it does not show how the method would perform in real time with Beacon images alone.
